@@ -33,3 +33,8 @@
 | 2026-11-28 | L-meta-20579 | released: out_of_time (34 min; all union-sharing searches stop at the known 180 gates, target 170) |
 | 2026-11-28 | L-meta-51971 | released: missing_lemma (one-NOT refute, 17 edges, taken at 12:36Z) |
 | 2026-11-28 | L-meta-53101 | released: missing_lemma (one-NOT refute, 21 edges; monotone SAT at 10-12 gates unfinished in 9 min) |
+| 2026-11-28 | L-meta-58187 | submitted: PR #63051 (13-gate two-lit circuit, SAT in <40 s) |
+| 2026-11-28 | L-meta-58346 | submitted: PR #63360 (13-gate two-lit circuit, tools/twolit_auto.sh) |
+| 2026-11-28 | L-meta-58169 | submitted: PR #63433 (two-lit circuit, tools/twolit_auto.sh) |
+| 2026-11-28 | L-meta-54362 | released: out_of_time (4x6 <=10 AND/OR; 9+OR y0 UNSAT, full S=10 SAT unfinished in 27 min) |
+| 2026-11-28 | L-meta-54254 | released: statement_seems_false (4x6 <=9 AND/OR: full SAT search UNSAT, maplechrono 5.5 min) |

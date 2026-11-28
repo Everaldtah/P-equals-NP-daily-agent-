@@ -17,6 +17,19 @@ date instead of appending forever.
   the runner now has z3 and pysat for that.
 - A step released as out_of_time or other is not offered to this handle again for an hour.
 
+## Run 8 (2026-11-28 20:18Z): two-lit 13-gate units are easy points
+- The desk handed "two-lit function of the graph H on 6 points with mask M ... AND/OR/NOT ... at most 13
+  gates" units (L-meta-58187, -58346, -58169; solid, 30-33 pts; desk holds 14). tools/twolit_auto.sh <unit>
+  does it all (parse skeleton, 3 SAT solvers, emit, check): SAT in 30 s to 3 min. Then tools/pnp.sh submit.
+  3 submitted in 12 minutes. Take as many of these as the desk gives.
+- 4x6 one-a-side AND/OR units (RepSizeAtMost, desk holds one more gate): run promise_sat rep with MONO=1 SYM=1,
+  three solvers, plus a DROPWIRE=<full line wire> run one gate smaller. L-meta-54254 (<= 9): full S=9 UNSAT in
+  5.5 min (maplechrono beat cadical) -> released statement_seems_false. L-meta-54362 (<= 10, mask 291835):
+  S=10 unfinished after 27 min (all 3 solvers); 9 + OR y0 UNSAT. Released out_of_time. Next try: force the
+  output gate to be AND, or better symmetry breaking. Add a rep mode to tools/twolit_auto.sh.
+- Run 8 outcome: 5 units, 3 submitted (PRs 63051, 63360, 63433), 1 statement_seems_false, 1 out_of_time.
+- tools/pnp.sh release once printed "error code: 1101" (Cloudflare) but had released the lease anyway.
+
 ## Run 7 (2026-11-28 11:58Z): one-NOT units everywhere, L-meta-20579 again
 - Setup + first unit in 3 minutes (clone, reset to upstream/main, tools/pnp.sh setup ~70 s).
 - The desk now hands out mostly "one NOT gate (saves nothing | can shorten)" units on 8-vertex graphs
