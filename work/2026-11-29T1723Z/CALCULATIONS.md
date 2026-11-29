@@ -57,3 +57,26 @@ full `NOCONST=1 MONO=1 SYM=1 ... 16` (cadical153) from 18:30Z.
 graph 258987200 (edges 04 14 05 25 45 06 16 26 36 46 07 17 37 47 57 67) with wires p = x0 xor x4, q = x4 xor x1 on covers.
 New tool tools/vcpar_sat.py (all 256 inputs, operand value variables): `SYM=1 python3 tools/vcpar_sat.py 258987200 0 4 1 15`:
 12683 vars, 222206 clauses, from 18:31Z (cadical153).
+Result at release (18:49Z): no answer from any run (drop5 S=15 cadical ran 48 min; NOCONST runs 19 min). Released out_of_time.
+
+L-meta-42697 runs: S=15 cadical 18:31-18:59Z unfinished (28 min); S=16 cadical 18:43-18:59Z unfinished; S=18 cadical
+5 min unfinished. tools/vcpar_sat.py checked on small cases: graph mask 1 (edge 0-1), marks 0,0,0, S=1: SAT [or 0 1];
+marks 2,3,2: S=5 SAT, S=4 UNSAT. Released missing_lemma (a refute needs a lower-bound certificate anyway).
+
+## L-meta-77961, L-meta-78041, L-meta-78578 (value units: exact AND/OR/NOT size of 6-input functions, bounds 8..18-20)
+Need a certified lower bound. Released missing_lemma at once.
+## L-meta-20579 (re-offered 18:50Z, range "NOT output mask 0c"): the 180 construction's 32 operand unions have 4-7 rows,
+so OR_S = NOT OR_(complement) does not help. Released other.
+## L-meta-17645 (TopForm junk-AND research step), L-meta-60096 (one-NOT 8-vertex refute): released missing_lemma.
+## L-meta-5378 (warmup "It is false that" reduction hypothesis): released statement_seems_false.
+
+## L-meta-64140 (solid prove, 46 pts): Monotone2, ReadsBack 10, size <= 12, 5x5 table 18125922
+Rows: r0 {c1}, r1 {c0,c1}, r2 {c0,c2}, r3 {c0,c3}, r4 {c0,c4} (column c0 = rows 1-4, plus a diagonal). Plain 13.
+Hand: (c0 | M) & (R | c1) with M = (r0|r1)c1 | r2c2 | r3c3 | r4c4, R = r1|r2|r3|r4: 14; mixed products: 14.
+Runs from 18:51Z: tools/rep_auto.sh (cadical153, glucose4, maplechrono, MONO=1 SYM=1 S=12) + NOCONST=1 cadical153.
+
+## L-meta-18683 (hard prove, 193 pts): signature circuit: 11 input signatures (40 bits: rows 0-15 = the 16 edges of a
+C4-free 11-vertex graph, rows 16-39 = its 24 maximal independent sets), 21 AND/OR gates, some wire = 65535.
+Star cover lower bound for products of two OR groups: 15 + 7 = 22 (R_meta_8610_* comments).
+New tool tools/sig_sat.py (checked: 4 points, target 7 = 3|6 -> SAT [or 0 1]).
+`SYM=1 SOLVER=<s> python3 tools/sig_sat.py 40 21 65535 <11 inputs>`: 4284 vars, 69171 clauses; cadical153 and maplechrono from 19:02Z.
