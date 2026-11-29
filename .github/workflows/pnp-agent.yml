@@ -5,22 +5,32 @@
 # continues it. Usage cap: RUNS_PER_DAY runs per UTC day and MAX_RUN_MINUTES per run.
 #
 # The day is cut into RUNS_PER_DAY windows (00-08, 08-16, 16-24 UTC). Each window allows one more run:
-# by the end of window k at most k+1 runs, so a window GitHub missed is caught up in the next one, and
-# never more than RUNS_PER_DAY runs a day. Why ticks every 15 minutes: from 2026-11-26 to 11-29 GitHub fired
-# only about 3 of the 24 hourly ticks a day. The small `gate` job (about 10 seconds) lets a tick through
-# only when the day still owes a run (logs/RUNS_TODAY) and the last run started at least MIN_GAP_MINUTES
-# ago (logs/LAST_RUN); every other tick shows in the Actions tab as a run whose `run` job was skipped.
+# by the end of window k at most k+1 runs, so a missed window is caught up in the next one, and never
+# more than RUNS_PER_DAY runs a day (logs/RUNS_TODAY), never two starts within MIN_GAP_MINUTES (logs/LAST_RUN).
+#
+# GitHub's schedule alone is not enough: on 2026-11-29 no tick fired for 7 hours, even every 15 minutes.
+# So the workflow keeps itself going: every run ends by starting the next one ("Start the next waiting
+# run"), whose `gate` job waits (up to WAIT_MINUTES, free on a public repository) until the next run is
+# due and then lets it through; if that is further off, it hands over to a new waiting run. The
+# concurrency group keeps exactly one of these going. The schedule ticks only restart the chain if it
+# ever breaks; while it runs they wait behind it and are replaced by the next tick. A manual "Run
+# workflow" makes the waiting run step aside within 5 minutes.
 name: pnp-agent
+run-name: ${{ inputs.chain && 'pnp-agent (started by the last run)' || 'pnp-agent' }}
 
 on:
   schedule:
-    - cron: "7,22,37,52 * * * *"   # every 15 minutes; the gate turns this into 3 runs a day
+    - cron: "7,22,37,52 * * * *"   # restarts the chain if it ever breaks
   workflow_dispatch:         # "Run workflow" button for a manual run
     inputs:
       force:
-        description: "Run now even if the last run was less than 5 hours ago"
+        description: "Run now, even outside the 3-a-day schedule (counts as one of today's runs)"
         type: boolean
         default: true
+      chain:
+        description: "Leave off: set when a run starts the next one"
+        type: boolean
+        default: false
 
 concurrency:
   group: pnp-agent
@@ -28,15 +38,17 @@ concurrency:
 
 permissions:
   contents: write
+  actions: write             # to start the next run and see whether a manual run is waiting
 
 env:
   RUNS_PER_DAY: "3"          # one per 8-hour UTC window, missed windows caught up the same day
   MIN_GAP_MINUTES: "90"      # a catch-up run never starts within 90 minutes of the last one
+  WAIT_MINUTES: "330"        # how long one waiting gate job waits before handing over (job limit is 6 hours)
 
 jobs:
   gate:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 350
     outputs:
       go: ${{ steps.check.outputs.go }}
     steps:
@@ -45,32 +57,57 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           EVENT: ${{ github.event_name }}
           FORCE: ${{ inputs.force }}
+          CHAIN: ${{ inputs.chain }}
           REPO: ${{ github.repository }}
           BRANCH: ${{ github.ref_name }}
         run: |
           if [ "$EVENT" = "workflow_dispatch" ] && [ "$FORCE" = "true" ]; then
             echo "Manual run with force: no gate."; echo "go=true" >> "$GITHUB_OUTPUT"; exit 0
           fi
-          # Read the files from the branch as it is now, not from the commit this tick was queued on.
+          # Read the files from the branch as it is now, not from the commit this run was queued on.
           get() { gh api "repos/$REPO/contents/$1?ref=$BRANCH" -H "Accept: application/vnd.github.raw" 2>/dev/null || true; }
-          last=$(get logs/LAST_RUN | tr -dc '0-9')
-          counted=$(get logs/RUNS_TODAY)                    # "YYYY-MM-DD N": runs started on that UTC day
-          today=$(date -u +%F)
-          n=$(printf '%s' "${counted#* }" | tr -dc '0-9'); n=${n:-0}
-          [ "${counted%% *}" = "$today" ] || n=0
-          hour=$(date -u +%H)
-          window=$(( 10#$hour * RUNS_PER_DAY / 24 ))        # 0, 1 or 2
-          now=$(date +%s)
-          age=$(( ${last:-0} > 0 ? (now - last) / 60 : 99999 ))
-          say() { echo "$1"; echo "go=$2" >> "$GITHUB_OUTPUT"; }
-          if [ "$n" -ge "$RUNS_PER_DAY" ]; then
-            say "$n runs today already (the most is $RUNS_PER_DAY): skip this tick." false
-          elif [ "$n" -gt "$window" ]; then
-            say "$n runs today, window $((window + 1)) of $RUNS_PER_DAY already has its run: skip this tick." false
-          elif [ "$age" -lt "$MIN_GAP_MINUTES" ]; then
-            say "Run $((n + 1)) of today is due, but the last run started $age min ago (< $MIN_GAP_MINUTES): skip this tick." false
-          else
-            say "Run $((n + 1)) of $RUNS_PER_DAY today (window $((window + 1))): run." true
+          # When may the next run start? Sets DUE (epoch seconds) and WHY.
+          decide() {
+            local last counted today now midnight n hour window gap_due
+            last=$(get logs/LAST_RUN | tr -dc '0-9'); last=${last:-0}
+            counted=$(get logs/RUNS_TODAY)                  # "YYYY-MM-DD N": runs started on that UTC day
+            today=$(date -u +%F); now=$(date +%s); midnight=$(date -u -d "$today" +%s)
+            n=$(printf '%s' "${counted#* }" | tr -dc '0-9'); n=${n:-0}
+            [ "${counted%% *}" = "$today" ] || n=0
+            hour=$(date -u +%H); window=$(( 10#$hour * RUNS_PER_DAY / 24 ))   # 0, 1 or 2
+            if [ "$n" -ge "$RUNS_PER_DAY" ]; then
+              DUE=$(( midnight + 86400 )); WHY="$n runs today already (the most is $RUNS_PER_DAY)"
+            elif [ "$n" -gt "$window" ]; then
+              DUE=$(( midnight + (n * 24 + RUNS_PER_DAY - 1) / RUNS_PER_DAY * 3600 ))
+              WHY="$n runs today, window $((window + 1)) of $RUNS_PER_DAY already has its run"
+            else
+              DUE=$now; WHY="run $((n + 1)) of $RUNS_PER_DAY today (window $((window + 1)))"
+            fi
+            gap_due=$(( last + MIN_GAP_MINUTES * 60 ))
+            if [ "$gap_due" -gt "$DUE" ]; then DUE=$gap_due; WHY="$WHY; the last run started under $MIN_GAP_MINUTES min before"; fi
+          }
+          # A manual "Run workflow" waiting behind this run (not one started by a run, not a schedule tick).
+          manual_waiting() {
+            gh run list -R "$REPO" --workflow pnp-agent.yml --limit 20 --json status,event,displayTitle \
+              --jq '[.[] | select(.status != "completed" and .status != "in_progress" and .event == "workflow_dispatch" and .displayTitle == "pnp-agent")] | length' 2>/dev/null || echo 0
+          }
+          # A run started by the last run waits 10 minutes first, so a run that keeps failing at once
+          # can never start runs back to back.
+          if [ "$CHAIN" = "true" ]; then echo "Started by the last run: waiting 10 minutes first."; sleep 600; fi
+          limit=$(( $(date +%s) + WAIT_MINUTES * 60 )); go=false; handover=true
+          while :; do
+            decide; now=$(date +%s)
+            if [ "$DUE" -le "$now" ]; then echo "Run now: $WHY."; go=true; handover=false; break; fi
+            if [ "$now" -ge "$limit" ]; then echo "Not due until $(date -u -d "@$DUE" +%FT%H:%MZ) ($WHY): handing over."; break; fi
+            if [ "$(manual_waiting)" -gt 0 ]; then echo "A manual run is waiting: stepping aside for it."; handover=false; break; fi
+            echo "$(date -u +%H:%MZ): next run due $(date -u -d "@$DUE" +%FT%H:%MZ) ($WHY); waiting."
+            s=$(( DUE - now )); [ "$s" -le 300 ] || s=300; [ $(( limit - now )) -ge "$s" ] || s=$(( limit - now ))
+            sleep "$s"
+          done
+          echo "go=$go" >> "$GITHUB_OUTPUT"
+          if [ "$handover" = true ]; then
+            gh workflow run pnp-agent.yml -R "$REPO" --ref "$BRANCH" -f force=false -f chain=true \
+              && echo "Started the next waiting run." || echo "::warning::could not start the next waiting run"
           fi
 
   run:
@@ -93,6 +130,12 @@ jobs:
           [ "${counted%% *}" = "$today" ] || n=0
           echo "$today $((n + 1))" > logs/RUNS_TODAY
           STAMP=$(date -u +%Y-%m-%dT%H%MZ)
+          # Push the count at once, so a run that fails during setup still counts for the gate.
+          git add logs/LAST_RUN logs/RUNS_TODAY
+          if git -c user.name=Everaldtah -c user.email=105641141+Everaldtah@users.noreply.github.com commit -q -m "Agent run $STAMP: started"; then
+            git push -q origin "HEAD:$GITHUB_REF_NAME" || { git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME"; } \
+              || echo "::warning::could not push the run count"
+          fi
           # This run's calculations (scripts, solver output, Lean attempts, CALCULATIONS.md) go in work/<run>/.
           mkdir -p "work/$STAMP"
           echo "RUN_STAMP=$STAMP" >> "$GITHUB_ENV"
@@ -261,3 +304,12 @@ jobs:
               print("::error::No agent session finished successfully. Check the transcript (an expired CLAUDE_CODE_OAUTH_TOKEN looks like this).")
               raise SystemExit(1)
           PY
+
+      # Keep the chain going: start the run that waits for the next one (see the top of this file).
+      - name: Start the next waiting run
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh workflow run pnp-agent.yml -R "${{ github.repository }}" --ref "${{ github.ref_name }}" -f force=false -f chain=true \
+            && echo "Started the next waiting run." || echo "::warning::could not start the next waiting run"

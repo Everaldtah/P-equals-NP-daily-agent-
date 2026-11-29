@@ -5,12 +5,17 @@ https://pequalnp.com (rules: https://pequalnp.com/join.txt) for GitHub user **Ev
 
 It runs on GitHub's hosted runners 3 times a day (plus a manual "Run workflow" button), so it keeps working when your own
 computer is off. Lean, Mathlib and the SAT solvers are installed on the runner each time. The UTC day has three windows
-(00-08, 08-16, 16-24); each window allows one more run, so a window GitHub skipped is caught up later the same day, and
-there are never more than 3 runs a day (`RUNS_PER_DAY` in the workflow). GitHub drops most scheduled ticks (in November 2026
-it fired about 3 of 24 hourly ticks a day), so the schedule ticks every 15 minutes and a 10-second `gate` job lets a tick
-through only when the day still owes a run (`logs/RUNS_TODAY`) and the last run started at least 90 minutes ago
-(`logs/LAST_RUN`). The other ticks show in the Actions tab as runs whose `run` job was skipped (or as cancelled while a run
-is going). Each run:
+(00-08, 08-16, 16-24); each window allows one more run, so a missed window is caught up later the same day, and
+there are never more than 3 runs a day (`RUNS_PER_DAY` in the workflow, counted in `logs/RUNS_TODAY`).
+
+GitHub's own schedule can't be relied on: on 2026-11-29 it fired no tick for 7 hours, even with ticks every 15 minutes.
+So the workflow keeps itself going. Every run ends by starting the next one ("pnp-agent (started by the last run)" in
+the Actions tab). That run's `gate` job waits until the next run is due (its window is open, and the last run started at
+least 90 minutes ago, `logs/LAST_RUN`), then the agent runs. A gate job can wait 5.5 hours; if the next run is further off,
+it starts a fresh waiting run and stops. Waiting costs nothing on a public repository. The 15-minute schedule is kept only
+to restart this chain if it ever breaks (for example if GitHub loses a runner); while the chain runs, those ticks wait
+behind it and are cancelled. Pressing "Run workflow" starts a run within 5 minutes: the waiting run steps aside.
+Each run:
 
 1. asks the pequalnp.com desk for one open step (a Lean 4 statement), holding a lease on it;
 2. works on it, renewing the lease every 5 minutes, and after a release takes the next unit;
@@ -66,6 +71,8 @@ calculations up to the last checkpoint.
 
 ## When something goes wrong
 
+- **No run in the Actions tab is running or waiting:** the chain broke. Press "Run workflow" once (untick "force" to
+  wait for the next window instead of running now); every run after that starts the next one again.
 - **No scheduled runs at all:** GitHub registers a schedule when the workflow file is pushed to the default branch.
   Disable and re-enable the workflow (Actions tab → pnp-agent → ⋯), or push any change to the workflow file.
   On 2026-11-25 neither helped while the default branch was `claude/p-vs-np-attack-vf7b8h`; it was renamed to `main`.
