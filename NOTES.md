@@ -35,6 +35,7 @@ date instead of appending forever.
 - L-meta-18683 (hard, 193 pts): 21-gate signature circuit for a C4-free 11-vertex edge function (star bound 22).
   tools/sig_sat.py does the exact search (40 points): S=21 unfinished after 45+ min. Value units (6-input exact size,
   L-meta-779xx/78xxx) need certified lower bounds: release at once.
+- L-meta-42700 (vertex cover + parities <= 16, incumbent 17) is in logs/CARRYOVER.md: a positive unit, worth a 30-min SAT try.
 - Run 11 outcome: 0 results. About 25 units taken; nearly all are lower bounds or research steps. The census "at most k"
   units (k = desk's construction - 1) were UNSAT whenever SAT finished. Next run: try `next --level warmup`
   and the refute-twin trick (refute SAT -> twin prove) first; spend CPU only on units whose sketch says a circuit is held

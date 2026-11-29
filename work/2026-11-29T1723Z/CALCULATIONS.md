@@ -80,3 +80,21 @@ C4-free 11-vertex graph, rows 16-39 = its 24 maximal independent sets), 21 AND/O
 Star cover lower bound for products of two OR groups: 15 + 7 = 22 (R_meta_8610_* comments).
 New tool tools/sig_sat.py (checked: 4 points, target 7 = 3|6 -> SAT [or 0 1]).
 `SYM=1 SOLVER=<s> python3 tools/sig_sat.py 40 21 65535 <11 inputs>`: 4284 vars, 69171 clauses; cadical153 and maplechrono from 19:02Z.
+Result: cadical153 ran 19:02-19:50Z (48 min) unfinished; maplechrono 19:02-19:13Z unfinished (stopped for CPU).
+Released out_of_time at 19:50Z (pause).
+L-meta-64140 result: all runs unfinished at 19:20Z (29 min). Released out_of_time.
+## L-meta-78802: value unit, released missing_lemma.
+
+## L-meta-19519 (solid prove, 45 pts): FanInTwo (AND/OR/NOT), size <= 10, represents 5x5 table 3675834 (checked AND/OR floor 11)
+Rows: r0 {c1,c3,c4}, r1 {c0,c2,c4}, r2 {c0,c2}, r3 {c4}, r4 {c0,c1}.
+Hand: r0's columns = NOT(c0|c2) and r2's = c0|c2 (shared): (r1|r2)&X | (r1|r3)&c4 | r0&NOT X | r4&(c0|c1) = 12 gates.
+`SYM=1 SOLVER=<s> python3 tools/promise_sat.py rep 5 5 3675834 10`: 860 vars, 154265 clauses; cadical153, glucose4 from
+19:13Z, maplechrono and NOCONST=1 cadical153 from 19:20Z: all unfinished at 19:50Z (37 min). Released out_of_time (pause).
+
+## Run total: 0 results.
+
+## L-meta-42700 (solid prove, 51 pts), taken 19:50Z
+Vertex cover of graph 134067336 (edges 03 14 05 25 35 06 16 36 46 56 07 17 27 37 47 57), p = x0 xor x5, q = x5 xor x2, <= 16 gates.
+`SYM=1 SOLVER=<cadical153|maplechrono|glucose4> python3 tools/vcpar_sat.py 134067336 0 5 2 16`: 13558 vars, 245396 clauses,
+unfinished after 4 min (19:51-19:55Z). Released out_of_time; carried over.
+Run total: 0 results.

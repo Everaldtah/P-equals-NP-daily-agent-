@@ -74,3 +74,6 @@
 | 2026-11-29 | L-meta-60096 | released: missing_lemma (one-NOT 8-vertex refute) |
 | 2026-11-29 | L-meta-64140 | released: out_of_time (5x5 monotone <= 12: SAT unfinished in 29 min) |
 | 2026-11-29 | L-meta-78802 | released: missing_lemma (value unit, 6-input exact size) |
+| 2026-11-29 | L-meta-18683 | released: out_of_time (21-gate signature circuit, SAT unfinished 48 min) |
+| 2026-11-29 | L-meta-19519 | released: out_of_time (5x5 AND/OR/NOT <= 10, SAT unfinished 37 min) |
+| 2026-11-29 | L-meta-42700 | released: out_of_time (taken 19:50Z; vcpar_sat S=16 ran 4 min; in CARRYOVER) |
