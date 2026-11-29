@@ -26,3 +26,15 @@ Star cover: 13 line stars, 4 gates each + 12 ORs = 64 with OR on top. AND-top co
  R = A2 or X_l (A2 = 9 point stars of points off l: 44), L = A2 or M or y_l (M = 4 point stars with 3 lines: 15): 65 total.
  R = A_R or x_p, L = A_L or Y_p: 65 total.
 No 63 found. Released missing_lemma.
+
+## L-meta-69942 (solid prove, 45 pts): 5x5 table 9637954, AND/OR/NOT <= 8
+Rows r0 {c1}, r1 {c1}, r2 {c2}, r3 {c1,c2}, r4 {c0,c3}. `SYM=1 SOLVER=<s> python3 tools/promise_sat.py rep 5 5 9637954 8`:
+656 vars, 97924 clauses, UNSAT on all three solvers (cadical153, glucose4, maplechrono) in about 5 min. Released statement_seems_false.
+
+## L-meta-69797 (solid prove, 47 pts): 5x5 table 7507041, AND/OR/NOT <= 6
+`SYM=1 python3 tools/promise_sat.py rep 5 5 7507041 6`: 468 vars, 56739 clauses, UNSAT (3 solvers, 10 s). Released statement_seems_false.
+(Refute twins need an LRAT certificate checked in-file; merged 4x4 size-3 one, L_meta_61139, is 33 KB: 5x5 at 6-8 gates is out of reach.)
+
+## L-meta-76306 (solid refute, 59 pts): no Monotone2 circuit <= 14 (ReadsBack 12) represents 6x6 table 21231567179 (bit 6i+j)
+Rows: r0 {c0,c1,c3}, r1 {c0,c2}, r2 {}, r3 {c5}, r4 {c0,c4,c5}, r5 {c0,c1,c4}.
+Search: `MONO=1 SYM=1 SOLVER=<s> python3 tools/promise_sat.py rep 6 6 21231567179 14` (3 solvers) and S=13 (cadical).

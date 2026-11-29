@@ -1,0 +1,13 @@
+n=5 m=5 mask=7507041 S=6 mono=0
+NO CIRCUIT FOUND
+==> /home/runner/work/P-equals-NP-daily-agent-/P-equals-NP-daily-agent-/work/2026-11-29T1723Z/L-meta-69797/cadical153.out <==
+vars 468 clauses 56739
+UNSAT
+
+==> /home/runner/work/P-equals-NP-daily-agent-/P-equals-NP-daily-agent-/work/2026-11-29T1723Z/L-meta-69797/glucose4.out <==
+vars 468 clauses 56739
+UNSAT
+
+==> /home/runner/work/P-equals-NP-daily-agent-/P-equals-NP-daily-agent-/work/2026-11-29T1723Z/L-meta-69797/maplechrono.out <==
+vars 468 clauses 56739
+UNSAT
