@@ -37,7 +37,16 @@ Two repository secrets (Settings → Secrets and variables → Actions):
 - `CLAUDE_CODE_OAUTH_TOKEN`: from `claude setup-token`
 - `PNP_GH_TOKEN`: a classic token with `public_repo` and `workflow` scopes (forks, pushes, opens the PR)
 
-Each run's full transcript (the agent's reasoning and tool calls) is saved to `logs/transcripts/`.
+## What each run saves
+
+- `work/<run>/CALCULATIONS.md`: the run's calculations, written as it works: each unit's statement, small
+  cases by hand, every search and solver run with its command, time and result, and the Lean build result.
+- `work/<run>/`: every script, solver output and Lean attempt of the run (also what it left in `/tmp`
+  and the Lean files it made in the fork). Files over 10 MB are listed in `LARGE_FILES.md` with their sha256.
+- `logs/threads/<run>.md`: every command and file of the run in full, with the output each one gave.
+- `logs/transcripts/<run>.jsonl`: the raw tool calls and outputs. The model's thinking and running
+  commentary are removed (`tools/render_thread.py --strip`); only calculations and results are kept.
+- `logs/<date>-<unit>.md`: one work log per unit, and `logs/INDEX.md`: one line per unit.
 
 ## When something goes wrong
 
