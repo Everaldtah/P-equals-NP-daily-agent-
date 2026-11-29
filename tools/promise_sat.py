@@ -80,10 +80,20 @@ if os.environ.get('MONO'):
 for w_ in [int(t) for t in os.environ.get('FORBID','').split(',') if t]:
     for g in range(S): cl.append([-A[g][w_]]); cl.append([-B[g][w_]])
 for p in range(P): cl.append([val[out,p] if tv[p] else -val[out,p]])
+# JOINT=1: some wire (selector GO) also equals the complement table (shared circuit for A and not A).
+GO={}
+if os.environ.get('JOINT'):
+    GO={w:nv() for w in range(N+S)}
+    enc=CardEnc.equals(lits=list(GO.values()),bound=1,top_id=cnt[0]); cnt[0]=max(cnt[0],enc.nv); cl+=enc.clauses
+    for w,x in GO.items():
+        for p in range(P):
+            if w<N:
+                if pts[p][w]==tv[p]: cl.append([-x])
+            else: cl.append([-x, -val[w,p] if tv[p] else val[w,p]])
 # every gate except last is used
 for g in range(S-1):
     w=N+g
-    cl.append([A[h][w] for h in range(g+1,S)]+[B[h][w] for h in range(g+1,S)])
+    cl.append([A[h][w] for h in range(g+1,S)]+[B[h][w] for h in range(g+1,S)]+([GO[w]] if GO else []))
 # SYM=1: adjacent independent gates (not the output) are ordered by first operand.
 if os.environ.get('SYM'):
     for g in range(S-2):
@@ -108,4 +118,5 @@ if s.solve():
         for o,a,b in res: wv.append(wv[a]&wv[b] if o=='and' else wv[a]|wv[b] if o=='or' else 1-wv[a])
         ok&=wv[-1]==tv[p]
     print('verified',ok)
+    if GO: print('JOINT',[w for w,x in GO.items() if x in M][0])
 else: print('UNSAT')

@@ -38,3 +38,10 @@
 | 2026-11-28 | L-meta-58169 | submitted: PR #63433 (two-lit circuit, tools/twolit_auto.sh) |
 | 2026-11-28 | L-meta-54362 | released: out_of_time (4x6 <=10 AND/OR; 9+OR y0 UNSAT, full S=10 SAT unfinished in 27 min) |
 | 2026-11-28 | L-meta-54254 | released: statement_seems_false (4x6 <=9 AND/OR: full SAT search UNSAT, maplechrono 5.5 min) |
+| 2026-11-29 | L-clb-212 | released: missing_lemma (refute = lower bound for a <=15-gate joint table+complement circuit; 16 SAT, 15 unresolved in 23 min) |
+| 2026-11-29 | L-meta-17237 | released: out_of_time (hard 45-gate PG(2,3) step, taken with 10 min left) |
+| 2026-11-29 | L-meta-7858 | released: missing_lemma (PG(2,3) structural step; already reduced 3 ways on main) |
+| 2026-11-29 | L-meta-60908 | released: out_of_time (4x6 RepSizeAtMost 11 refute; needs LRAT/live-set certificate generator) |
+| 2026-11-29 | L-meta-18847 | released: out_of_time (hard 43-gate C4-free incidence circuit, beats E+vc-1) |
+| 2026-11-29 | L-meta-57207 | released: out_of_time (one-NOT refute on 8 vertices) |
+| 2026-11-29 | L-meta-57273 | released: missing_lemma (one-NOT refute; plain LRAT lower bound on 8 vertices > 450 MB) |

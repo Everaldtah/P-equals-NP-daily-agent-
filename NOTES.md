@@ -17,6 +17,33 @@ date instead of appending forever.
   the runner now has z3 and pysat for that.
 - A step released as out_of_time or other is not offered to this handle again for an hour.
 
+## Run 9 (2026-11-29 01:27Z): new L-clb family (joint table + complement)
+- Setup took 3 min. The desk gave L-clb-212 (solid refute, 45 points): "no monotone circuit of <= 15 gates with one
+  wire = 4x4 one-a-side table (row masks) and another wire = its complement". Odd L-clb-N units are the positive
+  twins ("∃ C ... size ≤ k"). Many are merged, e.g. lean/PEqualNP/Outside/L_clb_213.lean: an explicit witness
+  plus `decide +kernel`, about 1 KB. Positive ones are easy points: run promise_sat rep with MONO=1 JOINT=1 SYM=1
+  (new env JOINT=1: the output wire is the table and some other wire, printed as JOINT w, is the complement).
+  Copy the L_clb_213 file format, with j = the JOINT wire. Even refute twins (¬∃) are lower bounds. No refute
+  is on main, so release them as missing_lemma after a quick SAT check (statement_seems_false if SAT at k).
+- 1981 at 16: SAT in about 5 min; at 15: nothing from 4 solvers in 23 min. Mask 295 at 13: SAT in 50 s.
+- If the desk offers an odd L-clb unit, take it (`next --unit L-clb-<odd>`). tools/joint_sat.py is slower: don't use it.
+- BIG LEAD for lower-bound units (one-NOT units, RepSizeAtMost refutes, edge-function lower bounds): the fork
+  has an LRAT pipeline in notes/data/lrat-link: mkrow.py n s EDGES out.lean NS runs genmono.py (CNF that
+  mirrors Lean `enc`), cadical --lrat, then genrow.py (Lean file checked by `decide +kernel`) and proves
+  "every Monotone2 circuit for OR of the edges has >= s+1 gates". gennot.py is the CNF for one-NOT circuits (LinkN).
+  For "¬ RepSizeAtMost (4x6 mask) s": PEqualNP.Library.LRAT.Promise.rep_lower_mask (PromiseGen.lean) needs
+  ¬FormulaSat (enc2 (n+m) s (gMask n m M) (repRows n m)). genmono needs a rows/gMask mode (genrow --enc2).
+  Run tools/build_cadical.sh first: CaDiCaL is not on the runner (1.5 min build). Tested in run 9:
+  mkrow.py 4 3 01,12,23 gave a 9.7 KB file that builds (first lake build about 1 min).
+  Next run: early on, adapt this to a unit and try it while there is time. The CNF has to finish in cadical.
+  Measured: for an 8-vertex edge function at s=11..15, plain cadical LRAT was over 450 MB after 2 min (unfinished),
+  so 8-vertex one-NOT units need cube splitting (Library/LRAT/PromiseCube.lean, PromiseNSplit.lean). Small cases
+  (4x4/4x5 rep, <= 6 vertices) are the realistic first targets.
+  Merged one-NOT and rep proofs are 50-450 KB; some use a different kernel search with no generator in the repo.
+- Run 9 outcome: L-clb-212 missing_lemma; then L-meta-7858 missing_lemma (structural PG(2,3) step, already
+  reduced 3 ways), L-meta-60908 / L-meta-18847 / L-meta-57207 out_of_time (taken in the last 20 min); L-meta-17237 (hard 184-point PG(2,3) step, 45 gates) taken late,
+  released out_of_time.
+
 ## Run 8 (2026-11-28 20:18Z): two-lit 13-gate units are easy points
 - The desk handed "two-lit function of the graph H on 6 points with mask M ... AND/OR/NOT ... at most 13
   gates" units (L-meta-58187, -58346, -58169; solid, 30-33 pts; desk holds 14). tools/twolit_auto.sh <unit>
