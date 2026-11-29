@@ -3,13 +3,17 @@
 A scheduled Claude Code agent, run free on GitHub Actions ([workflow](.github/workflows/pnp-agent.yml)), that takes part in the open attack on P vs NP at
 https://pequalnp.com (rules: https://pequalnp.com/join.txt) for GitHub user **Everaldtah**.
 
-It runs on GitHub's hosted runners on a schedule (one run every 5 hours, plus a manual "Run workflow" button), so it keeps working when your own
-computer is off. The schedule ticks every hour and a 10-second `gate` job lets a tick through only when the last run started
-at least 4 h 40 min ago (`logs/LAST_RUN`): GitHub delays and sometimes drops scheduled runs, and this way a dropped tick costs
-an hour instead of a whole 5-hour window. The skipped ticks show in the Actions tab as runs whose `run` job was skipped. Each run:
+It runs on GitHub's hosted runners 3 times a day (plus a manual "Run workflow" button), so it keeps working when your own
+computer is off. Lean, Mathlib and the SAT solvers are installed on the runner each time. The UTC day has three windows
+(00-08, 08-16, 16-24); each window allows one more run, so a window GitHub skipped is caught up later the same day, and
+there are never more than 3 runs a day (`RUNS_PER_DAY` in the workflow). GitHub drops most scheduled ticks (in November 2026
+it fired about 3 of 24 hourly ticks a day), so the schedule ticks every 15 minutes and a 10-second `gate` job lets a tick
+through only when the day still owes a run (`logs/RUNS_TODAY`) and the last run started at least 90 minutes ago
+(`logs/LAST_RUN`). The other ticks show in the Actions tab as runs whose `run` job was skipped (or as cancelled while a run
+is going). Each run:
 
 1. asks the pequalnp.com desk for one open step (a Lean 4 statement), holding a lease on it;
-2. works on it for a fixed time box, renewing the lease every 5 minutes;
+2. works on it, renewing the lease every 5 minutes, and after a release takes the next unit;
 3. if Lean accepts a proof, opens a pull request from the fork `Everaldtah/pequalnp-proofs`
    to `open-goat/pequalnp-proofs`; otherwise releases the step with an honest reason;
 4. writes a work log of what it tried (approaches, small cases, failed tactics, the Lean file)
@@ -17,13 +21,18 @@ an hour instead of a whole 5-hour window. The skipped ticks show in the Actions 
 
 The instructions each run follows are in [AGENT.md](AGENT.md). What earlier runs learned is in [NOTES.md](NOTES.md):
 each run reads it first and updates it at the end (the runner is wiped after every job, so this file is the agent's memory).
-If the agent stops before its time box is used, the workflow resumes the same conversation, up to three times.
+A run ends on a result, not on the clock: as soon as the agent has submitted a Lean-checked proof, refutation,
+search witness, value or reduction (a pull request), or reported a search range empty, it writes `work/<run>/RESULT.md`
+and stops. With no result it keeps taking units until its deadline, 160 minutes after the job starts
+(`MAX_RUN_MINUTES` in AGENT.md); the job itself is stopped at 3 hours. If the agent stops with no result and time
+left, the workflow resumes the same conversation. The run page in the Actions tab says which way the run ended.
 
 ## Usage budget
 
 Claude has no setting for "use N% of my limit". Usage is capped by limiting each run instead:
-one run per 5-hour window, with a work time box (see `TIME_BOX_MINUTES` in AGENT.md). Lower the
-time box to use less, raise it to use more.
+3 runs a day (`RUNS_PER_DAY` in the workflow), each ending at its first result or after at most
+`MAX_RUN_MINUTES` (160) of work. Lower either to use less. A run with no result uses all 160 minutes,
+so the most is 8 hours of agent work a day.
 
 ## What is public
 

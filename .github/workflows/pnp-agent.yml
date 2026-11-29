@@ -1,15 +1,19 @@
-# Runs the P vs NP agent on GitHub's free hosted runners, once every 5 hours, whether or not
-# your own computer is on. Usage cap: one run per 5-hour window, a time box (AGENT.md) and a turn limit.
+# Runs the P vs NP agent on GitHub's free hosted runners, 3 times a day, whether or not your own
+# computer is on. A run ends when the agent has a result (a submitted, Lean-checked proof, refutation,
+# witness or reduction, or an exhausted search range) and lasts at most 3 hours. Usage cap: RUNS_PER_DAY
+# runs per UTC day, MAX_RUN_MINUTES (AGENT.md) per run and a turn limit.
 #
-# Why hourly ticks: GitHub delays scheduled runs under load and sometimes drops them entirely, so a
-# single "every 5 hours" cron can silently miss a whole window. The schedule ticks every hour, and the
-# small `gate` job (about 10 seconds) lets a tick through only when the last agent run started at least
-# MIN_GAP_MINUTES ago (logs/LAST_RUN). A dropped tick then costs one hour, not five.
+# The day is cut into RUNS_PER_DAY windows (00-08, 08-16, 16-24 UTC). Each window allows one more run:
+# by the end of window k at most k+1 runs, so a window GitHub missed is caught up in the next one, and
+# never more than RUNS_PER_DAY runs a day. Why ticks every 15 minutes: from 2026-11-26 to 11-29 GitHub fired
+# only about 3 of the 24 hourly ticks a day. The small `gate` job (about 10 seconds) lets a tick through
+# only when the day still owes a run (logs/RUNS_TODAY) and the last run started at least MIN_GAP_MINUTES
+# ago (logs/LAST_RUN); every other tick shows in the Actions tab as a run whose `run` job was skipped.
 name: pnp-agent
 
 on:
   schedule:
-    - cron: "17 * * * *"     # every hour at :17; the gate turns this into one run per ~5 hours
+    - cron: "7,22,37,52 * * * *"   # every 15 minutes; the gate turns this into 3 runs a day
   workflow_dispatch:         # "Run workflow" button for a manual run
     inputs:
       force:
@@ -25,7 +29,8 @@ permissions:
   contents: write
 
 env:
-  MIN_GAP_MINUTES: "280"     # 4 h 40 min: with hourly ticks, one run per 5-hour window
+  RUNS_PER_DAY: "3"          # one per 8-hour UTC window, missed windows caught up the same day
+  MIN_GAP_MINUTES: "90"      # a catch-up run never starts within 90 minutes of the last one
 
 jobs:
   gate:
@@ -45,28 +50,33 @@ jobs:
           if [ "$EVENT" = "workflow_dispatch" ] && [ "$FORCE" = "true" ]; then
             echo "Manual run with force: no gate."; echo "go=true" >> "$GITHUB_OUTPUT"; exit 0
           fi
-          # Read LAST_RUN from the branch as it is now, not from the commit this tick was queued on.
-          if raw=$(gh api "repos/$REPO/contents/logs/LAST_RUN?ref=$BRANCH" -H "Accept: application/vnd.github.raw" 2>/dev/null); then
-            last=$(printf '%s' "$raw" | tr -dc '0-9')
-          else
-            last=""
-          fi
+          # Read the files from the branch as it is now, not from the commit this tick was queued on.
+          get() { gh api "repos/$REPO/contents/$1?ref=$BRANCH" -H "Accept: application/vnd.github.raw" 2>/dev/null || true; }
+          last=$(get logs/LAST_RUN | tr -dc '0-9')
+          counted=$(get logs/RUNS_TODAY)                    # "YYYY-MM-DD N": runs started on that UTC day
+          today=$(date -u +%F)
+          n=$(printf '%s' "${counted#* }" | tr -dc '0-9'); n=${n:-0}
+          [ "${counted%% *}" = "$today" ] || n=0
+          hour=$(date -u +%H)
+          window=$(( 10#$hour * RUNS_PER_DAY / 24 ))        # 0, 1 or 2
           now=$(date +%s)
-          if [ -z "$last" ]; then
-            echo "No logs/LAST_RUN yet: run."; echo "go=true" >> "$GITHUB_OUTPUT"; exit 0
-          fi
-          age=$(( (now - last) / 60 ))
-          if [ "$age" -ge "$MIN_GAP_MINUTES" ]; then
-            echo "Last run started $age min ago (>= $MIN_GAP_MINUTES): run."; echo "go=true" >> "$GITHUB_OUTPUT"
+          age=$(( ${last:-0} > 0 ? (now - last) / 60 : 99999 ))
+          say() { echo "$1"; echo "go=$2" >> "$GITHUB_OUTPUT"; }
+          if [ "$n" -ge "$RUNS_PER_DAY" ]; then
+            say "$n runs today already (the most is $RUNS_PER_DAY): skip this tick." false
+          elif [ "$n" -gt "$window" ]; then
+            say "$n runs today, window $((window + 1)) of $RUNS_PER_DAY already has its run: skip this tick." false
+          elif [ "$age" -lt "$MIN_GAP_MINUTES" ]; then
+            say "Run $((n + 1)) of today is due, but the last run started $age min ago (< $MIN_GAP_MINUTES): skip this tick." false
           else
-            echo "Last run started $age min ago (< $MIN_GAP_MINUTES): skip this tick."; echo "go=false" >> "$GITHUB_OUTPUT"
+            say "Run $((n + 1)) of $RUNS_PER_DAY today (window $((window + 1))): run." true
           fi
 
   run:
     needs: gate
     if: needs.gate.outputs.go == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 130     # keep above TIME_BOX_MINUTES + 45
+    timeout-minutes: 180     # a run never lasts more than 3 hours (the agent itself stops by 165 minutes)
     steps:
       - uses: actions/checkout@v7
         with:
@@ -75,6 +85,12 @@ jobs:
       - name: Record the start time
         run: |
           mkdir -p logs && date +%s > logs/LAST_RUN
+          echo "RUN_START=$(cat logs/LAST_RUN)" >> "$GITHUB_ENV"
+          # Count this run for today (the gate reads it: at most RUNS_PER_DAY runs per UTC day).
+          today=$(date -u +%F); counted=$(cat logs/RUNS_TODAY 2>/dev/null || true)
+          n=$(printf '%s' "${counted#* }" | tr -dc '0-9'); n=${n:-0}
+          [ "${counted%% *}" = "$today" ] || n=0
+          echo "$today $((n + 1))" > logs/RUNS_TODAY
           STAMP=$(date -u +%Y-%m-%dT%H%MZ)
           # This run's calculations (scripts, solver output, Lean attempts, CALCULATIONS.md) go in work/<run>/.
           mkdir -p "work/$STAMP"
@@ -115,18 +131,31 @@ jobs:
           mkdir -p logs/transcripts
           T="logs/transcripts/$RUN_STAMP.jsonl"
           echo "TRANSCRIPT=$T" >> "$GITHUB_ENV"
-          TB=$(grep -oE 'TIME_BOX_MINUTES:[[:space:]]*[0-9]+' AGENT.md | grep -oE '[0-9]+$' || true)
-          TB=${TB:-60}
-          DEADLINE=$(( $(date +%s) + TB * 60 ))
+          # The run ends on a result (AGENT.md, When the run ends), or at the deadline: at most MAX_RUN_MINUTES
+          # (capped at 160) after the job started, so with setup and saving the job stays under 3 hours.
+          CAP=$(grep -oE 'MAX_RUN_MINUTES:[[:space:]]*[0-9]+' AGENT.md | grep -oE '[0-9]+$' || true)
+          CAP=${CAP:-160}; [ "$CAP" -le 160 ] || CAP=160
+          START=${RUN_START:-$(date +%s)}
+          DEADLINE=$(( START + CAP * 60 ))
           END_UTC=$(date -u -d "@$DEADLINE" +%H:%MZ)
-          echo "Time box: $TB minutes, ends at $END_UTC"
-          FLAGS=(--model claude-opus-5-5 --max-turns 200 --dangerously-skip-permissions --output-format stream-json --verbose)
+          START_ISO=$(date -u -d "@$START" +%Y-%m-%dT%H:%M:%SZ)
+          ME=$(gh api user --jq .login 2>/dev/null || echo Everaldtah)
+          echo "Ends on a result, or at $END_UTC ($CAP minutes after the start) at the latest"
+          # A result: a pull request opened by this account since the run started, or $WORK/RESULT.md.
+          has_result() {
+            [ -s "$WORK/RESULT.md" ] && return 0
+            n=$(gh pr list --repo open-goat/pequalnp-proofs --author "$ME" --state all --search "created:>=$START_ISO" --json number --jq length 2>/dev/null || echo 0)
+            [ "${n:-0}" -gt 0 ]
+          }
+          FLAGS=(--model claude-opus-5-5 --max-turns 400 --dangerously-skip-permissions --output-format stream-json --verbose)
           PROMPT="You are running unattended in a GitHub Actions job in the repository checkout (the current directory).
-          Follow AGENT.md exactly. Today is $(date -u +%Y-%m-%d). Your time box is $TB minutes and ends at $END_UTC
-          (UTC). Run 'date -u' before every new step and every few tool calls: you cannot judge elapsed time
-          without it. Use the whole time box: never sit idle, give a hard step at least 20 minutes, and after
-          you submit or release a step take the next one while 15 minutes or more remain. Ten minutes before
-          the end, release whatever you hold with an honest reason and write the logs.
+          Follow AGENT.md exactly. Today is $(date -u +%Y-%m-%d). This run ends on a RESULT, not on the clock
+          (AGENT.md, When the run ends): keep taking and working on units until you have one, then finish the
+          logs, write $WORK/RESULT.md and stop. The hard deadline is $END_UTC (UTC): if you have no result by
+          ten minutes before it, release whatever you hold with an honest reason and write the logs.
+          Run 'date -u' before every new step and every few tool calls: you cannot judge elapsed time
+          without it. Never sit idle, give a hard unit at least 20 minutes, and after a release take the next
+          unit at once while 15 minutes or more remain.
           Read NOTES.md first: it holds what earlier runs learned. Before you finish, update NOTES.md with
           anything the next run should know (keep it short). Do not save memories under ~/.claude: this
           runner is wiped after the job, only files in this repository survive.
@@ -139,17 +168,22 @@ jobs:
           output and Lean attempt of this run there instead of /tmp (build tools such as CaDiCaL in /tmp, not there),
           and keep $WORK/CALCULATIONS.md up to date as you go (see AGENT.md, Recording the calculations).
           Never print, echo, log or commit any token or environment variable value."
-          s0=$(date +%s)
-          timeout "$(( TB + 15 ))m" claude -p "$PROMPT" "${FLAGS[@]}" > "$T" || echo "agent exited with $?"
-          # If the agent stops early, resume the same conversation until the time box is used.
-          for i in 2 3 4; do
+          s0=$(date +%s); left=$(( (DEADLINE - s0) / 60 ))
+          timeout -k 60 "$(( left + 5 ))m" claude -p "$PROMPT" "${FLAGS[@]}" > "$T" || echo "agent exited with $?"
+          # If the agent stops with no result and time left, resume the same conversation.
+          ended="no_result"
+          for i in 2 3 4 5 6 7 8; do
+            if has_result; then ended="result"; break; fi
             now=$(date +%s); left=$(( (DEADLINE - now) / 60 ))
             [ "$left" -ge 15 ] || break
-            if [ $(( now - s0 )) -lt 120 ]; then echo "::warning::last session ended within 2 minutes; not resuming"; break; fi
-            echo "Agent stopped with $left minutes left; resuming (session $i)"
+            if [ $(( now - s0 )) -lt 120 ]; then echo "::warning::last session ended within 2 minutes; not resuming"; ended="error"; break; fi
+            echo "Agent stopped with no result and $left minutes left; resuming (session $i)"
             s0=$now
-            timeout "$(( left + 15 ))m" claude -p --continue "You stopped with $left minutes left in the time box, which ends at $END_UTC. Keep working as AGENT.md and join.txt say: take the next step now (tools/pnp.sh next), work on it, log it in logs/ and $WORK/CALCULATIONS.md, and stop only near $END_UTC. Do not commit or push." "${FLAGS[@]}" >> "$T" || echo "agent exited with $?"
+            timeout -k 60 "$(( left + 5 ))m" claude -p --continue "You stopped at $(date -u +%H:%MZ) with no result yet (no pull request since the run started, no $WORK/RESULT.md) and $left minutes before the hard deadline $END_UTC. Keep working as AGENT.md says: take the next unit now (tools/pnp.sh next), work on it, record it in logs/ and $WORK/CALCULATIONS.md. Stop when you have a result (AGENT.md, When the run ends) or ten minutes before $END_UTC. Do not commit or push." "${FLAGS[@]}" >> "$T" || echo "agent exited with $?"
           done
+          if [ "$ended" = no_result ] && has_result; then ended="result"; fi
+          echo "RUN_ENDED=$ended" >> "$GITHUB_ENV"
+          echo "Run ended on: $ended after $(( ($(date +%s) - START) / 60 )) minutes"
 
       - name: Save the calculations
         if: always()
@@ -244,7 +278,13 @@ jobs:
           rows = ["| session | outcome | turns | minutes |", "|---|---|---|---|"]
           for i, r in enumerate(results, 1):
               rows.append(f"| {i} | {r.get('subtype')}{' (error)' if r.get('is_error') else ''} | {r.get('num_turns')} | {round((r.get('duration_ms') or 0) / 60000, 1)} |")
-          text = "\n".join(rows) + "\n\n" + (str(results[-1].get("result") or "")[:4000] if results else "No result from the agent.")
+          ended = os.environ.get("RUN_ENDED") or "unknown"
+          head = {"result": "Ended on a result.", "no_result": "Ended with no result (deadline reached or the agent stopped).",
+                  "error": "Ended early: the agent stopped within 2 minutes."}.get(ended, "Ended: " + ended)
+          rpath = os.path.join(os.environ.get("WORK", ""), "RESULT.md")
+          if os.path.exists(rpath):
+              head += "\n\n" + open(rpath, encoding="utf-8", errors="ignore").read()[:3000]
+          text = head + "\n\n" + "\n".join(rows) + "\n\n" + (str(results[-1].get("result") or "")[:4000] if results else "No result from the agent.")
           with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
               f.write("## Agent run\n\n" + text + "\n")
           print(text)
