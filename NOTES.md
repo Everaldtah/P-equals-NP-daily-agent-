@@ -17,6 +17,24 @@ date instead of appending forever.
   the runner now has z3 and pysat for that.
 - A step released as out_of_time or other is not offered to this handle again for an hour.
 
+## Run 10 (2026-11-29 10:44Z): 2 PRs from 5x5 rep refute/prove twins (67380, 67434)
+- Setup 5 min (clone, reset to upstream/main, pnp.sh setup; build_cadical.sh in the background works).
+- L-meta-59396 (hard refute, 203 pts): "one NOT gate CAN shorten" edge function on 8 vertices, 18 edges.
+  Needs a monotone lower-bound certificate (merged sibling L-meta-59399, the "saves nothing" form, is a 474 KB
+  custom certificate). ao2_exact.py at S=15/17 (mono) and S=15 (NOT=1) all unfinished in 15 min. Biclique cover
+  gives 18 monotone. Released missing_lemma. Release these at once next time unless a certificate generator exists.
+- L-meta-11094 (hard prove, 230 pts, TopForm family, defs in lean/PEqualNP/Defs/TopForm.lean): "∃ c, least AO
+  circuit in TopForm with a junk AND => 2|E| <= size+1+c*sqrt(n+1)". Research theorem; work/.../junk_small.py
+  enumerates all least circuits on small graphs: n=4 and n=5 (sizes <= 7) have NO least TopForm circuit with junk.
+  Released missing_lemma.
+- EASY POINTS: "Side-five table <mask>: no AND/OR circuit of at most k gates ... one row and one column" refutes
+  (L-meta-63187): run MONO=1 SYM=1 tools/promise_sat.py rep 5 5 <mask> k (SAT in 10 s), release statement_seems_false,
+  then `next --unit <twin>` (twin_of in .pnp/<unit>.json, the odd/even neighbour), emit_lean.py <uid> <skel> "<gates>" 10,
+  check, submit: 3 minutes total (PRs 67380, 67434). Take every "Side-five table" unit the desk offers. Before submit, delete leftover skeletons of released units (submit refuses).
+- L-meta-18023 / L-meta-11094 / L-meta-11092 (C4-free "two-level" family) are research conjectures: release at once.
+- New tools: tools/biclique_ub.py (biclique-cover upper bound for an edge function), tools/topform_junk_small.py.
+- tail: plain `tail -3` fails on this runner (uutils); use `tail -n 3`.
+
 ## Run 9 (2026-11-29 01:27Z): new L-clb family (joint table + complement)
 - Setup took 3 min. The desk gave L-clb-212 (solid refute, 45 points): "no monotone circuit of <= 15 gates with one
   wire = 4x4 one-a-side table (row masks) and another wire = its complement". Odd L-clb-N units are the positive

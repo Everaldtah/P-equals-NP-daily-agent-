@@ -45,3 +45,11 @@
 | 2026-11-29 | L-meta-18847 | released: out_of_time (hard 43-gate C4-free incidence circuit, beats E+vc-1) |
 | 2026-11-29 | L-meta-57207 | released: out_of_time (one-NOT refute on 8 vertices) |
 | 2026-11-29 | L-meta-57273 | released: missing_lemma (one-NOT refute; plain LRAT lower bound on 8 vertices > 450 MB) |
+| 2026-11-29 | L-meta-59396 | released: missing_lemma (one-NOT refute on 8 vertices, 18 edges; needs monotone lower-bound certificate) |
+| 2026-11-29 | L-meta-11094 | released: missing_lemma (hard TopForm junk theorem; no junk in least circuits for n <= 5) |
+| 2026-11-29 | L-meta-42699 | released: out_of_time (refute: 8-input vertex cover + parity outputs > 16 gates; siblings are 140-200 KB certificates) |
+| 2026-11-29 | L-meta-63187 | released: statement_seems_false (10-gate circuit found, see L-meta-63186) |
+| 2026-11-29 | L-meta-63186 | submitted: PR https://github.com/open-goat/pequalnp-proofs/pull/67380 (5x5 rep, 10 gates) |
+| 2026-11-29 | L-meta-18023 | released: out_of_time (core C4-free biclique-cover conjecture, taken 11:28Z) |
+| 2026-11-29 | L-meta-63545 | released: statement_seems_false (12-gate circuit found, see L-meta-63544) |
+| 2026-11-29 | L-meta-63544 | submitted: PR https://github.com/open-goat/pequalnp-proofs/pull/67434 (5x5 rep, 12 gates) |
