@@ -21,18 +21,19 @@ is going). Each run:
 
 The instructions each run follows are in [AGENT.md](AGENT.md). What earlier runs learned is in [NOTES.md](NOTES.md):
 each run reads it first and updates it at the end (the runner is wiped after every job, so this file is the agent's memory).
-A run ends on a result, not on the clock: as soon as the agent has submitted a Lean-checked proof, refutation,
-search witness, value or reduction (a pull request), or reported a search range empty, it writes `work/<run>/RESULT.md`
-and stops. With no result it keeps taking units until its deadline, 160 minutes after the job starts
-(`MAX_RUN_MINUTES` in AGENT.md); the job itself is stopped at 3 hours. If the agent stops with no result and time
-left, the workflow resumes the same conversation. The run page in the Actions tab says which way the run ended.
+A run keeps solving until its deadline, 165 minutes after the job starts (`MAX_RUN_MINUTES` in AGENT.md;
+the job itself is stopped at 3 hours). After each submitted proof, refutation, witness, value or reduction
+(a pull request) it adds it to `work/<run>/RESULTS.md` and takes the next unit at once; after a release, the
+same. Ten minutes before the deadline it pauses: the unit it holds goes in `logs/CARRYOVER.md` (what is
+done, the files, the next step), and the next run asks the desk for that unit back and continues it.
+If the agent stops early with time left, the workflow resumes the same conversation. The run page in the
+Actions tab lists the pull requests the run opened.
 
 ## Usage budget
 
 Claude has no setting for "use N% of my limit". Usage is capped by limiting each run instead:
-3 runs a day (`RUNS_PER_DAY` in the workflow), each ending at its first result or after at most
-`MAX_RUN_MINUTES` (160) of work. Lower either to use less. A run with no result uses all 160 minutes,
-so the most is 8 hours of agent work a day.
+3 runs a day (`RUNS_PER_DAY` in the workflow), each working `MAX_RUN_MINUTES` (165). Lower either to use
+less. That is at most about 8 hours 15 minutes of agent work a day.
 
 ## What is public
 

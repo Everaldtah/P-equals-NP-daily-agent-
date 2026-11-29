@@ -1,7 +1,8 @@
 # Runs the P vs NP agent on GitHub's free hosted runners, 3 times a day, whether or not your own
-# computer is on. A run ends when the agent has a result (a submitted, Lean-checked proof, refutation,
-# witness or reduction, or an exhausted search range) and lasts at most 3 hours. Usage cap: RUNS_PER_DAY
-# runs per UTC day, MAX_RUN_MINUTES (AGENT.md) per run and a turn limit.
+# computer is on. Each run keeps taking and solving new units until its deadline (MAX_RUN_MINUTES in
+# AGENT.md, 165 minutes after the job starts; the job is stopped at 3 hours), then pauses: unfinished work
+# goes in logs/CARRYOVER.md and the next run continues it. Usage cap: RUNS_PER_DAY runs per UTC day and
+# MAX_RUN_MINUTES per run.
 #
 # The day is cut into RUNS_PER_DAY windows (00-08, 08-16, 16-24 UTC). Each window allows one more run:
 # by the end of window k at most k+1 runs, so a window GitHub missed is caught up in the next one, and
@@ -76,7 +77,7 @@ jobs:
     needs: gate
     if: needs.gate.outputs.go == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 180     # a run never lasts more than 3 hours (the agent itself stops by 165 minutes)
+    timeout-minutes: 180     # a run never lasts more than 3 hours (the agent pauses 155 minutes in, is stopped by 171)
     steps:
       - uses: actions/checkout@v7
         with:
@@ -136,34 +137,28 @@ jobs:
           RAW="$RUNNER_TEMP/transcript.jsonl"; : > "$RAW"
           echo "TRANSCRIPT=$T" >> "$GITHUB_ENV"; echo "RAW=$RAW" >> "$GITHUB_ENV"
           export T RAW
-          # The run ends on a result (AGENT.md, When the run ends), or at the deadline: at most MAX_RUN_MINUTES
-          # (capped at 160) after the job started, so with setup and saving the job stays under 3 hours.
+          # The agent works until the deadline: MAX_RUN_MINUTES (capped at 165) after the job started. It pauses
+          # 10 minutes before it and is stopped 6 minutes after it, so with saving the job stays under 3 hours.
           CAP=$(grep -oE 'MAX_RUN_MINUTES:[[:space:]]*[0-9]+' AGENT.md | grep -oE '[0-9]+$' || true)
-          CAP=${CAP:-160}; [ "$CAP" -le 160 ] || CAP=160
+          CAP=${CAP:-165}; [ "$CAP" -le 165 ] || CAP=165
           START=${RUN_START:-$(date +%s)}
           DEADLINE=$(( START + CAP * 60 ))
           END_UTC=$(date -u -d "@$DEADLINE" +%H:%MZ)
-          START_ISO=$(date -u -d "@$START" +%Y-%m-%dT%H:%M:%SZ)
-          ME=$(gh api user --jq .login 2>/dev/null || echo Everaldtah)
-          echo "Ends on a result, or at $END_UTC ($CAP minutes after the start) at the latest"
-          # A result: a pull request opened by this account since the run started, or $WORK/RESULT.md.
-          has_result() {
-            [ -s "$WORK/RESULT.md" ] && return 0
-            n=$(gh pr list --repo open-goat/pequalnp-proofs --author "$ME" --state all --search "created:>=$START_ISO" --json number --jq length 2>/dev/null || echo 0)
-            [ "${n:-0}" -gt 0 ]
-          }
+          echo "START_ISO=$(date -u -d "@$START" +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_ENV"
+          echo "Works until $END_UTC ($CAP minutes after the start)"
           FLAGS=(--model claude-opus-5-5 --max-turns 400 --dangerously-skip-permissions --output-format stream-json --verbose)
           PROMPT="You are running unattended in a GitHub Actions job in the repository checkout (the current directory).
-          Follow AGENT.md exactly. Today is $(date -u +%Y-%m-%d). This run ends on a RESULT, not on the clock
-          (AGENT.md, When the run ends): keep taking and working on units until you have one, then finish the
-          logs, write $WORK/RESULT.md and stop. The hard deadline is $END_UTC (UTC): if you have no result by
-          ten minutes before it, release whatever you hold with an honest reason and write the logs.
+          Follow AGENT.md exactly. Today is $(date -u +%Y-%m-%d). This run works until its deadline, $END_UTC (UTC):
+          keep taking units and solving them the whole time. After each submitted result add it to $WORK/RESULTS.md
+          and take the next unit at once; after a release take the next unit at once. Ten minutes before
+          $END_UTC, pause as AGENT.md says (How long a run works): write logs/CARRYOVER.md for the unit you hold,
+          release it as out_of_time, finish the logs and NOTES.md, and stop. The next run continues from there.
           Run 'date -u' before every new step and every few tool calls: you cannot judge elapsed time
-          without it. Never sit idle, give a hard unit at least 20 minutes, and after a release take the next
-          unit at once while 15 minutes or more remain.
-          Read NOTES.md first: it holds what earlier runs learned. Before you finish, update NOTES.md with
-          anything the next run should know (keep it short). Do not save memories under ~/.claude: this
-          runner is wiped after the job, only files in this repository survive.
+          without it. Never sit idle, and give a hard unit at least 20 minutes.
+          Read NOTES.md and logs/CARRYOVER.md first: they hold what earlier runs learned and the work they
+          paused on. Before you finish, update NOTES.md with anything the next run should know (keep it short).
+          Do not save memories under ~/.claude: this runner is wiped after the job, only files in this
+          repository survive.
           Clone the fork into ../pequalnp-proofs (outside this repo); create it first with
           'gh repo fork open-goat/pequalnp-proofs --clone=false' if it does not exist. Prefer the script
           tools/pnp.sh in the fork (setup, next, beat, check, submit, release). python3 has z3 and pysat
@@ -180,22 +175,21 @@ jobs:
           CK=$!
           s0=$(date +%s); left=$(( (DEADLINE - s0) / 60 ))
           timeout -k 60 "$(( left + 5 ))m" claude -p "$PROMPT" "${FLAGS[@]}" > "$RAW" || echo "agent exited with $?"
-          # If the agent stops with no result and time left, resume the same conversation.
-          ended="no_result"
-          for i in 2 3 4 5 6 7 8; do
-            if has_result; then ended="result"; break; fi
+          # If the agent stops early (turn limit, an error, or it thought it was done), resume the same
+          # conversation while 15 minutes or more are left.
+          ended="deadline"
+          for i in $(seq 2 12); do
             now=$(date +%s); left=$(( (DEADLINE - now) / 60 ))
             [ "$left" -ge 15 ] || break
             if [ $(( now - s0 )) -lt 120 ]; then echo "::warning::last session ended within 2 minutes; not resuming"; ended="error"; break; fi
-            echo "Agent stopped with no result and $left minutes left; resuming (session $i)"
+            echo "Agent stopped with $left minutes left; resuming (session $i)"
             s0=$now
-            timeout -k 60 "$(( left + 5 ))m" claude -p --continue "You stopped at $(date -u +%H:%MZ) with no result yet (no pull request since the run started, no $WORK/RESULT.md) and $left minutes before the hard deadline $END_UTC. Keep working as AGENT.md says: take the next unit now (tools/pnp.sh next), work on it, record it in logs/ and $WORK/CALCULATIONS.md. Stop when you have a result (AGENT.md, When the run ends) or ten minutes before $END_UTC. Do not commit or push." "${FLAGS[@]}" >> "$RAW" || echo "agent exited with $?"
+            timeout -k 60 "$(( left + 5 ))m" claude -p --continue "You stopped at $(date -u +%H:%MZ), $left minutes before this run's deadline $END_UTC. The run is not over: keep solving. Take the next unit now (tools/pnp.sh next, or one from logs/CARRYOVER.md), work on it, submit or release it, record it in logs/, $WORK/CALCULATIONS.md and $WORK/RESULTS.md, and keep taking units. Ten minutes before $END_UTC pause as AGENT.md says (write logs/CARRYOVER.md, release what you hold, finish the logs and NOTES.md). Do not commit or push." "${FLAGS[@]}" >> "$RAW" || echo "agent exited with $?"
           done
           kill "$CK" 2>/dev/null || true
           cat "$RUNNER_TEMP/checkpoints.log" 2>/dev/null || true
-          if [ "$ended" = no_result ] && has_result; then ended="result"; fi
           echo "RUN_ENDED=$ended" >> "$GITHUB_ENV"
-          echo "Run ended on: $ended after $(( ($(date +%s) - START) / 60 )) minutes"
+          echo "Run ended ($ended) after $(( ($(date +%s) - START) / 60 )) minutes"
 
       - name: Save and push the calculations
         if: always()
@@ -207,7 +201,12 @@ jobs:
 
       - name: Check the agent's result
         if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
+          # The pull requests this run opened (each one a problem solved this run).
+          gh pr list --repo open-goat/pequalnp-proofs --author Everaldtah --state all --limit 100 \
+            --search "created:>=${START_ISO:-$(date -u +%F)}" --json number,title,url,state > "$RUNNER_TEMP/prs.json" 2>/dev/null || echo "[]" > "$RUNNER_TEMP/prs.json"
           python3 - <<'PY'
           import json, os
           path = os.environ.get("TRANSCRIPT", "")
@@ -224,9 +223,15 @@ jobs:
           for i, r in enumerate(results, 1):
               rows.append(f"| {i} | {r.get('subtype')}{' (error)' if r.get('is_error') else ''} | {r.get('num_turns')} | {round((r.get('duration_ms') or 0) / 60000, 1)} |")
           ended = os.environ.get("RUN_ENDED") or "unknown"
-          head = {"result": "Ended on a result.", "no_result": "Ended with no result (deadline reached or the agent stopped).",
+          head = {"deadline": "Worked until the deadline (or the agent stopped with under 15 minutes left).",
                   "error": "Ended early: the agent stopped within 2 minutes."}.get(ended, "Ended: " + ended)
-          rpath = os.path.join(os.environ.get("WORK", ""), "RESULT.md")
+          try:
+              prs = json.load(open(os.path.join(os.environ["RUNNER_TEMP"], "prs.json"), encoding="utf-8"))
+          except (OSError, ValueError, KeyError):
+              prs = []
+          head += f"\n\n**Pull requests opened this run: {len(prs)}**\n" + "".join(
+              f"\n- [{p.get('title')}]({p.get('url')}) ({str(p.get('state')).lower()})" for p in prs)
+          rpath = os.path.join(os.environ.get("WORK", ""), "RESULTS.md")
           if os.path.exists(rpath):
               head += "\n\n" + open(rpath, encoding="utf-8", errors="ignore").read()[:3000]
           text = head + "\n\n" + "\n".join(rows) + "\n\n" + (str(results[-1].get("result") or "")[:4000] if results else "No result from the agent.")
