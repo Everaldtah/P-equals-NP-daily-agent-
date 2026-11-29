@@ -53,3 +53,12 @@
 | 2026-11-29 | L-meta-18023 | released: out_of_time (core C4-free biclique-cover conjecture, taken 11:28Z) |
 | 2026-11-29 | L-meta-63545 | released: statement_seems_false (12-gate circuit found, see L-meta-63544) |
 | 2026-11-29 | L-meta-63544 | submitted: PR https://github.com/open-goat/pequalnp-proofs/pull/67434 (5x5 rep, 12 gates) |
+| 2026-11-29 | L-meta-51928 | released: missing_lemma (one-NOT saves nothing, 8 vertices) |
+| 2026-11-29 | L-meta-52460 | released: missing_lemma (one-NOT saves nothing, 8 vertices) |
+| 2026-11-29 | L-meta-5285 | released: statement_seems_false (warmup negation of a reduction hypothesis) |
+| 2026-11-29 | L-meta-20579 | released: other (32x32 <= 170 gates, research search) |
+| 2026-11-29 | L-meta-69849 | released: statement_seems_false (5x5 AND/OR/NOT <= 8: SAT search UNSAT) |
+| 2026-11-29 | L-meta-7929 | released: missing_lemma (PG(2,3) 63 gates + AND top: hand constructions give 65) |
+| 2026-11-29 | L-meta-69942 | released: statement_seems_false (5x5 AND/OR/NOT <= 8: UNSAT) |
+| 2026-11-29 | L-meta-69797 | released: statement_seems_false (5x5 AND/OR/NOT <= 6: UNSAT) |
+| 2026-11-29 | L-meta-18198 | released: missing_lemma (PG(2,3) structural lower-bound step) |

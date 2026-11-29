@@ -77,6 +77,15 @@ out=N+S-1
 import os
 if os.environ.get('MONO','0') not in ('','0'):
     for g in range(S): cl.append([-OP[g][2]])
+# NOCONST=1 (rep mode only): no AND of two rows or two columns (constant 0 on the promise points).
+if os.environ.get('NOCONST') and mode=='rep':
+    for g in range(S):
+        for grp in (range(n), range(n, n+m)):
+            for i in grp:
+                for j in grp:
+                    if i<j: cl.append([-OP[g][0],-A[g][i],-B[g][j]])
+# OUTOP=0 (and) / 1 (or) / 2 (not): fix the output gate's operation (to split a search in cases).
+if os.environ.get('OUTOP','')!='': cl.append([OP[S-1][int(os.environ['OUTOP'])]])
 for w_ in [int(t) for t in os.environ.get('FORBID','').split(',') if t]:
     for g in range(S): cl.append([-A[g][w_]]); cl.append([-B[g][w_]])
 for p in range(P): cl.append([val[out,p] if tv[p] else -val[out,p]])
