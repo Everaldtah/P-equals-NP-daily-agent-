@@ -127,10 +127,15 @@ jobs:
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           GH_TOKEN: ${{ secrets.PNP_GH_TOKEN }}
+          GITHUB_TOKEN_S3: ${{ github.token }}   # only so tools/save_run.sh can scrub it
         run: |
+          # The live transcript stays outside the repository; tools/save_run.sh keeps a copy without the
+          # model's thinking in logs/transcripts/ and renders logs/threads/ from it.
           mkdir -p logs/transcripts
           T="logs/transcripts/$RUN_STAMP.jsonl"
-          echo "TRANSCRIPT=$T" >> "$GITHUB_ENV"
+          RAW="$RUNNER_TEMP/transcript.jsonl"; : > "$RAW"
+          echo "TRANSCRIPT=$T" >> "$GITHUB_ENV"; echo "RAW=$RAW" >> "$GITHUB_ENV"
+          export T RAW
           # The run ends on a result (AGENT.md, When the run ends), or at the deadline: at most MAX_RUN_MINUTES
           # (capped at 160) after the job started, so with setup and saving the job stays under 3 hours.
           CAP=$(grep -oE 'MAX_RUN_MINUTES:[[:space:]]*[0-9]+' AGENT.md | grep -oE '[0-9]+$' || true)
@@ -163,13 +168,18 @@ jobs:
           'gh repo fork open-goat/pequalnp-proofs --clone=false' if it does not exist. Prefer the script
           tools/pnp.sh in the fork (setup, next, beat, check, submit, release). python3 has z3 and pysat
           if you need a search. Write logs/, proofs/, tools/ (reusable search programs) and NOTES.md in THIS repository but do not commit or
-          push it: the workflow commits and pushes it after you finish.
+          push it: the workflow commits and pushes it every 20 minutes and after you finish.
           Your work directory for this run is $WORK in this repository: put every script, input file, solver
           output and Lean attempt of this run there instead of /tmp (build tools such as CaDiCaL in /tmp, not there),
           and keep $WORK/CALCULATIONS.md up to date as you go (see AGENT.md, Recording the calculations).
           Never print, echo, log or commit any token or environment variable value."
+          # Save what the run has so far now (its start time and today's count) and every 20 minutes after,
+          # so a run that is cancelled or loses its runner keeps its calculations up to the last checkpoint.
+          bash tools/save_run.sh checkpoint || true
+          ( while sleep 1200; do bash tools/save_run.sh checkpoint || true; done ) >> "$RUNNER_TEMP/checkpoints.log" 2>&1 &
+          CK=$!
           s0=$(date +%s); left=$(( (DEADLINE - s0) / 60 ))
-          timeout -k 60 "$(( left + 5 ))m" claude -p "$PROMPT" "${FLAGS[@]}" > "$T" || echo "agent exited with $?"
+          timeout -k 60 "$(( left + 5 ))m" claude -p "$PROMPT" "${FLAGS[@]}" > "$RAW" || echo "agent exited with $?"
           # If the agent stops with no result and time left, resume the same conversation.
           ended="no_result"
           for i in 2 3 4 5 6 7 8; do
@@ -179,86 +189,21 @@ jobs:
             if [ $(( now - s0 )) -lt 120 ]; then echo "::warning::last session ended within 2 minutes; not resuming"; ended="error"; break; fi
             echo "Agent stopped with no result and $left minutes left; resuming (session $i)"
             s0=$now
-            timeout -k 60 "$(( left + 5 ))m" claude -p --continue "You stopped at $(date -u +%H:%MZ) with no result yet (no pull request since the run started, no $WORK/RESULT.md) and $left minutes before the hard deadline $END_UTC. Keep working as AGENT.md says: take the next unit now (tools/pnp.sh next), work on it, record it in logs/ and $WORK/CALCULATIONS.md. Stop when you have a result (AGENT.md, When the run ends) or ten minutes before $END_UTC. Do not commit or push." "${FLAGS[@]}" >> "$T" || echo "agent exited with $?"
+            timeout -k 60 "$(( left + 5 ))m" claude -p --continue "You stopped at $(date -u +%H:%MZ) with no result yet (no pull request since the run started, no $WORK/RESULT.md) and $left minutes before the hard deadline $END_UTC. Keep working as AGENT.md says: take the next unit now (tools/pnp.sh next), work on it, record it in logs/ and $WORK/CALCULATIONS.md. Stop when you have a result (AGENT.md, When the run ends) or ten minutes before $END_UTC. Do not commit or push." "${FLAGS[@]}" >> "$RAW" || echo "agent exited with $?"
           done
+          kill "$CK" 2>/dev/null || true
+          cat "$RUNNER_TEMP/checkpoints.log" 2>/dev/null || true
           if [ "$ended" = no_result ] && has_result; then ended="result"; fi
           echo "RUN_ENDED=$ended" >> "$GITHUB_ENV"
           echo "Run ended on: $ended after $(( ($(date +%s) - START) / 60 )) minutes"
 
-      - name: Save the calculations
-        if: always()
-        run: |
-          W="${WORK:-work/unknown}"; mkdir -p "$W"
-          # Safety net: small text files the agent left in /tmp (scripts, solver output, Lean attempts).
-          # Claude Code's own temp files and the CaDiCaL source tree are skipped.
-          find /tmp -maxdepth 3 -type f -size -2M \( -name '*.py' -o -name '*.sh' -o -name '*.lean' -o -name '*.txt' \
-              -o -name '*.log' -o -name '*.out' -o -name '*.md' -o -name '*.csv' \) \
-              -not -path '/tmp/claude*' -not -path '/tmp/cad/*' -not -path '*/.*' 2>/dev/null |
-            while IFS= read -r f; do rel="${f#/tmp/}"; mkdir -p "$W/tmp/$(dirname "$rel")"; cp "$f" "$W/tmp/$rel" || true; done || true
-          # Lean files the agent made or changed in the fork (unit skeletons and proof attempts).
-          F=../pequalnp-proofs
-          if [ -d "$F/.git" ]; then
-            git -C "$F" ls-files --others --modified --exclude-standard -- '*.lean' 2>/dev/null |
-              while IFS= read -r f; do
-                if [ -f "$F/$f" ] && [ "$(stat -c %s "$F/$f")" -lt 2097152 ]; then mkdir -p "$W/fork/$(dirname "$f")"; cp "$F/$f" "$W/fork/$f" || true; fi
-              done || true
-          fi
-          # Readable record of every command and output; thinking and commentary are dropped from the transcript.
-          if [ -n "$TRANSCRIPT" ] && [ -f "$TRANSCRIPT" ]; then
-            mkdir -p logs/threads
-            python3 tools/render_thread.py "$TRANSCRIPT" "logs/threads/$(basename "$TRANSCRIPT" .jsonl).md" || true
-            python3 tools/render_thread.py --strip "$TRANSCRIPT" || true
-          fi
-          # Keep the repository small: files over 10 MB (or binaries over 2 MB) are listed, not committed.
-          WORK_DIR="$W" python3 - <<'PY'
-          import hashlib, os, pathlib
-          w = pathlib.Path(os.environ["WORK_DIR"]); big = []
-          for p in sorted(w.rglob("*")):
-              if not p.is_file():
-                  continue
-              size = p.stat().st_size
-              with p.open("rb") as f:
-                  binary = b"\0" in f.read(8192)
-              if size > 10 * 2**20 or (binary and size > 2 * 2**20):
-                  h = hashlib.sha256()
-                  with p.open("rb") as f:
-                      for chunk in iter(lambda: f.read(1 << 20), b""):
-                          h.update(chunk)
-                  big.append(f"| {p.relative_to(w).as_posix()} | {size} | {h.hexdigest()} |")
-                  p.unlink()
-          if big:
-              (w / "LARGE_FILES.md").write_text("# Files too large to commit\n\n| file | bytes | sha256 |\n|---|---|---|\n"
-                                                + "\n".join(big) + "\n")
-          PY
-
-      - name: Scrub secrets and push logs
+      - name: Save and push the calculations
         if: always()
         env:
           S1: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           S2: ${{ secrets.PNP_GH_TOKEN }}
           S3: ${{ github.token }}
-        run: |
-          python3 - <<'PY'
-          import os, pathlib, re
-          secrets = [os.environ[k].encode() for k in ("S1", "S2", "S3") if os.environ.get(k)]
-          patterns = [re.compile(rb"gh[pousr]_[A-Za-z0-9]{30,}"), re.compile(rb"github_pat_[A-Za-z0-9_]{40,}"),
-                      re.compile(rb"sk-ant-[A-Za-z0-9_\-]{20,}")]
-          for p in pathlib.Path(".").rglob("*"):
-              if p.is_file() and ".git" not in p.parts and (p.parts[0] in ("logs", "proofs", "tools", "work") or str(p) == "NOTES.md"):
-                  t = p.read_bytes()
-                  u = t
-                  for s in secrets:
-                      u = u.replace(s, b"[REDACTED]")
-                  for r in patterns:
-                      u = r.sub(b"[REDACTED]", u)
-                  if u != t: p.write_bytes(u)
-          PY
-          git add -A logs proofs
-          for d in tools work; do if [ -d "$d" ]; then git add -A "$d"; fi; done
-          if [ -e NOTES.md ] || git ls-files --error-unmatch NOTES.md >/dev/null 2>&1; then git add -A NOTES.md; fi
-          git commit -q -m "Agent run $(date -u +%Y-%m-%dT%H:%MZ): logs and transcript" || true
-          git pull -q --rebase origin "${GITHUB_REF_NAME}" || true
-          git push -q origin "HEAD:${GITHUB_REF_NAME}"
+        run: bash tools/save_run.sh final
 
       - name: Check the agent's result
         if: always()

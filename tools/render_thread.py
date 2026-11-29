@@ -101,8 +101,7 @@ def strip(path):
         try:
             d = json.loads(raw)
         except ValueError:
-            kept.append(raw if raw.endswith("\n") else raw + "\n")
-            continue
+            continue  # a line cut off mid-write (a checkpoint copies a live transcript): dropped, never kept raw
         msg = d.get("message")
         if d.get("type") == "assistant" and isinstance(msg, dict) and isinstance(msg.get("content"), list):
             msg["content"] = [b for b in msg["content"]

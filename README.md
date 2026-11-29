@@ -57,6 +57,10 @@ Two repository secrets (Settings → Secrets and variables → Actions):
   commentary are removed (`tools/render_thread.py --strip`); only calculations and results are kept.
 - `logs/<date>-<unit>.md`: one work log per unit, and `logs/INDEX.md`: one line per unit.
 
+All of it is saved and pushed by `tools/save_run.sh` right after setup, every 20 minutes during the run
+("checkpoint" commits) and at the end, so a run that is cancelled or loses its runner keeps its
+calculations up to the last checkpoint.
+
 ## When something goes wrong
 
 - **No scheduled runs at all:** GitHub registers a schedule when the workflow file is pushed to the default branch.
