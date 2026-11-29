@@ -22,18 +22,20 @@ is going). Each run:
 The instructions each run follows are in [AGENT.md](AGENT.md). What earlier runs learned is in [NOTES.md](NOTES.md):
 each run reads it first and updates it at the end (the runner is wiped after every job, so this file is the agent's memory).
 A run keeps solving until its deadline, 165 minutes after the job starts (`MAX_RUN_MINUTES` in AGENT.md;
-the job itself is stopped at 3 hours). After each submitted proof, refutation, witness, value or reduction
-(a pull request) it adds it to `work/<run>/RESULTS.md` and takes the next unit at once; after a release, the
-same. Ten minutes before the deadline it pauses: the unit it holds goes in `logs/CARRYOVER.md` (what is
+the job itself is stopped at 3 hours), or until it has solved 10 problems (`MAX_RESULTS_PER_RUN` in
+AGENT.md), whichever comes first. After each submitted proof, refutation, witness, value or reduction
+(a pull request) it adds a line to `work/<run>/RESULTS.md` and takes the next unit at once; after a release,
+the same. Ten minutes before the deadline it pauses: the unit it holds goes in `logs/CARRYOVER.md` (what is
 done, the files, the next step), and the next run asks the desk for that unit back and continues it.
-If the agent stops early with time left, the workflow resumes the same conversation. The run page in the
-Actions tab lists the pull requests the run opened.
+If the agent stops early with time left and fewer than 10 problems solved, the workflow resumes the same
+conversation. The run page in the Actions tab lists the pull requests the run opened.
 
 ## Usage budget
 
 Claude has no setting for "use N% of my limit". Usage is capped by limiting each run instead:
-3 runs a day (`RUNS_PER_DAY` in the workflow), each working `MAX_RUN_MINUTES` (165). Lower either to use
-less. That is at most about 8 hours 15 minutes of agent work a day.
+3 runs a day (`RUNS_PER_DAY` in the workflow), each working at most `MAX_RUN_MINUTES` (165) and solving at
+most `MAX_RESULTS_PER_RUN` (10) problems. Lower any of them to use less. That is at most about 8 hours
+15 minutes of agent work and 30 solved problems a day.
 
 ## What is public
 

@@ -1,8 +1,8 @@
 # Runs the P vs NP agent on GitHub's free hosted runners, 3 times a day, whether or not your own
 # computer is on. Each run keeps taking and solving new units until its deadline (MAX_RUN_MINUTES in
-# AGENT.md, 165 minutes after the job starts; the job is stopped at 3 hours), then pauses: unfinished work
-# goes in logs/CARRYOVER.md and the next run continues it. Usage cap: RUNS_PER_DAY runs per UTC day and
-# MAX_RUN_MINUTES per run.
+# AGENT.md, 165 minutes after the job starts; the job is stopped at 3 hours) or until it has solved
+# MAX_RESULTS_PER_RUN (10) problems, then pauses: unfinished work goes in logs/CARRYOVER.md and the next run
+# continues it. Usage cap: RUNS_PER_DAY runs per UTC day and MAX_RUN_MINUTES per run.
 #
 # The day is cut into RUNS_PER_DAY windows (00-08, 08-16, 16-24 UTC). Each window allows one more run:
 # by the end of window k at most k+1 runs, so a window GitHub missed is caught up in the next one, and
@@ -144,13 +144,29 @@ jobs:
           START=${RUN_START:-$(date +%s)}
           DEADLINE=$(( START + CAP * 60 ))
           END_UTC=$(date -u -d "@$DEADLINE" +%H:%MZ)
-          echo "START_ISO=$(date -u -d "@$START" +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_ENV"
-          echo "Works until $END_UTC ($CAP minutes after the start)"
+          START_ISO=$(date -u -d "@$START" +%Y-%m-%dT%H:%M:%SZ)
+          echo "START_ISO=$START_ISO" >> "$GITHUB_ENV"
+          # At most MAX_RESULTS_PER_RUN (AGENT.md, default 10) solved problems per run.
+          MAXR=$(grep -oE 'MAX_RESULTS_PER_RUN:[[:space:]]*[0-9]+' AGENT.md | grep -oE '[0-9]+$' || true)
+          MAXR=${MAXR:-10}
+          # Results so far: pull requests this account opened since the start, or lines in $WORK/RESULTS.md
+          # (which also lists exhausted search ranges), whichever is more.
+          results() {
+            local prs lines
+            prs=$(gh pr list --repo open-goat/pequalnp-proofs --author Everaldtah --state all --limit 100 \
+              --search "created:>=$START_ISO" --json number --jq length 2>/dev/null || echo 0)
+            lines=$(grep -c '^- ' "$WORK/RESULTS.md" 2>/dev/null || true)
+            prs=${prs:-0}; lines=${lines:-0}
+            echo $(( prs > lines ? prs : lines ))
+          }
+          echo "Works until $END_UTC ($CAP minutes after the start) or until $MAXR problems are solved"
           FLAGS=(--model claude-opus-5-5 --max-turns 400 --dangerously-skip-permissions --output-format stream-json --verbose)
           PROMPT="You are running unattended in a GitHub Actions job in the repository checkout (the current directory).
-          Follow AGENT.md exactly. Today is $(date -u +%Y-%m-%d). This run works until its deadline, $END_UTC (UTC):
-          keep taking units and solving them the whole time. After each submitted result add it to $WORK/RESULTS.md
-          and take the next unit at once; after a release take the next unit at once. Ten minutes before
+          Follow AGENT.md exactly. Today is $(date -u +%Y-%m-%d). This run works until its deadline, $END_UTC (UTC),
+          or until it has solved $MAXR problems, whichever comes first: keep taking units and solving them until then.
+          After each submitted result add its line to $WORK/RESULTS.md and take the next unit at once; after
+          a release take the next unit at once. When $WORK/RESULTS.md has $MAXR lines, take no more units:
+          finish the logs and NOTES.md and stop (AGENT.md, How long a run works). Ten minutes before
           $END_UTC, pause as AGENT.md says (How long a run works): write logs/CARRYOVER.md for the unit you hold,
           release it as out_of_time, finish the logs and NOTES.md, and stop. The next run continues from there.
           Run 'date -u' before every new step and every few tool calls: you cannot judge elapsed time
@@ -179,17 +195,19 @@ jobs:
           # conversation while 15 minutes or more are left.
           ended="deadline"
           for i in $(seq 2 12); do
+            r=$(results); if [ "$r" -ge "$MAXR" ]; then ended="max_results"; break; fi
             now=$(date +%s); left=$(( (DEADLINE - now) / 60 ))
             [ "$left" -ge 15 ] || break
             if [ $(( now - s0 )) -lt 120 ]; then echo "::warning::last session ended within 2 minutes; not resuming"; ended="error"; break; fi
             echo "Agent stopped with $left minutes left; resuming (session $i)"
             s0=$now
-            timeout -k 60 "$(( left + 5 ))m" claude -p --continue "You stopped at $(date -u +%H:%MZ), $left minutes before this run's deadline $END_UTC. The run is not over: keep solving. Take the next unit now (tools/pnp.sh next, or one from logs/CARRYOVER.md), work on it, submit or release it, record it in logs/, $WORK/CALCULATIONS.md and $WORK/RESULTS.md, and keep taking units. Ten minutes before $END_UTC pause as AGENT.md says (write logs/CARRYOVER.md, release what you hold, finish the logs and NOTES.md). Do not commit or push." "${FLAGS[@]}" >> "$RAW" || echo "agent exited with $?"
+            timeout -k 60 "$(( left + 5 ))m" claude -p --continue "You stopped at $(date -u +%H:%MZ), $left minutes before this run's deadline $END_UTC, with $r of this run's $MAXR problems solved. The run is not over: keep solving. Take the next unit now (tools/pnp.sh next, or one from logs/CARRYOVER.md), work on it, submit or release it, record it in logs/, $WORK/CALCULATIONS.md and $WORK/RESULTS.md, and keep taking units until $WORK/RESULTS.md has $MAXR lines. Ten minutes before $END_UTC pause as AGENT.md says (write logs/CARRYOVER.md, release what you hold, finish the logs and NOTES.md). Do not commit or push." "${FLAGS[@]}" >> "$RAW" || echo "agent exited with $?"
           done
           kill "$CK" 2>/dev/null || true
           cat "$RUNNER_TEMP/checkpoints.log" 2>/dev/null || true
+          r=$(results); [ "$r" -lt "$MAXR" ] || ended="max_results"
           echo "RUN_ENDED=$ended" >> "$GITHUB_ENV"
-          echo "Run ended ($ended) after $(( ($(date +%s) - START) / 60 )) minutes"
+          echo "Run ended ($ended) after $(( ($(date +%s) - START) / 60 )) minutes with $r problems solved"
 
       - name: Save and push the calculations
         if: always()
@@ -224,6 +242,7 @@ jobs:
               rows.append(f"| {i} | {r.get('subtype')}{' (error)' if r.get('is_error') else ''} | {r.get('num_turns')} | {round((r.get('duration_ms') or 0) / 60000, 1)} |")
           ended = os.environ.get("RUN_ENDED") or "unknown"
           head = {"deadline": "Worked until the deadline (or the agent stopped with under 15 minutes left).",
+                  "max_results": "Stopped after solving the most problems a run may solve (MAX_RESULTS_PER_RUN in AGENT.md).",
                   "error": "Ended early: the agent stopped within 2 minutes."}.get(ended, "Ended: " + ended)
           try:
               prs = json.load(open(os.path.join(os.environ["RUNNER_TEMP"], "prs.json"), encoding="utf-8"))
