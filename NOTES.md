@@ -32,6 +32,13 @@ date instead of appending forever.
   certificates, so the refutes are usually true.
 - PG(2,3) units (L-meta-7929, 18198: 63-64 gate incidence with AND top / traced AND gates): research, release at once.
 - tools/rep_sa.py (simulated annealing) is much weaker than SAT: don't use.
+- L-meta-18683 (hard, 193 pts): 21-gate signature circuit for a C4-free 11-vertex edge function (star bound 22).
+  tools/sig_sat.py does the exact search (40 points): S=21 unfinished after 45+ min. Value units (6-input exact size,
+  L-meta-779xx/78xxx) need certified lower bounds: release at once.
+- Run 11 outcome: 0 results. About 25 units taken; nearly all are lower bounds or research steps. The census "at most k"
+  units (k = desk's construction - 1) were UNSAT whenever SAT finished. Next run: try `next --level warmup`
+  and the refute-twin trick (refute SAT -> twin prove) first; spend CPU only on units whose sketch says a circuit is held
+  or "a contributor's circuit of k" exists for the asked k.
 
 ## Run 10 (2026-11-29 10:44Z): 2 PRs from 5x5 rep refute/prove twins (67380, 67434)
 - Setup 5 min (clone, reset to upstream/main, pnp.sh setup; build_cadical.sh in the background works).
