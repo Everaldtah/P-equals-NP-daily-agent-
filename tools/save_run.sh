@@ -13,6 +13,7 @@ MODE="${1:-final}"
 W="${WORK:-work/unknown}"; mkdir -p "$W"
 BRANCH="${GITHUB_REF_NAME:-main}"
 TMPROOT="${PNP_TMP_ROOT:-/tmp}"   # only tests change this
+T="${T:-${TRANSCRIPT:-}}"          # the workflow's later steps only have TRANSCRIPT (from GITHUB_ENV)
 
 # One save at a time: a checkpoint still pushing when the run ends finishes before the final save.
 if command -v flock >/dev/null 2>&1; then exec 9>"${RUNNER_TEMP:-/tmp}/pnp-save.lock"; flock 9; fi
@@ -39,7 +40,9 @@ fi
 #    every command and its output.
 if [ -n "${RAW:-}" ] && [ -f "$RAW" ] && [ -n "${T:-}" ]; then
   mkdir -p "$(dirname "$T")" logs/threads
-  cp "$RAW" "$T.part" && python3 tools/render_thread.py --strip "$T.part" && mv "$T.part" "$T"
+  # If stripping fails, the unstripped copy is deleted, never committed.
+  { cp "$RAW" "$T.part" && python3 tools/render_thread.py --strip "$T.part" && mv "$T.part" "$T"; } \
+    || { rm -f "$T.part"; echo "save ($MODE): could not strip the transcript; left out" >&2; }
   python3 tools/render_thread.py "$T" "logs/threads/$(basename "$T" .jsonl).md" >/dev/null || true
 fi
 

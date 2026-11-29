@@ -272,6 +272,7 @@ jobs:
           import json, os
           path = os.environ.get("TRANSCRIPT", "")
           results = []
+          steps = 0   # commands and files the agent ran or wrote
           if path and os.path.exists(path):
               for line in open(path, encoding="utf-8", errors="ignore"):
                   try:
@@ -280,6 +281,9 @@ jobs:
                       continue
                   if d.get("type") == "result":
                       results.append(d)
+                  elif d.get("type") == "assistant":
+                      steps += sum(1 for b in (d.get("message") or {}).get("content") or []
+                                   if isinstance(b, dict) and b.get("type") == "tool_use")
           rows = ["| session | outcome | turns | minutes |", "|---|---|---|---|"]
           for i, r in enumerate(results, 1):
               rows.append(f"| {i} | {r.get('subtype')}{' (error)' if r.get('is_error') else ''} | {r.get('num_turns')} | {round((r.get('duration_ms') or 0) / 60000, 1)} |")
@@ -296,12 +300,15 @@ jobs:
           rpath = os.path.join(os.environ.get("WORK", ""), "RESULTS.md")
           if os.path.exists(rpath):
               head += "\n\n" + open(rpath, encoding="utf-8", errors="ignore").read()[:3000]
-          text = head + "\n\n" + "\n".join(rows) + "\n\n" + (str(results[-1].get("result") or "")[:4000] if results else "No result from the agent.")
+          text = (head + f"\n\nThe agent ran {steps} commands and file writes.\n\n" + "\n".join(rows) + "\n\n"
+                  + (str(results[-1].get("result") or "")[:4000] if results else "No final report (the last session was stopped before it wrote one)."))
           with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
               f.write("## Agent run\n\n" + text + "\n")
           print(text)
-          if not any(not r.get("is_error") for r in results):
-              print("::error::No agent session finished successfully. Check the transcript (an expired CLAUDE_CODE_OAUTH_TOKEN looks like this).")
+          # Fail only when the agent did no work at all (an expired CLAUDE_CODE_OAUTH_TOKEN looks like this).
+          # A session stopped by the deadline has no final report, but its work is saved.
+          if steps == 0 and not any(not r.get("is_error") for r in results):
+              print("::error::The agent did no work. Check the transcript (an expired CLAUDE_CODE_OAUTH_TOKEN looks like this).")
               raise SystemExit(1)
           PY
 
