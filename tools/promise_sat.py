@@ -75,7 +75,7 @@ for g in range(S):
                         cl.append(c)
 out=N+S-1
 import os
-if os.environ.get('MONO'):
+if os.environ.get('MONO','0') not in ('','0'):
     for g in range(S): cl.append([-OP[g][2]])
 for w_ in [int(t) for t in os.environ.get('FORBID','').split(',') if t]:
     for g in range(S): cl.append([-A[g][w_]]); cl.append([-B[g][w_]])
