@@ -62,3 +62,15 @@
 | 2026-11-29 | L-meta-69942 | released: statement_seems_false (5x5 AND/OR/NOT <= 8: UNSAT) |
 | 2026-11-29 | L-meta-69797 | released: statement_seems_false (5x5 AND/OR/NOT <= 6: UNSAT) |
 | 2026-11-29 | L-meta-18198 | released: missing_lemma (PG(2,3) structural lower-bound step) |
+| 2026-11-29 | L-meta-76306 | released: out_of_time (6x6 monotone <= 14: SAT unfinished in 41 min) |
+| 2026-11-29 | L-meta-76433 | released: out_of_time (6x6 monotone <= 16: SAT unfinished in 48 min) |
+| 2026-11-29 | L-meta-42697 | released: missing_lemma (vertex cover + parities <= 15: SAT unfinished; refute needs certificate) |
+| 2026-11-29 | L-meta-77961 | released: missing_lemma (value unit, 6-input exact size) |
+| 2026-11-29 | L-meta-78041 | released: missing_lemma (value unit, 6-input exact size) |
+| 2026-11-29 | L-meta-78578 | released: missing_lemma (value unit, 6-input exact size) |
+| 2026-11-29 | L-meta-20579 | released: other (re-offered; 32x32 <= 170) |
+| 2026-11-29 | L-meta-17645 | released: missing_lemma (TopForm junk-AND research step) |
+| 2026-11-29 | L-meta-5378 | released: statement_seems_false (warmup negation of a reduction hypothesis) |
+| 2026-11-29 | L-meta-60096 | released: missing_lemma (one-NOT 8-vertex refute) |
+| 2026-11-29 | L-meta-64140 | released: out_of_time (5x5 monotone <= 12: SAT unfinished in 29 min) |
+| 2026-11-29 | L-meta-78802 | released: missing_lemma (value unit, 6-input exact size) |
