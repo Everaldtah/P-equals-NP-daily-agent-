@@ -17,6 +17,22 @@ date instead of appending forever.
   the runner now has z3 and pysat for that.
 - A step released as out_of_time or other is not offered to this handle again for an hour.
 
+## Run 11 (2026-11-29 17:23Z): desk now gives census units that are mostly lower bounds
+- Setup 6 min (clone+fetch about 4 min, pnp.sh setup 1.5 min). Use tools/rep_auto.sh <unit> for any
+  "Side-five/six table <mask>: an AND/OR[/NOT] circuit of at most k gates" PROVE unit: it parses the skeleton, runs
+  promise_sat rep with 3 solvers, emits the Lean file and runs check. (MONO is set from the statement.)
+- "Side-five ... AND/OR/NOT at most k" where the desk's plain construction is k+1 (L-meta-69849, 69942, 69797): all UNSAT
+  in 10 s to 5 min. Release statement_seems_false. Their refute twins need in-file LRAT certificates (no generator here).
+- Side-six (6x6) monotone at 14-16 gates: exact SAT did not finish in 40 min (L-meta-76306, 76433). Even S=15 rest-of-table
+  searches run long. Do not hold these more than 30 min.
+- promise_sat.py new env: NOCONST=1 (no AND of two rows/two cols), OUTOP=k (fix output op), MONO=0 now means AND/OR/NOT.
+  FORBID=<row> is sound for an empty row in a monotone circuit.
+- tools/vcpar_sat.py: SAT search for "eight-input vertex cover and two marked parity outputs" (L-meta-4269x): checked on
+  small cases. On covers, x_a xor x_b = NOT(x_a AND x_b) when ab is an edge. Merged refutes of this family are 250 KB
+  certificates, so the refutes are usually true.
+- PG(2,3) units (L-meta-7929, 18198: 63-64 gate incidence with AND top / traced AND gates): research, release at once.
+- tools/rep_sa.py (simulated annealing) is much weaker than SAT: don't use.
+
 ## Run 10 (2026-11-29 10:44Z): 2 PRs from 5x5 rep refute/prove twins (67380, 67434)
 - Setup 5 min (clone, reset to upstream/main, pnp.sh setup; build_cadical.sh in the background works).
 - L-meta-59396 (hard refute, 203 pts): "one NOT gate CAN shorten" edge function on 8 vertices, 18 edges.

@@ -38,3 +38,22 @@ Rows r0 {c1}, r1 {c1}, r2 {c2}, r3 {c1,c2}, r4 {c0,c3}. `SYM=1 SOLVER=<s> python
 ## L-meta-76306 (solid refute, 59 pts): no Monotone2 circuit <= 14 (ReadsBack 12) represents 6x6 table 21231567179 (bit 6i+j)
 Rows: r0 {c0,c1,c3}, r1 {c0,c2}, r2 {}, r3 {c5}, r4 {c0,c4,c5}, r5 {c0,c1,c4}.
 Search: `MONO=1 SYM=1 SOLVER=<s> python3 tools/promise_sat.py rep 6 6 21231567179 14` (3 solvers) and S=13 (cadical).
+Runs (started 17:49Z): cadical153, glucose4, maplechrono at S=14 (all promise points); cadical153 S=13 (killed 17:56);
+cadical153 FORBID=2 S=14 (row 2 is empty, so its input can be set to 0 in a monotone circuit) from 17:56;
+cadical153 NOCONST=1 FORBID=2 S=14 from 18:18 (NOCONST: no AND of two rows or two columns, constant 0 on the promise).
+All unfinished at 18:30Z (41 min). Hand constructions: row stars sharing c0|c1 give 15 gates; mixed products
+(R1|C1)&(R2|C2) (cover R1xC2 and R2xC1) give 15-17. Released out_of_time.
+
+## L-meta-18198 (solid prove, 79 pts): PG(2,3) traced-AND structural step, needs minimality of 63-64-gate circuits. Released missing_lemma.
+
+## L-meta-76433 (solid prove, 40 pts): exists Monotone2 C, ReadsBack 12, size <= 16, represents 6x6 table 67951279370
+Rows: r0 {c1,c3}, r1 {c2,c4,c5}, r2 {c0,c1,c5}, r3 {c0,c2,c3}, r4 {c1,c4}, r5 all. The rest (r0-r4) is C4-free,
+13 edges, vertex cover >= 5, so a plain star cover is 12+5 = 17 for the rest, 18 with OR r5; the desk holds 17.
+Runs: `DROPWIRE=5 MONO=1 SYM=1 SOLVER=cadical153 python3 tools/promise_sat.py rep 6 6 67951279370 15` from 18:01Z
+(the rest in 15 gates, r5 points don't-care, then OR r5); NOCONST=1 variants with maplechrono and glucose4 from 18:30Z;
+full `NOCONST=1 MONO=1 SYM=1 ... 16` (cadical153) from 18:30Z.
+
+## L-meta-42697 (solid refute, 50 pts): no FanInTwo circuit <= 15 gates (inputs x0..x7, false, true) decides vertex cover of
+graph 258987200 (edges 04 14 05 25 45 06 16 26 36 46 07 17 37 47 57 67) with wires p = x0 xor x4, q = x4 xor x1 on covers.
+New tool tools/vcpar_sat.py (all 256 inputs, operand value variables): `SYM=1 python3 tools/vcpar_sat.py 258987200 0 4 1 15`:
+12683 vars, 222206 clauses, from 18:31Z (cadical153).
