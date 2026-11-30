@@ -84,3 +84,16 @@
 - 2026-11-30 L-meta-48502 (solid prove, mono6 NOT-saves positive) released out_of_time: general >= 9 by SAT, monotone 9 unfinished
 - 2026-11-30 L-meta-94488 (hard value, 7-input exact size) released out_of_time (taken at the pause)
 - 2026-11-30 L-meta-85335 (solid prove, mono6 positive) released out_of_time: general >= 9, mono 9 unfinished
+- 2026-11-30 L-meta-90270: released statement_seems_false (exhaustive, 2 extra gates impossible)
+- 2026-11-30 L-meta-97440: released missing_lemma (value unit, 7 inputs)
+- 2026-11-30 L-meta-8423: released missing_lemma (PG(2,4) 124-gate search)
+- 2026-11-30 L-meta-52949: released missing_lemma (one-NOT 8 vertices)
+- 2026-11-30 L-meta-4242: released missing_lemma (PG(2,3) <=62 construction)
+- 2026-11-30 L-meta-33659: released missing_lemma (TM algorithm)
+- 2026-11-30 L-meta-9792: released missing_lemma (open C4-free lower bound)
+- 2026-11-30 L-meta-18950: released missing_lemma (PG(2,3) monotone lower bound >= 63 (two-output form): research-level lower bound.)
+- 2026-11-30 L-meta-17171: released missing_lemma (TopForm junk-AND structural lemma on an 11-vertex C4-free graph (IsLeastAO hypothesis): research.)
+- 2026-11-30 L-meta-95536: released missing_lemma (Value unit: exact AND/OR/NOT size of a 7-input function (upper 18). Merged V_meta files (2149, k<=11, n<=6 or 8) use custom search-tree certificates of 120-260 KB with no generator in the repo; no 7-input one merged.)
+- 2026-11-30 L-meta-2064: released missing_lemma (Warmup refute, PG(2,3) quadrangle-promise circuits: a refutation needs a circuit under 64 that is also least (a lower bound).)
+- 2026-11-30 L-meta-93714: released statement_seems_false (Two outputs (4-vertex Hamiltonian cycle f, triangle g = x0x3x1) in <= 8 AND/OR/NOT gates: tools/tt_multi.py 6 16755818338713600000,9799982325021313024 S gives UNSAT at S=7 and S=8 (90 s); check: f alone SAT at 7, UNSAT at 6. Files work/2026-11-30T0800Z/L-meta-93714/.)
+- 2026-11-30 L-meta-60163: released missing_lemma (One-NOT saves nothing, 8 vertices 17 edges: needs a one-NOT lower-bound certificate near 16 gates (infeasible here).)
