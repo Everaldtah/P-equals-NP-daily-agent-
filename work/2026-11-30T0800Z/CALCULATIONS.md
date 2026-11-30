@@ -50,3 +50,36 @@ Turing machine: not feasible in a run. Released missing_lemma.
 
 ## L-meta-60163
 - One-NOT saves nothing, 8 vertices 17 edges: needs a one-NOT lower-bound certificate near 16 gates (infeasible here). Released missing_lemma.
+
+## L-meta-87075
+- mono6 positive twin, table 4008241832*2^32+3940608000 (minterms 013 023 123 024 124 034 015 025 035 1345). tt_exact general S=6,7,8 UNSAT (< 60 s), monotone 7,8 UNSAT; m9/m10/g9 unfinished in 3 min. gennot_tt.py 6 8 (7200 vars, 25721 clauses) + cadical --lrat: UNSAT in 70 s, LRAT 377 MB, core 610996 steps / 24.6M hints (work/2026-11-30T0800Z/lrat_core.py): certificate far over 512 KiB. Released missing_lemma.
+
+## L-meta-9753 (open prove, 1026 pts): AND/OR/NOT circuit <= 26 gates for the Heawood graph edge function (Fano incidence,
+14 vertices, 21 edges). Star cover gives 21-7+7+6 = 27.
+- New tool tools/cegar_circ.py (one-hot operand selectors, rows added from counterexamples). Checks: XOR 4 SAT / 3 UNSAT;
+  6-cycle edge function 8 SAT / 7 UNSAT.
+- Started 08:24Z: cegar_circ.py 14 "<expr.txt>" 26 with SEED=1,2 (cadical153), 3 (glucose4), timeout 2700 s. Outputs s26_*.out.
+
+## L-meta-8259
+- General gate-elimination lemma (cubic graphs, girth >= 7, optimal AND/OR/NOT circuits): research proof over all graphs. Released missing_lemma.
+
+## L-meta-106099
+- Value unit, 7-input Hamiltonian-cycle restriction (minterms 235 145 0245 136 236 46 56, upper 18). Merged 5-input k6 value files are already 453 KB (V_meta_70575__k6): a 7-input floor certificate cannot fit. Released missing_lemma.
+
+## L-meta-106208
+- Value unit, 7-input Hamiltonian-path restriction (upper 18): floor certificate cannot fit (see L-meta-106099). Released missing_lemma.
+
+## L-meta-104712
+- Value unit, 7-input (minterms 24 34 15 035 235 06 36 256, upper 18): exact size well above 6, floor certificate cannot fit. Released missing_lemma.
+
+## L-meta-44835
+- mono6 refute, table 4277074624*2^32+4238379136 (minterms 012 013 024 134 234 125 035 235 045 145): general S=6,7 UNSAT, so a monotone lower bound >= 9 would need a certificate far over 512 KiB. Released missing_lemma.
+
+## L-meta-8275
+- PG(2,4) incidence <= 124 monotone gates (same family as L-meta-8423; obvious 125): research search. Released missing_lemma.
+
+## L-meta-60091
+- One-NOT saves nothing, 8 vertices 16 edges: one-NOT lower-bound certificate infeasible. Released missing_lemma.
+
+## L-meta-42697
+- Vertex cover + two parities, mask 258987200 marks 0,4,1, refute (no circuit <= 15): lower bound. tools/vcpar_sat.py 258987200 0 4 1 15 (12683 vars, 220555 clauses): unfinished in 400 s, so no quick SAT for the twin. Released missing_lemma.
