@@ -83,3 +83,48 @@ Turing machine: not feasible in a run. Released missing_lemma.
 
 ## L-meta-42697
 - Vertex cover + two parities, mask 258987200 marks 0,4,1, refute (no circuit <= 15): lower bound. tools/vcpar_sat.py 258987200 0 4 1 15 (12683 vars, 220555 clauses): unfinished in 400 s, so no quick SAT for the twin. Released missing_lemma.
+
+## L-meta-20239 (solid prove, 51 pts): RepSizeAtMost 8x8 mask 8080454460742251720 (3-regular, 24 ones) <= 24
+Rows: 0{3,6,7} 1{2,4,5} 2{0,1,6} 3{2,3,4} 4{0,2,7} 5{1,3,7} 6{0,1,5} 7{4,5,6}.
+- tools/rect_prod_ls.py 8 8 M 200000 seed 1,2 (300 s each): best 25 (gate lists in L-meta-20239/ls*.out).
+- 08:48Z started layered_sat.py 8 8 M 15 5 and 13 6 (size 24), timeout 1500 s.
+
+## L-meta-33533
+- Randomized counting algorithm on Turing machines (weighted matching chain): research formalization. Released missing_lemma.
+
+## L-meta-105739
+- Value unit, 7-input Hamiltonian-cycle restriction (minterms 123 124 234 235 45 36 046 56): tt_exact S=6,7 UNSAT, so value >= 8; floor certificate cannot fit. Released missing_lemma.
+
+## L-meta-9753
+- Heawood (Fano incidence) edge function, AND/OR/NOT <= 26 (star 27). CEGAR tool cegar_circ at S=26 (3 runs, seeds 1-3, one seeded with the 21 edge rows + 37 maximal false rows): fewer than 20 iterations in 25 min each, no answer. S=27 sanity run also unfinished: the CEGAR is too slow at this size. Released out_of_time.
+
+## L-meta-105461
+- Value unit, 7-input Hamiltonian-path restriction (upper 18): floor certificate cannot fit. Released missing_lemma.
+
+## L-meta-104831
+- Value unit, 7-input Hamiltonian-cycle restriction (upper 18): floor certificate cannot fit. Released missing_lemma.
+
+## L-meta-9815
+- Open lower bound: no AND/OR/NOT circuit <= 24 for a 14-vertex 19-edge edge function; general-circuit certificate over 14 inputs infeasible. Released missing_lemma.
+
+## L-meta-2034
+- Refute of a gate-elimination statement (cubic, girth >= 7): a counterexample needs exact optimal AND/OR/NOT sizes of graph functions (lower bounds). Released missing_lemma.
+
+## L-meta-3786
+- Warmup refute = monotone lower bound 44 for the AG(2,3) incidence function (PG(2,3) minus a line: 9 points, 12 lines, 36 edges; point star gives 44 = |E|+tau-1). 21-input monotone certificate at s=43 infeasible. Released missing_lemma.
+- 08:52Z also layered 17 4 (cadical) and 15 5 (maplechrono), timeout 1500 s.
+
+## L-meta-2033
+- Refute needs a LEAST TopForm circuit (IsLeastAO, a lower bound on an 11-vertex graph) with 2+ junk ANDs under 22 gates. Released missing_lemma.
+
+## L-meta-1895
+- PG(2,4) 124-gate family again (refute of a reduction hypothesis): research search, same as L-meta-8423. Released missing_lemma.
+
+## L-meta-42696 (solid prove, 77 pts): vertex cover (mask 258987200, 8 inputs) + taps xor(x0,x4), xor(x4,x1) on covers, <= 15 gates
+Edges 04 14 05 25 45 06 16 26 36 46 07 17 37 47 57 67. Incumbent 16 (desk).
+- By hand: VC = x6x7*R | P*(x5x6 | x2x7), P = x0x1x3x4, R = (x5 | x0x2x4)(x4 | x0x1). On covers xor(x0,x4) = NOT(x0 & x4),
+  xor(x4,x1) = NOT(x1 & x4). Hand circuit: 18 gates.
+- 08:53Z vcpar_sat.py 258987200 0 4 1 15 (full search), timeout 2400 s -> t15.out.
+- tt_exact VC alone S=10, 11 (AND/OR/NOT): unfinished in 300 s.
+- 08:59Z hypothesis search: tt_multi.py 8 (x0x4),(x1x4),VC at S=12, 13 (then + 2 NOT taps = 14, 15), timeout 1200 s -> h12/h13.out.
+- Killed layered 17 4 for L-meta-20239 at 08:59Z (CPU).

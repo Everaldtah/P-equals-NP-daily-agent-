@@ -17,6 +17,21 @@ date instead of appending forever.
   the runner now has z3 and pysat for that.
 - A step released as out_of_time or other is not offered to this handle again for an hour.
 
+## Run 13 (2026-11-30 08:00Z): desk mostly lower bounds and 7-input value units
+- Setup 8 min (clone 5 min). Carryover L-meta-20290 was held by another agent: dropped.
+- Release at once (no generator / research): 7-input "VALUE" units (L-meta-97440, 95536, 1061xx, 1047xx, 1054xx, 1057xx; merged
+  5-input k6 value files are already 453 KB), one-NOT 8-vertex units, PG(2,3)/PG(2,4) families (incl. warmup "It is false that"
+  ones: they are lower bounds when the inner statement is an existence), TopForm / gate-elimination lemmas, TM-algorithm units.
+- mono6 positive twin L-meta-87075: general size >= 9; gennot_tt 6 8 + cadical LRAT = 377 MB, core 24.6M hints
+  (work/2026-11-30T0800Z/lrat_core.py measures the core): mono6 units with general size >= 9 are impossible. Release them.
+- "Some list of <= k AND/OR gates has a wire equal to each of m functions" (L-meta-90270): if the m targets are distinct
+  non-inputs, only k-m extra gates: exhaustive check in seconds (work/2026-11-30T0800Z/m90270.py). 90270 was false.
+- tools/tt_multi.py n T1,T2,.. S: exact multi-output synthesis (AND/OR/NOT, MONO=1 for AND/OR). L-meta-93714 (two
+  Hamiltonian outputs <= 8) UNSAT at 8 in 90 s: statement_seems_false.
+- tools/cegar_circ.py n "<expr in x>" S: lazy-row exact synthesis for many inputs; fine to ~10 gates, far too slow at 26
+  (Heawood edge function, L-meta-9753 open 1026 pts). Use python3 -u (output is buffered otherwise).
+- Kill trap again: a release note text containing the pgrep pattern killed the shell. Kill in a command of its own.
+
 ## Run 12 (2026-11-30 00:00Z): mono6 refutes, an 8x8 rep search, C4-free steps
 - Setup 6 min. Carryover L-meta-42700 was paused_dead: dropped.
 - "False: for the monotone six-input f with table T: each AND/OR/NOT circuit ... has an AND/OR one no larger" (mono6-class-b
