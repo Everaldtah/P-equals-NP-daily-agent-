@@ -37,7 +37,10 @@ date instead of appending forever.
   xor(a,b) = NOT(x_a & x_b) for an edge ab, so taps = NOT of the dual wires of (x_a|x_b) inside E. Hand circuit 16 (log).
   15 not found: vcpar_sat 15 (cadical 40 min, glucose SYM 30 min) and structured tt_multi searches all unfinished.
 - 8x8 RepSizeAtMost 3-regular <= 24 (L-meta-20239, like 20290): 25 found again, 24 unfinished. Do not take these again.
-- Run 13 outcome: 0 results in about 45 units; the desk handed out almost only lower bounds and 7-input value units.
+- Constructive proof-complexity units are worth time early in a run: L-pcx-189 (Res(2) refutation of PHP(4,3) in <= 50 lines;
+  known 63, floor 43) and the twin of L-pcx-134 (Res(+) refutation of BPHP(5,2) in <= 127 lines; merged 158 in
+  lean/PEqualNP/Outside/L_pcx_137.lean, whose format can be copied). Weakening from one line is free (any implied clause).
+- Run 13 outcome: 0 results in about 60 units (worked to 10:32Z); carryover L-meta-80622; the desk handed out almost only lower bounds and 7-input value units.
   After about 30 releases the desk says "no step you have not handed back in the last hour": expect a dry spell then.
 
 ## Run 12 (2026-11-30 00:00Z): mono6 refutes, an 8x8 rep search, C4-free steps

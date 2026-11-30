@@ -241,3 +241,38 @@ Edges 04 14 05 25 45 06 16 26 36 46 07 17 37 47 57 67. Incumbent 16 (desk).
 
 ## L-meta-9838
 - Open: <= 113 gates for a C4-free 40-vertex 95-edge edge function (no two vertices share 2 neighbours; star bound is the known 114). Released missing_lemma.
+
+## L-meta-52305
+- One-NOT refute, 8 vertices 16 edges: monotone lower-bound certificate infeasible. Released missing_lemma.
+
+## L-meta-59782
+- One-NOT refute, 8 vertices 21 edges: monotone lower-bound certificate infeasible. Released missing_lemma.
+
+## L-meta-33605
+- Randomized counting algorithm (permanent approximation) on Turing machines: research formalization. Released missing_lemma.
+
+## L-meta-60252
+- One-NOT refute, 8 vertices 18 edges: monotone lower-bound certificate infeasible. Released missing_lemma.
+
+## L-meta-42123
+- mono6 refute (table 4276808392*2^32+4274579592): monotone lower-bound certificate far over 512 KiB. Released missing_lemma.
+
+## L-meta-33616
+- Algorithm/circuit-family statement (signed trace over cyclic parity sensors): research formalization. Released missing_lemma.
+
+## L-meta-7919
+- Gate-elimination step (degree-3, girth >= 7, optimal AND/OR/NOT circuits, a degree-2-fan-out vertex): general research proof. Released missing_lemma.
+
+## L-pcx-189
+- Res(2) refutation of PHP(4,3) in <= 50 lines (known 63; floor 2*22-1 = 43 since PHP(4,3) has 22 clauses, all needed). Constructive (list of lines checked by decide). Taken 10:24Z, too late to build. Released out_of_time.
+
+## L-meta-107943
+- Value unit, 7-input (upper 10): floor certificate is millions of hints (see L-meta-107049). Released missing_lemma.
+
+## L-meta-80622
+- Side-six (6x6) AND/OR rep, mask 13009154740, <= 16 (contributor holds 17): tools/rep_auto.sh (promise_sat rep 6 6 MONO=1 S=16, 3 solvers) unfinished in 7 min (10:25-10:32Z), stopped at the pause. Released out_of_time.
+
+## After 10:20Z (continuation, until the 10:35Z pause)
+Units L-meta-34818, 20580, 18855, 9838, 52305, 59782, 33605, 60252, 42123, 33616, 7919, L-pcx-189, L-meta-107943, 80622: all
+released (entries above). Only searches: L-meta-9838 C4 check (none; star bound), L-meta-80622 rep_auto S=16 unfinished in 7 min.
+Final: 0 results this run.
