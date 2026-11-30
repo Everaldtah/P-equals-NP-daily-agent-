@@ -37,3 +37,12 @@ Cost model: product (Ar u Bc)&(Br u Ac) covers Ar x Ac.. two rectangles; cost = 
 - layered_sat env VG (masked groups: products in group h are ANDed with a mask cross, +1 gate per group): tested on a 4x4.
   VG=1 (14,5) [= 24] started 01:36Z.
 - layered (15,5) SB cadical153: unfinished at 1800 s (01:50Z). Restarted with SOLVER=maplechrono 01:58Z.
+- Final status at the pause (02:18Z): layered (13,6) SB cadical: unfinished 2400 s; (17,4): unfinished 2400 s; VG=1 (14,5): unfinished
+  2400 s; (15,5) maplechrono: unfinished 20 min (killed). No 24-gate circuit found. Automorphism group of the table (row/col perms): order 2.
+  Released out_of_time 02:18Z; carry-over written to logs/CARRYOVER.md.
+
+## L-meta-87026 (solid refute, 34 pts): same mono6 template as 89156; released missing_lemma at once (01:19Z). No calculation.
+## L-meta-8949 (hard prove, 224 pts): C4-free two-level step. By hand: P4 (3 edges, cover 2, least circuit 4): 5 <= 5;
+   C6 (6 edges, cover 3, star-pair circuit 8): 9 <= 9. Released missing_lemma (01:42Z).
+
+Results this run: none (RESULTS.md has no lines).

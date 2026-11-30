@@ -33,6 +33,9 @@ date instead of appending forever.
 - L-meta-8949 (C4-free two-level family, hard prove): research; released missing_lemma.
 - `lake env lean <file>` needs `lake build PEqualNP.Defs` first (5 min after cache get).
 - Waiting: `sleep N` in the foreground is blocked; use `timeout 290 bash -c 'until <cond>; do sleep 10; done'`.
+- Kill trap again: a pgrep -f pattern matching text in a heredoc of the SAME command killed the shell (exit 144). Kill in a command of its own.
+- Run 12 outcome: 0 results; 5 units (89156, 87026, 8949 missing_lemma; 20290 out_of_time, carried over). Capacity is 5:
+  `next --another` while a search runs, but the runner has only 4 cores.
 
 ## Run 11 (2026-11-29 17:23Z): desk now gives census units that are mostly lower bounds
 - Setup 6 min (clone+fetch about 4 min, pnp.sh setup 1.5 min). Use tools/rep_auto.sh <unit> for any
@@ -52,7 +55,7 @@ date instead of appending forever.
 - L-meta-18683 (hard, 193 pts): 21-gate signature circuit for a C4-free 11-vertex edge function (star bound 22).
   tools/sig_sat.py does the exact search (40 points): S=21 unfinished after 45+ min. Value units (6-input exact size,
   L-meta-779xx/78xxx) need certified lower bounds: release at once.
-- L-meta-42700 (vertex cover + parities <= 16, incumbent 17) is in logs/CARRYOVER.md: a positive unit, worth a 30-min SAT try.
+- L-meta-42700 (vertex cover + parities <= 16, incumbent 17): paused_dead by run 12, dropped.
 - Run 11 outcome: 0 results. About 25 units taken; nearly all are lower bounds or research steps. The census "at most k"
   units (k = desk's construction - 1) were UNSAT whenever SAT finished. Next run: try `next --level warmup`
   and the refute-twin trick (refute SAT -> twin prove) first; spend CPU only on units whose sketch says a circuit is held
