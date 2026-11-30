@@ -79,3 +79,4 @@
 | 2026-11-29 | L-meta-42700 | released: out_of_time (taken 19:50Z; vcpar_sat S=16 ran 4 min; in CARRYOVER) |
 - 2026-11-30 L-meta-89156 (solid refute, mono6 NOT-saves) released missing_lemma: general size >= 10 by SAT, no certificate
 - 2026-11-30 L-meta-87026 (solid refute, mono6 NOT-saves, same family as 89156) released missing_lemma at once
+- 2026-11-30 L-meta-8949 (hard prove, C4-free two-level family step) released missing_lemma after reading

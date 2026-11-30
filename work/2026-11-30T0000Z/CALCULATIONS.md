@@ -36,3 +36,4 @@ Cost model: product (Ar u Bc)&(Br u Ac) covers Ar x Ac.. two rectangles; cost = 
 - rest_sat fixed (x0|x1|y0|y1)&(x4|x7|y4|y7) + 16: cadical unfinished after 30 min (killed 01:36Z).
 - layered_sat env VG (masked groups: products in group h are ANDed with a mask cross, +1 gate per group): tested on a 4x4.
   VG=1 (14,5) [= 24] started 01:36Z.
+- layered (15,5) SB cadical153: unfinished at 1800 s (01:50Z). Restarted with SOLVER=maplechrono 01:58Z.

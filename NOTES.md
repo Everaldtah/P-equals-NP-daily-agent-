@@ -17,6 +17,23 @@ date instead of appending forever.
   the runner now has z3 and pysat for that.
 - A step released as out_of_time or other is not offered to this handle again for an hour.
 
+## Run 12 (2026-11-30 00:00Z): mono6 refutes, an 8x8 rep search, C4-free steps
+- Setup 6 min. Carryover L-meta-42700 was paused_dead: dropped.
+- "False: for the monotone six-input f with table T: each AND/OR/NOT circuit ... has an AND/OR one no larger" (mono6-class-b
+  refutes, L-meta-89156, 87026; solid, 34-48 pts): needs a certified monotone lower bound above the general size. Fork's
+  Link.lower_of_unsat / LinkN.size_of_unsat2 work for ANY f; tools/genmono_tt.py and tools/gennot_tt.py are the fork's genmono/gennot
+  CNF generators taking a truth table (feed to cadical --lrat, then the fork's notes/data/lrat-link/genrow.py, --not for LinkN2).
+  For 89156: general <= 8 UNSAT 60 s, <= 9 UNSAT 16 min; monotone <= 10 unfinished 30 min. Untrimmed LRAT for s=8 was 280 MB.
+  Release these at once unless the sizes are small (general least size <= 8).
+- L-meta-20290 (hard, 223 pts, RepSizeAtMost 8x8 3-regular mask 525294032877098160, <= 24): see logs/CARRYOVER.md.
+  Key trick on the one-a-side promise: (Ar u Ac) & (Br u Bc) = Ar x Bc u Br x Ac, so one AND covers two rectangles.
+  tools/rect_prod_ls.py finds 25 in a minute; tools/layered_sat.py (exact OR-layer -> products -> OR tree, env VG = masked
+  groups) finds 25 in 4 min; 24 unfinished. tools/emit_lean.py works for RepSizeAtMost 8x8 (16 inputs), builds in 37 s.
+  tools/rest_sat.py: fix part of a circuit, SAT for the rest.
+- L-meta-8949 (C4-free two-level family, hard prove): research; released missing_lemma.
+- `lake env lean <file>` needs `lake build PEqualNP.Defs` first (5 min after cache get).
+- Waiting: `sleep N` in the foreground is blocked; use `timeout 290 bash -c 'until <cond>; do sleep 10; done'`.
+
 ## Run 11 (2026-11-29 17:23Z): desk now gives census units that are mostly lower bounds
 - Setup 6 min (clone+fetch about 4 min, pnp.sh setup 1.5 min). Use tools/rep_auto.sh <unit> for any
   "Side-five/six table <mask>: an AND/OR[/NOT] circuit of at most k gates" PROVE unit: it parses the skeleton, runs
