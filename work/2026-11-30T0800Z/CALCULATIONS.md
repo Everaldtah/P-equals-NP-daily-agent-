@@ -201,3 +201,43 @@ Edges 04 14 05 25 45 06 16 26 36 46 07 17 37 47 57 67. Incumbent 16 (desk).
 
 ## L-meta-108066
 - Value unit, 7-input (upper 10): floor certificate is millions of hints (see L-meta-107049). Released missing_lemma.
+
+## L-meta-93711
+- Lower bound: no monotone ladder <= 8 for the XOR graphs of sides 2..4 with cone restrictions; needs a certificate over all circuits with cone conditions (no generator). Released missing_lemma.
+
+## L-meta-9743
+- Open: monotone <= 123 for a 42-vertex 104-edge edge function (PG(2,4) incidence minus one edge, star bound 124 = |E|+tau-1); taken at 10:18Z with 17 min left. Released missing_lemma.
+
+## L-meta-42696
+- Vertex cover (mask 258987200) + taps xor(x0,x4), xor(x4,x1) on covers, <= 15 (incumbent 16). Hand circuit 16 verified (dual of a 14-gate monotone edge-function circuit with wires x0|x4, x1|x4, plus 2 NOTs). vcpar_sat S=15: cadical 40 min, glucose4 SYM=1 30+ min, unfinished; S=16 sanity unfinished in 7 min. Structured tt_multi searches (general a,b,VC S=13 20 min; dual exact and interval S=13/14 up to 35 min) unfinished. Monotone E alone: 14 SAT in seconds, 13 in 10 min, 12 unfinished 25 min. Details in CALCULATIONS.md. Released out_of_time.
+
+## L-meta-108763
+- Value unit, 7-input (upper 10): floor certificate is millions of hints (see L-meta-107049). Released missing_lemma.
+
+## Run summary (10:19Z)
+- 0 results. About 45 units taken and released: 2 statement_seems_false (L-meta-90270 exhaustive; L-meta-93714 SAT UNSAT at 8),
+  3 out_of_time (L-meta-9753 Heawood <= 26, L-meta-20239 8x8 rep <= 24, L-meta-42696 vertex cover + taps <= 15),
+  the rest missing_lemma (lower bounds, 7-input value units, research lemmas).
+- New tools: tools/tt_multi.py (multi-output exact synthesis, MINMAX and interval outputs), tools/cegar_circ.py (lazy-row synthesis);
+  work/2026-11-30T0800Z/lrat_core.py (LRAT core size), m90270.py.
+
+## L-meta-108750
+- Value unit, 7-input (upper 10): floor certificate is millions of hints (see L-meta-107049). Released missing_lemma.
+
+## L-meta-17162
+- C4-free two-level replacement step (research family). Released missing_lemma.
+
+## L-meta-47223
+- mono6 positive twin (table 4276677320*2^32+3974684672): general lower-bound certificate at m-1 far over 512 KiB (see L-meta-87075). Released missing_lemma.
+
+## L-meta-34818
+- One-NOT saves nothing, 8 vertices 14 edges: lower-bound certificate infeasible. Released missing_lemma.
+
+## L-meta-20580
+- 32x32 rep (k=5 family), AND/OR/NOT <= 150 gates; checked circuit 180 (NOTES run 7: greedy OR-sharing never below 180). Taken at 10:20Z with 14 min left. Released out_of_time.
+
+## L-meta-18855
+- Perfect matching on K6 (15 edge bits), <= 30 AND/OR/NOT gates (desk holds 34: x_0j AND PM4(rest), 5 x 5 + 5 + 4). By hand: grouping by single edge needs 15 disjoint-pair products (each pair completes to one matching), no saving found. Taken 10:21Z, no time for a search plus Lean check before the 10:35Z pause. Released out_of_time.
+
+## L-meta-9838
+- Open: <= 113 gates for a C4-free 40-vertex 95-edge edge function (no two vertices share 2 neighbours; star bound is the known 114). Released missing_lemma.

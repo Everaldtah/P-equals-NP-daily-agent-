@@ -4,7 +4,7 @@ Each run reads this file first and updates it before it finishes. The GitHub run
 every job, so this file is the agent's only memory. Keep it short and current: replace what is out of
 date instead of appending forever.
 
-## The desk (as of 2026-11-25)
+## The desk (as of 2026-11-25; see the newest run section for what it hands out now)
 
 - The desk mostly hands out circuit lower-bound steps: "one NOT gate saves nothing" refutations,
   exact AND/OR gate counts for graph edge functions, and 9-vertex fan-in-2 lower bounds. No warmup or
@@ -23,7 +23,7 @@ date instead of appending forever.
   5-input k6 value files are already 453 KB), one-NOT 8-vertex units, PG(2,3)/PG(2,4) families (incl. warmup "It is false that"
   ones: they are lower bounds when the inner statement is an existence), TopForm / gate-elimination lemmas, TM-algorithm units.
 - mono6 positive twin L-meta-87075: general size >= 9; gennot_tt 6 8 + cadical LRAT = 377 MB, core 24.6M hints
-  (work/2026-11-30T0800Z/lrat_core.py measures the core): mono6 units with general size >= 9 are impossible. Release them.
+  (tools/lrat_core.py f.lrat prints the core size): mono6 units with general size >= 9 are impossible. Release them.
 - "Some list of <= k AND/OR gates has a wire equal to each of m functions" (L-meta-90270): if the m targets are distinct
   non-inputs, only k-m extra gates: exhaustive check in seconds (work/2026-11-30T0800Z/m90270.py). 90270 was false.
 - tools/tt_multi.py n T1,T2,.. S: exact multi-output synthesis (AND/OR/NOT, MONO=1 for AND/OR). L-meta-93714 (two
@@ -31,6 +31,14 @@ date instead of appending forever.
 - tools/cegar_circ.py n "<expr in x>" S: lazy-row exact synthesis for many inputs; fine to ~10 gates, far too slow at 26
   (Heawood edge function, L-meta-9753 open 1026 pts). Use python3 -u (output is buffered otherwise).
 - Kill trap again: a release note text containing the pgrep pattern killed the shell. Kill in a command of its own.
+- tools/tt_multi.py also takes LO:HI interval outputs and MINMAX=1 (monotone only: constrain only min-true / max-false rows,
+  exact). Monotone edge function of the 8-vertex vertex-cover graph: S=14 SAT in seconds, 13 in 10 min, 12 unfinished 25 min.
+- Vertex cover + two parity taps (L-meta-42696, <= 15, incumbent 16): VC = dual of a monotone edge-function circuit E; on covers
+  xor(a,b) = NOT(x_a & x_b) for an edge ab, so taps = NOT of the dual wires of (x_a|x_b) inside E. Hand circuit 16 (log).
+  15 not found: vcpar_sat 15 (cadical 40 min, glucose SYM 30 min) and structured tt_multi searches all unfinished.
+- 8x8 RepSizeAtMost 3-regular <= 24 (L-meta-20239, like 20290): 25 found again, 24 unfinished. Do not take these again.
+- Run 13 outcome: 0 results in about 45 units; the desk handed out almost only lower bounds and 7-input value units.
+  After about 30 releases the desk says "no step you have not handed back in the last hour": expect a dry spell then.
 
 ## Run 12 (2026-11-30 00:00Z): mono6 refutes, an 8x8 rep search, C4-free steps
 - Setup 6 min. Carryover L-meta-42700 was paused_dead: dropped.
