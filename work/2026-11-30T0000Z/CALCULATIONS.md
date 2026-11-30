@@ -22,3 +22,17 @@ By hand: 2x2 rectangles {0,1}x{4,7} {0,5}x{4,5} {2,7}x{0,2} {3,6}x{3,6} {4,7}x{0
 Cost model: product (Ar u Bc)&(Br u Ac) covers Ar x Ac.. two rectangles; cost = shared OR circuit for operands + 2k-1.
 - promise_sat rep 8 8 mask 24 (MONO=1 SYM=1), cadical153 and maplechrono: 4248 vars, 4,004,775 clauses, started 00:52Z.
 - tools/rect_prod_ls.py (new: random rectangle cover + pairing + Paar shared ORs, local search), 30 iters seed 1, 100 s: 28, 26, 25.
+- rect_prod_ls seeds 2,3 (no augmentation) and 4,5 (AUG=0.3), ~5-10 min each: best 25 every time. A 25-gate circuit (seed 3):
+  ORs: x2y5, x0y0, x7y4, y3y6, {x7y3y4}, {x4? ...} (full list in work/.../L-meta-20290/ls_3.out line "394 25"); products
+  (x2|y5)&(x0|x4|y0|y6), (x5|y2)&(x1|x2|x7|y3|y4|y5), (x0|x1|y0|y1)&(x4|x7|y4|y7), x3&(y3|y6|y7), x6&(y1|y3|y6): 16 OR + 5 AND + 4 OR.
+- Pure AND-of-crosses (complement covered by zero rectangles; work/.../zero_cross.py): best 38. Useless.
+- tools/rest_sat.py (new): fixed product (x0|x1|y0|y1)&(x4|x7|y4|y7) (7 gates) + 16 new gates + 1 OR = 24: 30480 vars,
+  1.3M clauses, cadical153 + glucose4 started 01:07Z.
+- tools/layered_sat.py (new): exact SAT for the shape OR-layer (G gates) -> k products -> OR tree, size G+2k-1.
+  G=16 k=5 (=25, known SAT) unfinished 200 s without symmetry breaking; added SB (c<d, c_p nondecreasing, OR gates used).
+  Runs: (15,5) and (13,6) without SB from 01:13Z; (15,5) and (16,5) with SB from 01:20Z.
+- layered_sat with SB: (16,5) SAT in about 4 min (25 gates; emitted with emit_lean.py to a test file stating 25: builds, 37 s).
+  (15,5), (13,6), (17,4) [= 24] started 01:20-01:24Z.
+- rest_sat fixed (x0|x1|y0|y1)&(x4|x7|y4|y7) + 16: cadical unfinished after 30 min (killed 01:36Z).
+- layered_sat env VG (masked groups: products in group h are ANDed with a mask cross, +1 gate per group): tested on a 4x4.
+  VG=1 (14,5) [= 24] started 01:36Z.
