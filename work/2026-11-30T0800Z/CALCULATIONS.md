@@ -128,3 +128,52 @@ Edges 04 14 05 25 45 06 16 26 36 46 07 17 37 47 57 67. Incumbent 16 (desk).
 - tt_exact VC alone S=10, 11 (AND/OR/NOT): unfinished in 300 s.
 - 08:59Z hypothesis search: tt_multi.py 8 (x0x4),(x1x4),VC at S=12, 13 (then + 2 NOT taps = 14, 15), timeout 1200 s -> h12/h13.out.
 - Killed layered 17 4 for L-meta-20239 at 08:59Z (CPU).
+
+## L-meta-35656
+- One-NOT saves nothing, 8 vertices 15 edges: lower-bound certificate infeasible. Released missing_lemma.
+
+## L-meta-107049
+- Value unit, 7-input (f = x6 | g, minterms 024 124 234 015 35 045 145 6, upper 9). tt_exact S=6,7 UNSAT, value 8 or 9. gennot_tt 7 7 (11520 vars) + cadical LRAT: UNSAT, 42 MB, core 94217 steps / 3.1M hints: far over 512 KiB even for the s=7 floor. Released missing_lemma.
+
+## L-pcx-134
+- Res(+) lower bound: no refutation of BPHP(5,2) with <= 127 lines (merged upper 158, L_pcx_137): lower bound over all derivations infeasible. Released missing_lemma.
+
+## L-meta-59613
+- One-NOT saves nothing, 8 vertices 17 edges: lower-bound certificate infeasible. Released missing_lemma.
+
+## L-meta-107202
+- Value unit, 7-input (upper 10): floor certificate at s>=7 on 7 inputs is millions of hints (see L-meta-107049). Released missing_lemma.
+
+## L-meta-106540
+- Value unit, 7-input (upper 9): tt_exact S=6,7 UNSAT, so value 8 or 9; floor certificate is millions of hints. Released missing_lemma.
+
+## L-meta-6192
+- Gate-elimination step over all bipartite cubic-ish graphs (n >= 30, girth >= 7): research proof. Released missing_lemma.
+
+## L-meta-17681
+- C4-free two-level replacement step (research family, see NOTES run 10). Released missing_lemma.
+- 09:14Z killed h12; started vcpar_sat ... 16 (sanity: incumbent size), timeout 900 s -> t16.out
+
+## L-meta-48501
+- mono6 refute (table 4276677312*2^32+4007716992): needs a monotone lower bound certificate above the general size (>= 9 per run 12 notes for this family): far over 512 KiB. Released missing_lemma.
+
+## L-meta-106508
+- Value unit, 7-input (upper 9): floor certificate is millions of hints (see L-meta-107049). Released missing_lemma.
+
+## L-meta-20239
+- RepSizeAtMost 8x8 (3-regular, mask 8080454460742251720) <= 24: rect_prod_ls best 25 (2 seeds, 300 s); layered_sat (15,5) and (13,6) cadical unfinished in 1500 s, (17,4) and maplechrono (15,5) killed early. Same picture as L-meta-20290 in run 12: 24 may not exist. Released out_of_time.
+- 09:15Z started SYM=1 SOLVER=glucose4 vcpar_sat 15 -> t15g.out
+
+## L-meta-106592
+- Value unit, 7-input (upper 9): floor certificate is millions of hints (see L-meta-107049). Released missing_lemma.
+
+## L-meta-106946
+- Value unit, 7-input (upper 9): tt_exact S=6,7 UNSAT, value >= 8; floor certificate is millions of hints. Released missing_lemma.
+
+## L-meta-93013
+- mono6 positive twin (table 4276677312*2^32+3974686848): needs a general lower-bound certificate at m-1 >= 7 on 6 inputs; s=8 core was 24.6M hints (L-meta-87075), 5-input s=5 files are already 478 KB. Released missing_lemma.
+- 09:19Z dual search: tt_multi MONO=1 8 [E, x0|x4, x1|x4] S=12,13 (dual circuit + 2 NOTs = S+2) -> d12/d13.out
+- 09:21Z killed t16 and d12 (CPU)
+
+## L-meta-2082
+- PG(2,3) refute of an existence (<= 64 gates with a double re-read property): a statement over all circuits, research-level. Released missing_lemma.
