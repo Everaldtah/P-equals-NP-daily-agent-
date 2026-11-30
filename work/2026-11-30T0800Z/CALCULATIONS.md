@@ -184,3 +184,20 @@ Edges 04 14 05 25 45 06 16 26 36 46 07 17 37 47 57 67. Incumbent 16 (desk).
 
 ## L-meta-45485
 - mono6 refute (table 4276808384*2^32+4008241792): monotone lower-bound certificate above the general size, far over 512 KiB. Released missing_lemma.
+- 09:44Z tt_multi accepts LO:HI interval outputs. Dual search with taps relaxed to x0|x4 <= A <= x0|x4|E (same for x1|x4): S=14 not found in 100 s; started S=13,14 (di*.out, 1800 s). Killed dm12. E alone: S=14 SAT in seconds (e14.out), S=12 unfinished 600 s.
+
+## L-meta-59595
+- One-NOT saves nothing, 8 vertices 16 edges: lower-bound certificate infeasible. Released missing_lemma.
+- e13 SAT (13-gate monotone E, e13.out). By hand: rearranged e13 has wire x0|x4 at 13 gates; x1|x4 costs +1 -> dual 14 + 2 NOT = 16 = incumbent. Argued 2 NOT-type gates are needed (p cannot be NOT(x0x1x4) AND monotone).
+
+## L-meta-107854
+- Value unit, 7-input (upper 10): floor certificate is millions of hints (see L-meta-107049). Released missing_lemma.
+
+## L-meta-107891
+- Value unit, 7-input (upper 10): floor certificate is millions of hints (see L-meta-107049). Released missing_lemma.
+- Hand circuit (16 gates, verified on all 256 inputs, dual of a 14-gate monotone E with wires x0|x4 and x1|x4, then 2 NOTs):
+  E gates (op,a,b), inputs 0..7: or0,4 | or2,7 | or8,9 | or5,6 | and10,11 | or6,7 | or0,1 | or14,3 | and13,15 | or14,7 |
+  and4,17 | or12,16 | or19,18 | or1,4 ; dual swaps and/or; VC = wire 20, taps NOT(wire 8), NOT(wire 21).
+
+## L-meta-108066
+- Value unit, 7-input (upper 10): floor certificate is millions of hints (see L-meta-107049). Released missing_lemma.

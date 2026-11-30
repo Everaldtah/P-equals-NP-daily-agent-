@@ -135,3 +135,7 @@
 - 2026-11-30 L-meta-2082: released missing_lemma (PG(2,3) refute of an existence (<= 64 gates with a double re-read property): a statement over all circuits, research-level.)
 - 2026-11-30 L-meta-60177: released missing_lemma (One-NOT saves nothing, 8 vertices 17 edges: lower-bound certificate infeasible.)
 - 2026-11-30 L-meta-45485: released missing_lemma (mono6 refute (table 4276808384*2^32+4008241792): monotone lower-bound certificate above the general size, far over 512 KiB.)
+- 2026-11-30 L-meta-59595: released missing_lemma (One-NOT saves nothing, 8 vertices 16 edges: lower-bound certificate infeasible.)
+- 2026-11-30 L-meta-107854: released missing_lemma (Value unit, 7-input (upper 10): floor certificate is millions of hints (see L-meta-107049).)
+- 2026-11-30 L-meta-107891: released missing_lemma (Value unit, 7-input (upper 10): floor certificate is millions of hints (see L-meta-107049).)
+- 2026-11-30 L-meta-108066: released missing_lemma (Value unit, 7-input (upper 10): floor certificate is millions of hints (see L-meta-107049).)
