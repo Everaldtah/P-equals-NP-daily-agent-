@@ -1,16 +1,27 @@
 # Exact synthesis, several outputs: is there a fan-in-2 circuit with S gates that has a wire equal to each
 # n-input truth table T_j (bit index = sum x_i 2^i)? Gates AND(a,b), OR(a,b) (a<b); with MONO=0 also NOT(a).
+# MINMAX=1 (with MONO=1): constrain only the minimal-true / maximal-false rows of the outputs (exact for monotone).
 # Usage: [MONO=0] [SOLVER=cadical153] python3 tools/tt_multi.py n T1,T2,... S  -> prints gates + output wires, or UNSAT
 import sys, os
 from pysat.solvers import Solver
-n=int(sys.argv[1]); TS=[int(eval(t)) for t in sys.argv[2].split(',')]; S=int(sys.argv[3])
+n=int(sys.argv[1]); SPEC=[t.split(':') for t in sys.argv[2].split(',')]  # 'T' or 'LO:HI' (any wire with LO <= wire <= HI)
+LO=[int(eval(t[0])) for t in SPEC]; HI=[int(eval(t[-1])) for t in SPEC]; TS=LO; S=int(sys.argv[3])
 MONO=os.environ.get('MONO','0')=='1'
 P=1<<n
+ROWS=list(range(P))
+if MONO and os.environ.get('MINMAX')=='1':
+    # monotone wires equal a monotone f iff they agree on f's minimal true and maximal false rows
+    R=set()
+    for T,H in zip(LO,HI):
+        on=[r for r in range(P) if (T>>r)&1]; off=[r for r in range(P) if not (H>>r)&1]
+        R|={r for r in on if not any(q!=r and q&r==q for q in on)}
+        R|={r for r in off if not any(q!=r and q|r==q for q in off)}
+    ROWS=sorted(R)
 cnt=[0]
 def nv(): cnt[0]+=1; return cnt[0]
 cl=[]; val={}
 for g in range(S):
-    for k in range(P): val[n+g,k]=nv()
+    for k in ROWS: val[n+g,k]=nv()
 def V(w,k):
     if w<n: return bool((k>>w)&1)
     return val[w,k]
@@ -29,7 +40,7 @@ for g in range(S):
         for j in range(i): cl.append([-lits[i],-lits[j]])
     for ch in choices:
         s=sel[g,ch]; op,a,b=ch
-        for k in range(P):
+        for k in ROWS:
             o=val[w,k]; va=V(a,k); vb=V(b,k)
             for x in (0,1):
                 if isinstance(va,bool) and va!=bool(x): continue
@@ -43,15 +54,17 @@ for g in range(S):
                     c.append(o if r else -o); cl.append(c)
 outsel={}
 for j,T in enumerate(TS):
-    f=[(T>>k)&1 for k in range(P)]
+    f=[(T>>k)&1 for k in range(P)]; hi=[(HI[j]>>k)&1 for k in range(P)]
     lits=[]
     for w in range(n+S):
         if w<n:
-            if all(bool((k>>w)&1)==bool(f[k]) for k in range(P)):
+            if all((not f[k] or (k>>w)&1) and (hi[k] or not (k>>w)&1) for k in ROWS):
                 s=nv(); outsel[j,w]=s; lits.append(s)
             continue
         s=nv(); outsel[j,w]=s; lits.append(s)
-        for k in range(P): cl.append([-s, val[w,k] if f[k] else -val[w,k]])
+        for k in ROWS:
+            if f[k]: cl.append([-s, val[w,k]])
+            elif not hi[k]: cl.append([-s, -val[w,k]])
     cl.append(lits)
 with Solver(name=os.environ.get('SOLVER','cadical153'),bootstrap_with=cl) as sv:
     if sv.solve():

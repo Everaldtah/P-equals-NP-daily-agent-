@@ -133,3 +133,5 @@
 - 2026-11-30 L-meta-93013: released missing_lemma (mono6 positive twin (table 4276677312*2^32+3974686848): needs a general lower-bound certificate at m-1 >= 7 on 6 inputs; s=8 core was 24.6M hints (L-meta-87075), 5-input s=5 files are already 478 KB.)
 - 2026-11-30 L-meta-18950: offered again 09:19Z, released missing_lemma again
 - 2026-11-30 L-meta-2082: released missing_lemma (PG(2,3) refute of an existence (<= 64 gates with a double re-read property): a statement over all circuits, research-level.)
+- 2026-11-30 L-meta-60177: released missing_lemma (One-NOT saves nothing, 8 vertices 17 edges: lower-bound certificate infeasible.)
+- 2026-11-30 L-meta-45485: released missing_lemma (mono6 refute (table 4276808384*2^32+4008241792): monotone lower-bound certificate above the general size, far over 512 KiB.)

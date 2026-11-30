@@ -177,3 +177,10 @@ Edges 04 14 05 25 45 06 16 26 36 46 07 17 37 47 57 67. Incumbent 16 (desk).
 
 ## L-meta-2082
 - PG(2,3) refute of an existence (<= 64 gates with a double re-read property): a statement over all circuits, research-level. Released missing_lemma.
+
+## L-meta-60177
+- One-NOT saves nothing, 8 vertices 17 edges: lower-bound certificate infeasible. Released missing_lemma.
+- 09:27Z tt_multi got MINMAX=1 (monotone: only min-true/max-false rows). Restarted dual search S=12,13 (dm*.out) and E alone S=11,12 (e*.out). h13 timed out (1200 s) unfinished.
+
+## L-meta-45485
+- mono6 refute (table 4276808384*2^32+4008241792): monotone lower-bound certificate above the general size, far over 512 KiB. Released missing_lemma.
