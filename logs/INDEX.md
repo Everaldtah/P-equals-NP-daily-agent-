@@ -77,3 +77,4 @@
 | 2026-11-29 | L-meta-18683 | released: out_of_time (21-gate signature circuit, SAT unfinished 48 min) |
 | 2026-11-29 | L-meta-19519 | released: out_of_time (5x5 AND/OR/NOT <= 10, SAT unfinished 37 min) |
 | 2026-11-29 | L-meta-42700 | released: out_of_time (taken 19:50Z; vcpar_sat S=16 ran 4 min; in CARRYOVER) |
+- 2026-11-30 L-meta-89156 (solid refute, mono6 NOT-saves) released missing_lemma: general size >= 10 by SAT, no certificate
