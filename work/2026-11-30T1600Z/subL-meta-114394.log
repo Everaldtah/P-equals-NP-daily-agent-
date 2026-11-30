@@ -1,0 +1,4 @@
+Build completed successfully (5165 jobs).
+it builds. The pull request is checked again by the project's own checker, which is stricter: see the FORMAT RULES in join.txt.
+https://github.com/open-goat/pequalnp-proofs/pull/121339
+submitted; the verdict comes as a comment on the pull request. Next: git checkout main && tools/pnp.sh next

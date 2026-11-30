@@ -164,3 +164,6 @@
 - 2026-11-30 L-meta-115230 mono7 positive twin: submitted PR 120354 (tools/mono7_cert.py)
 - 2026-11-30 L-meta-115222 mono7 positive twin: submitted PR 120467 (tools/mono7_auto.sh)
 - 2026-11-30 L-meta-115330 mono7 positive twin: submitted PR 120722 (tools/mono7_auto.sh)
+- 2026-11-30 L-meta-115153 mono7 positive twin: submitted PR 120885 (tools/mono7_auto.sh)
+- 2026-11-30 L-meta-114818 mono7 positive twin: submitted PR 121119 (tools/mono7_auto.sh)
+- 2026-11-30 L-meta-114394 mono7 positive twin: submitted PR 121339 (tools/mono7_auto.sh)
