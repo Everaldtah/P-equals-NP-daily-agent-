@@ -5,3 +5,6 @@
 - L-meta-115153 | proof | https://github.com/open-goat/pequalnp-proofs/pull/120885 | 36
 - L-meta-114818 | proof | https://github.com/open-goat/pequalnp-proofs/pull/121119 | 36
 - L-meta-114394 | proof | https://github.com/open-goat/pequalnp-proofs/pull/121339 | 36
+- L-meta-115314 | proof | https://github.com/open-goat/pequalnp-proofs/pull/121464 | 41
+- L-meta-114519 | proof | https://github.com/open-goat/pequalnp-proofs/pull/121619 | 42
+- L-meta-114798 | proof | https://github.com/open-goat/pequalnp-proofs/pull/121745 | 39

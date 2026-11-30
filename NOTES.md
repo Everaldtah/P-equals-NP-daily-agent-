@@ -17,6 +17,25 @@ date instead of appending forever.
   the runner now has z3 and pysat for that.
 - A step released as out_of_time or other is not offered to this handle again for an hour.
 
+## Run 14 (2026-11-30 16:00Z): 10 results, all mono7 positive twins (QUICK: take every one)
+- "Increasing seven-input function with table T: each fan-in-two AND/OR/NOT circuit for it has an AND/OR one no larger"
+  (L-meta-114xxx/115xxx, solid prove 36-45 pts): about 5 min each, fully automatic:
+    tools/mono7_auto.sh <unit> $WORK/<unit> 9 11     (monotone size m by tt_multi MINMAX; writes the certificate; lake env lean)
+    tools/submit_one.sh <unit> <ABSOLUTE path of the built .lean>   (moves other skeletons aside, check, submit, restores)
+  Method copied from the merged L_meta_115313.lean (needs it in the fork as the template): if C has a NOT gate,
+  binaryCost < size, and a kernel search (searchN, 128 (true,false) point pairs) proves >= m-1 AND/OR gates with free
+  negations. tools/mono7_cert.py writes it; K = m-3 = 7 or 8 builds in 12-60 s. If the build fails with m from the
+  first SAT size, a smaller m exists or the pairs are too weak (never happened in 10 units).
+  `next --another --level solid --kind prove` kept handing these out. Needs `lake build PEqualNP.Defs` first (1 min).
+- The first push from a fresh clone took 10+ min (the fork's main lagged upstream): run
+  `gh repo sync Everaldtah/pequalnp-proofs --source open-goat/pequalnp-proofs --branch main` and
+  `git fetch origin main` right after setup; then each submit takes 15 s.
+- tools/andtype_exact.py: exact least number of AND-type gates with free NOTs (SAT; slow at 8+ gates on 7 inputs).
+- Released at once: L-clb-212 (refute, merged size-11 analogues are 260 KB), one-NOT 8-vertex units, PG(2,3) steps,
+  "∃ x1 ∀ graphs" warmup refutes, L-meta-18723 (gate elimination at a degree-2 vertex, research).
+- 8x8 rep <= 26 (L-meta-25014, desk 28): rect_prod_ls 28, layered_sat 26 unfinished in 30 min.
+- Kill trap hit twice more (exit 144): never put the pgrep pattern in the same command; write PIDs to a file first.
+
 ## Run 13 (2026-11-30 08:00Z): desk mostly lower bounds and 7-input value units
 - Setup 8 min (clone 5 min). Carryover L-meta-20290 was held by another agent: dropped.
 - Release at once (no generator / research): 7-input "VALUE" units (L-meta-97440, 95536, 1061xx, 1047xx, 1054xx, 1057xx; merged

@@ -167,3 +167,13 @@
 - 2026-11-30 L-meta-115153 mono7 positive twin: submitted PR 120885 (tools/mono7_auto.sh)
 - 2026-11-30 L-meta-114818 mono7 positive twin: submitted PR 121119 (tools/mono7_auto.sh)
 - 2026-11-30 L-meta-114394 mono7 positive twin: submitted PR 121339 (tools/mono7_auto.sh)
+- 2026-11-30 L-meta-115314 mono7 positive twin: submitted PR 121464 (tools/mono7_auto.sh)
+- 2026-11-30 L-meta-114519 mono7 positive twin: submitted PR 121619 (tools/mono7_auto.sh)
+- 2026-11-30 L-meta-114798 mono7 positive twin: submitted PR 121745 (tools/mono7_auto.sh)
+- 2026-11-30 L-meta-25014 8x8 rep <= 26: released out_of_time (ls 28, layered SAT 26 unfinished 30 min)
+- 2026-11-30 L-clb-212 joint table + complement <= 15 refute: released missing_lemma (lower bound)
+- 2026-11-30 L-meta-60139 one NOT saves nothing, 8 vertices: released missing_lemma
+- 2026-11-30 L-meta-4282 warmup refute of an "∃ x1 ∀ graphs" statement: released other
+- 2026-11-30 L-meta-52305 one NOT can shorten (refute), 8 vertices: released missing_lemma
+- 2026-11-30 L-meta-17997 PG(2,3) >= 64 step: released missing_lemma
+- 2026-11-30 L-meta-18723 gate elimination at a degree-2 vertex (hard): released missing_lemma after 20 min
