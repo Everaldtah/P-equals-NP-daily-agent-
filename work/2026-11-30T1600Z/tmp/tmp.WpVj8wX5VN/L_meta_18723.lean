@@ -1,0 +1,5 @@
+import Mathlib
+import PEqualNP.Defs
+
+theorem PEqualNP.Outside.L_meta_18723 : (∀ (n : ℕ) (E : List (Fin n × Fin n)) (v u w : Fin n) (C : PEqualNP.CircuitLowerBounds.Circuit), (∀ e ∈ E, e.1 ≠ e.2) → (∀ a b c d : Fin n, a ≠ c → b ≠ d → ((a, b) ∈ E ∨ (b, a) ∈ E) → ((b, c) ∈ E ∨ (c, b) ∈ E) → ((c, d) ∈ E ∨ (d, c) ∈ E) → ((d, a) ∈ E ∨ (a, d) ∈ E) → False) → u ≠ w → ((v, u) ∈ E ∨ (u, v) ∈ E) → ((v, w) ∈ E ∨ (w, v) ∈ E) → (∀ z : Fin n, ((v, z) ∈ E ∨ (z, v) ∈ E) → z = u ∨ z = w) → (∃ e ∈ E, e.1 ≠ v ∧ e.2 ≠ v) → (∃ e ∈ E, e.1 ≠ v ∧ e.2 ≠ v ∧ e.1 ≠ u ∧ e.2 ≠ u ∧ e.1 ≠ w ∧ e.2 ≠ w) → PEqualNP.MetaComplexity.FanInTwo C → (∀ x : Fin n → Bool, C.eval (List.ofFn x) = E.any (fun e => x e.1 && x e.2)) → (∃ D : PEqualNP.CircuitLowerBounds.Circuit, PEqualNP.MetaComplexity.FanInTwo D ∧ D.size + 3 ≤ C.size ∧ ∀ x : Fin n → Bool, D.eval (List.ofFn x) = E.any (fun e => Function.update x v false e.1 && Function.update x v false e.2)) ∨ (∃ D : PEqualNP.CircuitLowerBounds.Circuit, PEqualNP.MetaComplexity.FanInTwo D ∧ D.size + 4 ≤ C.size ∧ ∀ x : Fin n → Bool, D.eval (List.ofFn x) = E.any (fun e => Function.update x v true e.1 && Function.update x v true e.2))) := by
+  sorry

@@ -160,3 +160,7 @@
 - 2026-11-30 L-pcx-189: released out_of_time (Res(2) refutation of PHP(4,3) in <= 50 lines (known 63; floor 2*22-1 = 43 since PHP(4,3) has 22 clauses, all needed). Constructive (list of lines checked by decide). Taken 10:24Z, too late to build.)
 - 2026-11-30 L-meta-107943: released missing_lemma (Value unit, 7-input (upper 10): floor certificate is millions of hints (see L-meta-107049).)
 - 2026-11-30 L-meta-80622: released out_of_time (Side-six (6x6) AND/OR rep, mask 13009154740, <= 16 (contributor holds 17): tools/rep_auto.sh (promise_sat rep 6 6 MONO=1 S=16, 3 solvers) unfinished in 7 min (10:25-10:32Z), stopped at the pause.)
+- 2026-11-30 L-meta-115491 mono7 positive twin: submitted PR 120340 (tools/mono7_cert.py)
+- 2026-11-30 L-meta-115230 mono7 positive twin: submitted PR 120354 (tools/mono7_cert.py)
+- 2026-11-30 L-meta-115222 mono7 positive twin: submitted PR 120467 (tools/mono7_auto.sh)
+- 2026-11-30 L-meta-115330 mono7 positive twin: submitted PR 120722 (tools/mono7_auto.sh)
