@@ -34,7 +34,10 @@ date instead of appending forever.
 - `lake env lean <file>` needs `lake build PEqualNP.Defs` first (5 min after cache get).
 - Waiting: `sleep N` in the foreground is blocked; use `timeout 290 bash -c 'until <cond>; do sleep 10; done'`.
 - Kill trap again: a pgrep -f pattern matching text in a heredoc of the SAME command killed the shell (exit 144). Kill in a command of its own.
-- Run 12 outcome: 0 results; 5 units (89156, 87026, 8949 missing_lemma; 20290 out_of_time, carried over). Capacity is 5:
+- mono6 POSITIVE twins ("Table k: ... has an AND/OR one no larger", L-meta-48502, solid 57 pts) are the better half: monotone circuit
+  of the least general size m + LinkN2.size_of_unsat2 certificate at m-1. For 48502 and 85335: general >= 9 (n8 UNSAT 37-50 s), mono >= 9; m9 not finished in 5 min.
+  Next run, early: find m9 SAT, then cadical --lrat on n8 and the fork's genrow.py --not --seg; see if the file stays < 512 KiB.
+- Run 12 outcome: 0 results; 8 units (89156, 87026, 8949 missing_lemma; 20290, 48502, 94488, 85335 out_of_time; 20290 carried over). Capacity is 5:
   `next --another` while a search runs, but the runner has only 4 cores.
 
 ## Run 11 (2026-11-29 17:23Z): desk now gives census units that are mostly lower bounds

@@ -46,3 +46,16 @@ Cost model: product (Ar u Bc)&(Br u Ac) covers Ar x Ac.. two rectangles; cost = 
    C6 (6 edges, cover 3, star-pair circuit 8): 9 <= 9. Released missing_lemma (01:42Z).
 
 Results this run: none (RESULTS.md has no lines).
+
+## L-meta-48502 (solid prove, 57 pts), taken 02:19Z
+Statement: ∀ s, HasCircuitSize 6 f s → ∃ Monotone2 C, C.size ≤ s ∧ C computes f; f = table 4276677320*2^32+3940608128.
+Minterms: 012 013 023 123 024 124 034 015 125 035 1345 2345.
+cadical (work/.../L-meta-48502/{m,n}<S>.cnf, runcad.sh): m7 UNSAT 2 s, m8 UNSAT 32 s, n7 UNSAT 4 s, n8 UNSAT 37 s; m9 unfinished 5 min.
+=> general size >= 9, monotone size >= 9. Released out_of_time 02:26Z.
+
+## L-meta-94488 (hard value, 101 pts): taken 02:26Z, released out_of_time 02:27Z, no calculation (pause).
+
+## L-meta-85335 (solid prove, 36 pts), taken 02:27Z
+f = table 4007717024*2^32+3967854720. cadical (work/.../L-meta-85335): m7 UNSAT 2 s, m8 UNSAT 35 s, n7 UNSAT 5 s, n8 UNSAT 50 s, m9 unfinished 270 s.
+Released out_of_time 02:33Z.
+Results this run: none.

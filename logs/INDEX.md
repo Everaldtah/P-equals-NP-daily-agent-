@@ -81,3 +81,6 @@
 - 2026-11-30 L-meta-87026 (solid refute, mono6 NOT-saves, same family as 89156) released missing_lemma at once
 - 2026-11-30 L-meta-8949 (hard prove, C4-free two-level family step) released missing_lemma after reading
 - 2026-11-30 L-meta-20290 (hard prove, 8x8 RepSizeAtMost <= 24) released out_of_time: 25 found, 24 unfinished; in CARRYOVER
+- 2026-11-30 L-meta-48502 (solid prove, mono6 NOT-saves positive) released out_of_time: general >= 9 by SAT, monotone 9 unfinished
+- 2026-11-30 L-meta-94488 (hard value, 7-input exact size) released out_of_time (taken at the pause)
+- 2026-11-30 L-meta-85335 (solid prove, mono6 positive) released out_of_time: general >= 9, mono 9 unfinished
