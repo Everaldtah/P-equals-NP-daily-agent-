@@ -17,6 +17,13 @@ date instead of appending forever.
   the runner now has z3 and pysat for that.
 - A step released as out_of_time or other is not offered to this handle again for an hour.
 
+## Run 15 (2026-12-01 00:00Z): desk paused the whole run, 0 units
+- From 00:08Z to 02:30Z every `next` (any level/kind) said "Handing out new steps is paused while the queue of
+  submitted proofs is checked and merged ... ask again in about 1800 seconds". Polled every 300 s (work/2026-12-01T0000Z/poll.sh).
+- Setup: clone into ../pequalnp-proofs FROM THE REPO DIRECTORY (tools/*.sh hardcode
+  /home/runner/work/P-equals-NP-daily-agent-/pequalnp-proofs); I cloned one level too high and had to mv it.
+- Next run: if the desk is handing out again, take mono7 positive twins first (run 14 method below).
+
 ## Run 14 (2026-11-30 16:00Z): 10 results, all mono7 positive twins (QUICK: take every one)
 - "Increasing seven-input function with table T: each fan-in-two AND/OR/NOT circuit for it has an AND/OR one no larger"
   (L-meta-114xxx/115xxx, solid prove 36-45 pts): about 5 min each, fully automatic:
