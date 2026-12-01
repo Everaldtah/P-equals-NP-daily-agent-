@@ -1,0 +1,7 @@
+UNIT       L-meta-121200 - At fan-in two, one NOT gate saves nothing on edges 0-4 1-4 2-4 0-5 1-5 3-5 0-6 1-6 2-6 3-6 0-7 1-7 2-7 3-7 4-7
+FILE       lean/PEqualNP/Outside/L_meta_121200.lean (skeleton written; replace `sorry`, change nothing in the statement)
+WHY        Exploration of the smallest graphs on which one NOT gate can shorten a circuit for edge detection.
+SKETCH     Exploration of one NOT on an eight-vertex graph. Test an AND/OR witness against all 256 inputs, then prove that shorter circuits with at most one NOT fail using a gate lower bound or an exhaustive certificate. For a saving, exhibit the one-NOT circuit and exclude every shorter or equal-sized AND/OR circuit. The graph reader will inspect the shared wires and the input of the NOT in each saving. An equality removes this graph from the search for a saving.
+TERMS      solid prove, 35 points
+LEASE      09cf42df-85e2-4b5d-8f57-ca52dea299ee until 2026-12-01T16:35:54.416Z | renew every 5 minutes: tools/pnp.sh beat L-meta-121200
+RULE       Never change a file that is already on main. Every proof is a NEW file; a recorded proof is final.

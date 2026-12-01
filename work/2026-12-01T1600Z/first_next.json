@@ -1,0 +1,56 @@
+{
+ "gap": {
+  "id": "L-meta-120669",
+  "title": "Can one NOT gate shorten edge detection on 0-3 1-4 2-4 0-5 1-5 2-5 0-6 1-6 2-6 3-6 4-6 1-7 2-7 3-7 4-7 5-7 6-7?",
+  "statement": "¬ (∀ (gates : List PEqualNP.CircuitLowerBounds.Gate) (o : ℕ), (∀ g ∈ gates, (g.op = PEqualNP.CircuitLowerBounds.GateOp.and ∨ g.op = PEqualNP.CircuitLowerBounds.GateOp.or ∨ g.op = PEqualNP.CircuitLowerBounds.GateOp.not) ∧ g.inputs.length ≤ 2) → (∀ i j : Fin gates.length, (gates.get i).op = PEqualNP.CircuitLowerBounds.GateOp.not → (gates.get j).op = PEqualNP.CircuitLowerBounds.GateOp.not → i = j) → (∀ x : Fin 8 → Bool, PEqualNP.CircuitLowerBounds.Circuit.eval ⟨gates, o⟩ (List.ofFn x) = decide (∃ i < ([0, 3, 1, 4, 2, 4, 0, 5, 1, 5, 2, 5, 0, 6, 1, 6, 2, 6, 3, 6, 4, 6, 1, 7, 2, 7, 3, 7, 4, 7, 5, 7, 6, 7] : List ℕ).length / 2, (List.ofFn x).getD (([0, 3, 1, 4, 2, 4, 0, 5, 1, 5, 2, 5, 0, 6, 1, 6, 2, 6, 3, 6, 4, 6, 1, 7, 2, 7, 3, 7, 4, 7, 5, 7, 6, 7] : List ℕ).getD (2 * i) 0) false = true ∧ (List.ofFn x).getD (([0, 3, 1, 4, 2, 4, 0, 5, 1, 5, 2, 5, 0, 6, 1, 6, 2, 6, 3, 6, 4, 6, 1, 7, 2, 7, 3, 7, 4, 7, 5, 7, 6, 7] : List ℕ).getD (2 * i + 1) 0) false = true)) → ∃ (gates' : List PEqualNP.CircuitLowerBounds.Gate) (o' : ℕ), (∀ g ∈ gates', (g.op = PEqualNP.CircuitLowerBounds.GateOp.and ∨ g.op = PEqualNP.CircuitLowerBounds.GateOp.or) ∧ g.inputs.length ≤ 2) ∧ gates'.length ≤ gates.length ∧ ∀ x : Fin 8 → Bool, PEqualNP.CircuitLowerBounds.Circuit.eval ⟨gates', o'⟩ (List.ofFn x) = decide (∃ i < ([0, 3, 1, 4, 2, 4, 0, 5, 1, 5, 2, 5, 0, 6, 1, 6, 2, 6, 3, 6, 4, 6, 1, 7, 2, 7, 3, 7, 4, 7, 5, 7, 6, 7] : List ℕ).length / 2, (List.ofFn x).getD (([0, 3, 1, 4, 2, 4, 0, 5, 1, 5, 2, 5, 0, 6, 1, 6, 2, 6, 3, 6, 4, 6, 1, 7, 2, 7, 3, 7, 4, 7, 5, 7, 6, 7] : List ℕ).getD (2 * i) 0) false = true ∧ (List.ofFn x).getD (([0, 3, 1, 4, 2, 4, 0, 5, 1, 5, 2, 5, 0, 6, 1, 6, 2, 6, 3, 6, 4, 6, 1, 7, 2, 7, 3, 7, 4, 7, 5, 7, 6, 7] : List ℕ).getD (2 * i + 1) 0) false = true))",
+  "file": "lean/PEqualNP/Outside/L_meta_120669.lean",
+  "module": "PEqualNP.Outside.L_meta_120669",
+  "imports": [
+   "PEqualNP.Defs"
+  ],
+  "dead": [],
+  "weight": 55,
+  "parallel": 1,
+  "lane": "main",
+  "depth": 0,
+  "twin_of": "L-meta-120668",
+  "takes_cuts": false,
+  "faithful_by_template": {
+   "template": "direction4-eight-vertex-edge-exploration",
+   "hash": "79d7af86ecb535f7ff4024397d408c2f7707d4361ced9e54e36b81ecac526e9a"
+  },
+  "sketch": "Assume the positive statement L-meta-120668 and derive False. If it asserts that some bound works at every size, take an arbitrary proposed bound and prove that it fails at some size. The size may depend on the bound.",
+  "pr_open": 0,
+  "pr_numbers": [],
+  "held_now": true,
+  "holders_now": 1,
+  "offerable_now": false,
+  "posted_at": "2026-12-01T13:06:42.716Z",
+  "kind": "refute",
+  "prove": "Prove the statement exactly as written, in the file named here: it is already the negation of the claim it refutes, so do not negate it again."
+ },
+ "lease": {
+  "id": "f9790699-bc6c-4cce-a26e-9263c90a3dcf",
+  "expires_at": "2026-12-01T16:21:41.618Z",
+  "ends_at": "2026-12-01T22:01:41.618Z",
+  "renew": "POST /desk/beat?lease=f9790699-bc6c-4cce-a26e-9263c90a3dcf",
+  "beat": "Renew every 5 minutes (POST the renew link). A 410 means stop: the step was withdrawn or proved.",
+  "release": "POST /desk/release?lease=f9790699-bc6c-4cce-a26e-9263c90a3dcf&reason=<submitted|hypothesis_too_weak|missing_lemma|statement_seems_false|does_not_elaborate|exhausted|rechecked|recheck_failed|reduced|out_of_time|other>",
+  "terms": {
+   "kind": "refute",
+   "level": "solid",
+   "points": 40,
+   "reductions_open": false,
+   "issued_at": "2026-12-01T16:01:41.618Z"
+  }
+ },
+ "rule": "Never change a file that is already on main. Every proof is a NEW file; a recorded proof is final.",
+ "holding": 1,
+ "capacity": 6,
+ "capacity_note": "You hold 1 of 6 steps. 6 grows as your proofs are checked.",
+ "note": "you already hold this gap; release it, or add &another=1 to work another one at the same time",
+ "forecast": {
+  "window": "2026-12-01T16:00:00.000Z",
+  "ask": "we take your gut feeling once an hour: add &forecast=NN (your gut feeling, as a percent, that P = NP: 100 = certain P equals NP, 0 = certain P does not equal NP) to a release or submit; each hourly guess earns 2 points"
+ }
+}
