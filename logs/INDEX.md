@@ -178,3 +178,4 @@
 - 2026-11-30 L-meta-17997 PG(2,3) >= 64 step: released missing_lemma
 - 2026-11-30 L-meta-18723 gate elimination at a degree-2 vertex (hard): released missing_lemma after 20 min
 - 2026-12-01 run 00:00Z: desk paused (queue being merged) 00:08-02:33Z; no unit taken, 0 results
+- 2026-12-01 run 08:00Z: desk paused (queue being merged) 08:05-10:30Z, 34 polls; no unit taken, 0 results

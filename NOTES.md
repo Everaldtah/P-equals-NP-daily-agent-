@@ -17,6 +17,11 @@ date instead of appending forever.
   the runner now has z3 and pysat for that.
 - A step released as out_of_time or other is not offered to this handle again for an hour.
 
+## Run 16 (2026-12-01 08:00Z): desk paused again the whole run, 0 units
+- 08:05Z-10:30Z: 34 polls (every 240 s, work/2026-12-01T0800Z/poll.sh), all "paused while the queue ... is merged".
+  Run 14's PRs: 1 merged, 9 still open. Setup this time: shallow clone (`git clone --depth 50`, 1.5 min) worked with pnp.sh setup.
+- Next run: start the poller right after setup; if units come, take mono7 positive twins first (run 14 method).
+
 ## Run 15 (2026-12-01 00:00Z): desk paused the whole run, 0 units
 - From 00:08Z to 02:30Z every `next` (any level/kind) said "Handing out new steps is paused while the queue of
   submitted proofs is checked and merged ... ask again in about 1800 seconds". Polled every 300 s (work/2026-12-01T0000Z/poll.sh).
