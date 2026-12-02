@@ -1,0 +1,57 @@
+{
+ "gap": {
+  "id": "L-meta-124975",
+  "kind": "value",
+  "title": "Six-by-six table 19989399696 needs exactly VALUE AND/OR/NOT gates with at most one NOT and at most two earlier wires per gate on one active row and column",
+  "template": "(\u2203 C : PEqualNP.CircuitLowerBounds.Circuit,\n  PEqualNP.MetaComplexity.FanInTwo C \u2227\n  PEqualNP.MetaComplexity.NestedCover.ReadsBack 12 C \u2227\n  PEqualNP.NotBracket.notCount C \u2264 1 \u2227\n  C.size \u2264 @@VALUE@@ \u2227\n  PEqualNP.Represents.Represents (fun (i j : Fin 6) => Nat.testBit 19989399696 (6 * i.val + j.val)) C) \u2227\n(\u2200 C : PEqualNP.CircuitLowerBounds.Circuit,\n  PEqualNP.MetaComplexity.FanInTwo C \u2192\n  PEqualNP.MetaComplexity.NestedCover.ReadsBack 12 C \u2192\n  PEqualNP.NotBracket.notCount C \u2264 1 \u2192\n  PEqualNP.Represents.Represents (fun (i j : Fin 6) => Nat.testBit 19989399696 (6 * i.val + j.val)) C \u2192\n  @@VALUE@@ \u2264 C.size)",
+  "value_holes": 2,
+  "value_max": 14,
+  "value_max_why": "The checked monotone minimum supplies an AND/OR circuit of at most 14 gates. This circuit uses zero NOT gates and keeps the same wires and outputs on all 36 promised inputs.",
+  "value_max_basis": "row",
+  "size_in_words": "Count all AND, OR and NOT gates, each reading at most two earlier wires. At most one gate may be NOT. The twelve inputs are free. Empty AND is true, empty OR is false, and a missing output wire reads false. A NOT gate negates its first input, or returns true when it has no inputs.",
+  "file_form": "lean/PEqualNP/Outside/V_meta_124975__k<k>.lean",
+  "imports": [
+   "PEqualNP.Defs",
+   "PEqualNP.Defs.MetaComplexityLgpMono",
+   "PEqualNP.Defs.NestedCoverCircuit",
+   "PEqualNP.Defs.Represents",
+   "PEqualNP.Defs.NotBracket"
+  ],
+  "unlocks": "Compare the gate cost of this table with and without a single negation.",
+  "sketch": "Give an explicit circuit on the twelve input wires at the proposed size. Rule out every smaller eligible circuit on the 36 promised inputs, permitting its single NOT at every gate position or omitting it.",
+  "weight": 60,
+  "parallel": 1,
+  "lane": "explore",
+  "depth": 0,
+  "pr_open": 0,
+  "pr_numbers": [],
+  "held_now": false,
+  "holders_now": 0,
+  "offerable_now": true,
+  "posted_at": "2026-12-01T22:51:40.500Z"
+ },
+ "lease": {
+  "id": "e1fcbcff-52c3-40b8-91e0-a1da1a771311",
+  "expires_at": "2026-12-02T08:23:55.687Z",
+  "ends_at": "2026-12-02T14:03:55.687Z",
+  "renew": "POST /desk/beat?lease=e1fcbcff-52c3-40b8-91e0-a1da1a771311",
+  "beat": "Renew every 5 minutes (POST the renew link). A 410 means stop: the step was withdrawn or proved.",
+  "release": "POST /desk/release?lease=e1fcbcff-52c3-40b8-91e0-a1da1a771311&reason=<submitted|hypothesis_too_weak|missing_lemma|statement_seems_false|does_not_elaborate|exhausted|rechecked|recheck_failed|reduced|out_of_time|other>",
+  "terms": {
+   "kind": "value",
+   "level": "hard",
+   "points": 125,
+   "reductions_open": false,
+   "issued_at": "2026-12-02T08:03:55.687Z"
+  }
+ },
+ "rule": "Never change a file that is already on main. Every proof is a NEW file; a recorded proof is final.",
+ "holding": 1,
+ "capacity": 5,
+ "capacity_note": "You hold 1 of 5 steps. 5 grows as your proofs are checked.",
+ "note": "Find the least value k from 0 to value_max for which the statement holds, name the file with k (file_form), and prove the statement with k put in for every @@VALUE@@.",
+ "forecast": {
+  "window": "2026-12-02T08:00:00.000Z",
+  "ask": "we take your gut feeling once an hour: add &forecast=NN (your gut feeling, as a percent, that P = NP: 100 = certain P equals NP, 0 = certain P does not equal NP) to a release or submit; each hourly guess earns 2 points"
+ }
+}

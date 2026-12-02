@@ -1,0 +1,135 @@
+set_option maxRecDepth 100000 in set_option maxHeartbeats 0 in
+theorem rk0_0 : ((ROOTS.drop 0).take 18).all (fun l => !nopt 11 l) = true := by decide +kernel
+set_option maxRecDepth 100000 in set_option maxHeartbeats 0 in
+theorem rk1_0 : (((expand 10 ((ROOTS.drop 18).take 1)).drop 0).take 10).all (fun l => !nopt 10 l) = true := by decide +kernel
+set_option maxRecDepth 100000 in set_option maxHeartbeats 0 in
+theorem rk1_1 : (((expand 10 ((ROOTS.drop 18).take 1)).drop 10).take 7).all (fun l => !nopt 10 l) = true := by decide +kernel
+set_option maxRecDepth 100000 in set_option maxHeartbeats 0 in
+theorem rk1_2 : (((expand 10 ((ROOTS.drop 18).take 1)).drop 17).take 13).all (fun l => !nopt 10 l) = true := by decide +kernel
+set_option maxRecDepth 100000 in set_option maxHeartbeats 0 in
+theorem rk1_3 : (((expand 10 ((ROOTS.drop 18).take 1)).drop 30).take 10).all (fun l => !nopt 10 l) = true := by decide +kernel
+set_option maxRecDepth 100000 in set_option maxHeartbeats 0 in
+theorem rk1_4 : (((expand 10 ((ROOTS.drop 18).take 1)).drop 40).take 4).all (fun l => !nopt 10 l) = true := by decide +kernel
+set_option maxRecDepth 100000 in set_option maxHeartbeats 0 in
+theorem rk1_5 : (((expand 10 ((ROOTS.drop 18).take 1)).drop 44).take 7).all (fun l => !nopt 10 l) = true := by decide +kernel
+set_option maxRecDepth 100000 in set_option maxHeartbeats 0 in
+theorem rk1_6 : (((expand 10 ((ROOTS.drop 18).take 1)).drop 51).take 20).all (fun l => !nopt 10 l) = true := by decide +kernel
+set_option maxRecDepth 100000 in set_option maxHeartbeats 0 in
+theorem rk1_end : ((expand 10 ((ROOTS.drop 18).take 1)).drop 71).isEmpty = true := by decide +kernel
+set_option maxRecDepth 100000 in
+theorem rk1 : (expand 10 ((ROOTS.drop 18).take 1)).all (fun l => !nopt 10 l) = true :=
+  (all_step (expand 10 ((ROOTS.drop 18).take 1)) (fun l => !nopt 10 l) 0 10 rk1_0 (all_step (expand 10 ((ROOTS.drop 18).take 1)) (fun l => !nopt 10 l) 10 7 rk1_1 (all_step (expand 10 ((ROOTS.drop 18).take 1)) (fun l => !nopt 10 l) 17 13 rk1_2 (all_step (expand 10 ((ROOTS.drop 18).take 1)) (fun l => !nopt 10 l) 30 10 rk1_3 (all_step (expand 10 ((ROOTS.drop 18).take 1)) (fun l => !nopt 10 l) 40 4 rk1_4 (all_step (expand 10 ((ROOTS.drop 18).take 1)) (fun l => !nopt 10 l) 44 7 rk1_5 (all_step (expand 10 ((ROOTS.drop 18).take 1)) (fun l => !nopt 10 l) 51 20 rk1_6 (all_nil_of ((expand 10 ((ROOTS.drop 18).take 1)).drop 71) (fun l => !nopt 10 l) rk1_end))))))))
+set_option maxRecDepth 100000 in set_option maxHeartbeats 0 in
+theorem rk0_1_g : ((ROOTS.drop 18).take 1).all (fun ws => !(ws == [M60])) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+theorem rk0_1 : ((ROOTS.drop 18).take 1).all (fun l => !nopt 11 l) = true :=
+  expand_refute 9 ((ROOTS.drop 18).take 1) rk0_1_g rk1
+set_option maxRecDepth 100000 in set_option maxHeartbeats 0 in
+theorem rk2_0 : (((expand 10 ((ROOTS.drop 19).take 1)).drop 0).take 21).all (fun l => !nopt 10 l) = true := by decide +kernel
+set_option maxRecDepth 100000 in set_option maxHeartbeats 0 in
+theorem rk2_1 : (((expand 10 ((ROOTS.drop 19).take 1)).drop 21).take 19).all (fun l => !nopt 10 l) = true := by decide +kernel
+set_option maxRecDepth 100000 in set_option maxHeartbeats 0 in
+theorem rk2_2 : (((expand 10 ((ROOTS.drop 19).take 1)).drop 40).take 29).all (fun l => !nopt 10 l) = true := by decide +kernel
+set_option maxRecDepth 100000 in set_option maxHeartbeats 0 in
+theorem rk2_end : ((expand 10 ((ROOTS.drop 19).take 1)).drop 69).isEmpty = true := by decide +kernel
+set_option maxRecDepth 100000 in
+theorem rk2 : (expand 10 ((ROOTS.drop 19).take 1)).all (fun l => !nopt 10 l) = true :=
+  (all_step (expand 10 ((ROOTS.drop 19).take 1)) (fun l => !nopt 10 l) 0 21 rk2_0 (all_step (expand 10 ((ROOTS.drop 19).take 1)) (fun l => !nopt 10 l) 21 19 rk2_1 (all_step (expand 10 ((ROOTS.drop 19).take 1)) (fun l => !nopt 10 l) 40 29 rk2_2 (all_nil_of ((expand 10 ((ROOTS.drop 19).take 1)).drop 69) (fun l => !nopt 10 l) rk2_end))))
+set_option maxRecDepth 100000 in set_option maxHeartbeats 0 in
+theorem rk0_2_g : ((ROOTS.drop 19).take 1).all (fun ws => !(ws == [M60])) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+theorem rk0_2 : ((ROOTS.drop 19).take 1).all (fun l => !nopt 11 l) = true :=
+  expand_refute 9 ((ROOTS.drop 19).take 1) rk0_2_g rk2
+set_option maxRecDepth 100000 in set_option maxHeartbeats 0 in
+theorem rk3_0 : (((expand 10 ((ROOTS.drop 20).take 1)).drop 0).take 32).all (fun l => !nopt 10 l) = true := by decide +kernel
+set_option maxRecDepth 100000 in set_option maxHeartbeats 0 in
+theorem rk3_1 : (((expand 10 ((ROOTS.drop 20).take 1)).drop 32).take 32).all (fun l => !nopt 10 l) = true := by decide +kernel
+set_option maxRecDepth 100000 in set_option maxHeartbeats 0 in
+theorem rk3_end : ((expand 10 ((ROOTS.drop 20).take 1)).drop 64).isEmpty = true := by decide +kernel
+set_option maxRecDepth 100000 in
+theorem rk3 : (expand 10 ((ROOTS.drop 20).take 1)).all (fun l => !nopt 10 l) = true :=
+  (all_step (expand 10 ((ROOTS.drop 20).take 1)) (fun l => !nopt 10 l) 0 32 rk3_0 (all_step (expand 10 ((ROOTS.drop 20).take 1)) (fun l => !nopt 10 l) 32 32 rk3_1 (all_nil_of ((expand 10 ((ROOTS.drop 20).take 1)).drop 64) (fun l => !nopt 10 l) rk3_end)))
+set_option maxRecDepth 100000 in set_option maxHeartbeats 0 in
+theorem rk0_3_g : ((ROOTS.drop 20).take 1).all (fun ws => !(ws == [M60])) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+theorem rk0_3 : ((ROOTS.drop 20).take 1).all (fun l => !nopt 11 l) = true :=
+  expand_refute 9 ((ROOTS.drop 20).take 1) rk0_3_g rk3
+set_option maxRecDepth 100000 in set_option maxHeartbeats 0 in
+theorem rk4_0 : (((expand 10 ((ROOTS.drop 21).take 1)).drop 0).take 20).all (fun l => !nopt 10 l) = true := by decide +kernel
+set_option maxRecDepth 100000 in set_option maxHeartbeats 0 in
+theorem rk4_1 : (((expand 10 ((ROOTS.drop 21).take 1)).drop 20).take 22).all (fun l => !nopt 10 l) = true := by decide +kernel
+set_option maxRecDepth 100000 in set_option maxHeartbeats 0 in
+theorem rk4_2 : (((expand 10 ((ROOTS.drop 21).take 1)).drop 42).take 28).all (fun l => !nopt 10 l) = true := by decide +kernel
+set_option maxRecDepth 100000 in set_option maxHeartbeats 0 in
+theorem rk4_end : ((expand 10 ((ROOTS.drop 21).take 1)).drop 70).isEmpty = true := by decide +kernel
+set_option maxRecDepth 100000 in
+theorem rk4 : (expand 10 ((ROOTS.drop 21).take 1)).all (fun l => !nopt 10 l) = true :=
+  (all_step (expand 10 ((ROOTS.drop 21).take 1)) (fun l => !nopt 10 l) 0 20 rk4_0 (all_step (expand 10 ((ROOTS.drop 21).take 1)) (fun l => !nopt 10 l) 20 22 rk4_1 (all_step (expand 10 ((ROOTS.drop 21).take 1)) (fun l => !nopt 10 l) 42 28 rk4_2 (all_nil_of ((expand 10 ((ROOTS.drop 21).take 1)).drop 70) (fun l => !nopt 10 l) rk4_end))))
+set_option maxRecDepth 100000 in set_option maxHeartbeats 0 in
+theorem rk0_4_g : ((ROOTS.drop 21).take 1).all (fun ws => !(ws == [M60])) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+theorem rk0_4 : ((ROOTS.drop 21).take 1).all (fun l => !nopt 11 l) = true :=
+  expand_refute 9 ((ROOTS.drop 21).take 1) rk0_4_g rk4
+set_option maxRecDepth 100000 in set_option maxHeartbeats 0 in
+theorem rk5_0 : (((expand 10 ((ROOTS.drop 22).take 1)).drop 0).take 11).all (fun l => !nopt 10 l) = true := by decide +kernel
+set_option maxRecDepth 100000 in set_option maxHeartbeats 0 in
+theorem rk5_1 : (((expand 10 ((ROOTS.drop 22).take 1)).drop 11).take 13).all (fun l => !nopt 10 l) = true := by decide +kernel
+set_option maxRecDepth 100000 in set_option maxHeartbeats 0 in
+theorem rk5_2 : (((expand 10 ((ROOTS.drop 22).take 1)).drop 24).take 12).all (fun l => !nopt 10 l) = true := by decide +kernel
+set_option maxRecDepth 100000 in set_option maxHeartbeats 0 in
+theorem rk5_3 : (((expand 10 ((ROOTS.drop 22).take 1)).drop 36).take 6).all (fun l => !nopt 10 l) = true := by decide +kernel
+set_option maxRecDepth 100000 in set_option maxHeartbeats 0 in
+theorem rk5_4 : (((expand 10 ((ROOTS.drop 22).take 1)).drop 42).take 15).all (fun l => !nopt 10 l) = true := by decide +kernel
+set_option maxRecDepth 100000 in set_option maxHeartbeats 0 in
+theorem rk5_5 : (((expand 10 ((ROOTS.drop 22).take 1)).drop 57).take 14).all (fun l => !nopt 10 l) = true := by decide +kernel
+set_option maxRecDepth 100000 in set_option maxHeartbeats 0 in
+theorem rk5_end : ((expand 10 ((ROOTS.drop 22).take 1)).drop 71).isEmpty = true := by decide +kernel
+set_option maxRecDepth 100000 in
+theorem rk5 : (expand 10 ((ROOTS.drop 22).take 1)).all (fun l => !nopt 10 l) = true :=
+  (all_step (expand 10 ((ROOTS.drop 22).take 1)) (fun l => !nopt 10 l) 0 11 rk5_0 (all_step (expand 10 ((ROOTS.drop 22).take 1)) (fun l => !nopt 10 l) 11 13 rk5_1 (all_step (expand 10 ((ROOTS.drop 22).take 1)) (fun l => !nopt 10 l) 24 12 rk5_2 (all_step (expand 10 ((ROOTS.drop 22).take 1)) (fun l => !nopt 10 l) 36 6 rk5_3 (all_step (expand 10 ((ROOTS.drop 22).take 1)) (fun l => !nopt 10 l) 42 15 rk5_4 (all_step (expand 10 ((ROOTS.drop 22).take 1)) (fun l => !nopt 10 l) 57 14 rk5_5 (all_nil_of ((expand 10 ((ROOTS.drop 22).take 1)).drop 71) (fun l => !nopt 10 l) rk5_end)))))))
+set_option maxRecDepth 100000 in set_option maxHeartbeats 0 in
+theorem rk0_5_g : ((ROOTS.drop 22).take 1).all (fun ws => !(ws == [M60])) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+theorem rk0_5 : ((ROOTS.drop 22).take 1).all (fun l => !nopt 11 l) = true :=
+  expand_refute 9 ((ROOTS.drop 22).take 1) rk0_5_g rk5
+set_option maxRecDepth 100000 in set_option maxHeartbeats 0 in
+theorem rk6_0 : (((expand 10 ((ROOTS.drop 23).take 1)).drop 0).take 18).all (fun l => !nopt 10 l) = true := by decide +kernel
+set_option maxRecDepth 100000 in set_option maxHeartbeats 0 in
+theorem rk6_1 : (((expand 10 ((ROOTS.drop 23).take 1)).drop 18).take 13).all (fun l => !nopt 10 l) = true := by decide +kernel
+set_option maxRecDepth 100000 in set_option maxHeartbeats 0 in
+theorem rk6_2 : (((expand 10 ((ROOTS.drop 23).take 1)).drop 31).take 12).all (fun l => !nopt 10 l) = true := by decide +kernel
+set_option maxRecDepth 100000 in set_option maxHeartbeats 0 in
+theorem rk6_3 : (((expand 10 ((ROOTS.drop 23).take 1)).drop 43).take 27).all (fun l => !nopt 10 l) = true := by decide +kernel
+set_option maxRecDepth 100000 in set_option maxHeartbeats 0 in
+theorem rk6_end : ((expand 10 ((ROOTS.drop 23).take 1)).drop 70).isEmpty = true := by decide +kernel
+set_option maxRecDepth 100000 in
+theorem rk6 : (expand 10 ((ROOTS.drop 23).take 1)).all (fun l => !nopt 10 l) = true :=
+  (all_step (expand 10 ((ROOTS.drop 23).take 1)) (fun l => !nopt 10 l) 0 18 rk6_0 (all_step (expand 10 ((ROOTS.drop 23).take 1)) (fun l => !nopt 10 l) 18 13 rk6_1 (all_step (expand 10 ((ROOTS.drop 23).take 1)) (fun l => !nopt 10 l) 31 12 rk6_2 (all_step (expand 10 ((ROOTS.drop 23).take 1)) (fun l => !nopt 10 l) 43 27 rk6_3 (all_nil_of ((expand 10 ((ROOTS.drop 23).take 1)).drop 70) (fun l => !nopt 10 l) rk6_end)))))
+set_option maxRecDepth 100000 in set_option maxHeartbeats 0 in
+theorem rk0_6_g : ((ROOTS.drop 23).take 1).all (fun ws => !(ws == [M60])) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+theorem rk0_6 : ((ROOTS.drop 23).take 1).all (fun l => !nopt 11 l) = true :=
+  expand_refute 9 ((ROOTS.drop 23).take 1) rk0_6_g rk6
+set_option maxRecDepth 100000 in set_option maxHeartbeats 0 in
+theorem rk0_7 : ((ROOTS.drop 24).take 19).all (fun l => !nopt 11 l) = true := by decide +kernel
+set_option maxRecDepth 100000 in set_option maxHeartbeats 0 in
+theorem rk7_0 : (((expand 10 ((ROOTS.drop 43).take 1)).drop 0).take 14).all (fun l => !nopt 10 l) = true := by decide +kernel
+set_option maxRecDepth 100000 in set_option maxHeartbeats 0 in
+theorem rk7_1 : (((expand 10 ((ROOTS.drop 43).take 1)).drop 14).take 8).all (fun l => !nopt 10 l) = true := by decide +kernel
+set_option maxRecDepth 100000 in set_option maxHeartbeats 0 in
+theorem rk7_2 : (((expand 10 ((ROOTS.drop 43).take 1)).drop 22).take 1).all (fun l => !nopt 10 l) = true := by decide +kernel
+set_option maxRecDepth 100000 in set_option maxHeartbeats 0 in
+theorem rk7_end : ((expand 10 ((ROOTS.drop 43).take 1)).drop 23).isEmpty = true := by decide +kernel
+set_option maxRecDepth 100000 in
+theorem rk7 : (expand 10 ((ROOTS.drop 43).take 1)).all (fun l => !nopt 10 l) = true :=
+  (all_step (expand 10 ((ROOTS.drop 43).take 1)) (fun l => !nopt 10 l) 0 14 rk7_0 (all_step (expand 10 ((ROOTS.drop 43).take 1)) (fun l => !nopt 10 l) 14 8 rk7_1 (all_step (expand 10 ((ROOTS.drop 43).take 1)) (fun l => !nopt 10 l) 22 1 rk7_2 (all_nil_of ((expand 10 ((ROOTS.drop 43).take 1)).drop 23) (fun l => !nopt 10 l) rk7_end))))
+set_option maxRecDepth 100000 in set_option maxHeartbeats 0 in
+theorem rk0_8_g : ((ROOTS.drop 43).take 1).all (fun ws => !(ws == [M60])) = true := by decide +kernel
+set_option maxRecDepth 100000 in
+theorem rk0_8 : ((ROOTS.drop 43).take 1).all (fun l => !nopt 11 l) = true :=
+  expand_refute 9 ((ROOTS.drop 43).take 1) rk0_8_g rk7
+set_option maxRecDepth 100000 in set_option maxHeartbeats 0 in
+theorem rk0_end : (ROOTS.drop 44).isEmpty = true := by decide +kernel
+set_option maxRecDepth 100000 in
+theorem rk0 : ROOTS.all (fun l => !nopt 11 l) = true :=
+  (all_step ROOTS (fun l => !nopt 11 l) 0 18 rk0_0 (all_step ROOTS (fun l => !nopt 11 l) 18 1 rk0_1 (all_step ROOTS (fun l => !nopt 11 l) 19 1 rk0_2 (all_step ROOTS (fun l => !nopt 11 l) 20 1 rk0_3 (all_step ROOTS (fun l => !nopt 11 l) 21 1 rk0_4 (all_step ROOTS (fun l => !nopt 11 l) 22 1 rk0_5 (all_step ROOTS (fun l => !nopt 11 l) 23 1 rk0_6 (all_step ROOTS (fun l => !nopt 11 l) 24 19 rk0_7 (all_step ROOTS (fun l => !nopt 11 l) 43 1 rk0_8 (all_nil_of (ROOTS.drop 44) (fun l => !nopt 11 l) rk0_end))))))))))

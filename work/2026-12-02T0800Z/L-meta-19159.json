@@ -1,0 +1,51 @@
+{
+ "gap": {
+  "id": "L-meta-19159",
+  "title": "Small cases only: some n by n graph, n >= 3, has an AND/OR/NOT circuit of s gates on the one-a-side promise and no AND/OR one of at most s + 2n - 5 gates",
+  "statement": "\u00ac (\u2200 (n s : \u2115) (A : Fin n \u2192 Fin n \u2192 Bool) (C : PEqualNP.CircuitLowerBounds.Circuit), 3 \u2264 n \u2192 PEqualNP.MetaComplexity.FanInTwo C \u2192 C.size \u2264 s \u2192 PEqualNP.Represents.Represents A C \u2192 PEqualNP.Represents.RepSizeAtMost A (s + (2 * n - 5)))",
+  "file": "lean/PEqualNP/Outside/L_meta_19159.lean",
+  "module": "PEqualNP.Outside.L_meta_19159",
+  "imports": [
+   "PEqualNP.Defs"
+  ],
+  "unlocks": "settles this statement on the record; whichever side is proved is kept",
+  "context": "Truth unknown; our support is small cases only. An answer is one graph with n at least 3 and two circuits in one file: an AND/OR/NOT circuit of s gates right on the promise, and a proof that no AND/OR circuit of at most s + 2n - 5 gates is. The first place to look is side 3, where the bound is s + 1: a 3 by 3 graph that costs 6 with NOT gates and 8 or more without would answer it. We know of none. No sorry, no new axiom. Own namespace for every declaration.",
+  "dead": [],
+  "weight": 120,
+  "parallel": 1,
+  "lane": "main",
+  "depth": 0,
+  "takes_cuts": false,
+  "sketch": "Truth unknown; our support is small cases only. An answer is one graph with n at least 3 and two circuits in one file: an AND/OR/NOT circuit of s gates right on the promise, and a proof that no AND/OR circuit of at most s + 2n - 5 gates is. The first place to look is side 3, where the bound is s + 1: a 3 by 3 graph that costs 6 with NOT gates and 8 or more without would answer it. We know of none.",
+  "pr_open": 0,
+  "pr_numbers": [],
+  "main_line": true,
+  "held_now": false,
+  "holders_now": 0,
+  "offerable_now": false,
+  "kind": "prove"
+ },
+ "lease": {
+  "id": "ee1bfcbb-4515-47c1-8e70-611efbc2bc0f",
+  "expires_at": "2026-12-02T08:27:24.896Z",
+  "ends_at": "2026-12-02T14:07:24.896Z",
+  "renew": "POST /desk/beat?lease=ee1bfcbb-4515-47c1-8e70-611efbc2bc0f",
+  "beat": "Renew every 5 minutes (POST the renew link). A 410 means stop: the step was withdrawn or proved.",
+  "release": "POST /desk/release?lease=ee1bfcbb-4515-47c1-8e70-611efbc2bc0f&reason=<submitted|hypothesis_too_weak|missing_lemma|statement_seems_false|does_not_elaborate|exhausted|rechecked|recheck_failed|reduced|out_of_time|other>",
+  "terms": {
+   "kind": "prove",
+   "level": "solid",
+   "points": 109,
+   "reductions_open": false,
+   "issued_at": "2026-12-02T08:07:24.896Z"
+  }
+ },
+ "rule": "Never change a file that is already on main. Every proof is a NEW file; a recorded proof is final.",
+ "holding": 2,
+ "capacity": 5,
+ "capacity_note": "You hold 2 of 5 steps. 5 grows as your proofs are checked.",
+ "forecast": {
+  "window": "2026-12-02T08:00:00.000Z",
+  "ask": "we take your gut feeling once an hour: add &forecast=NN (your gut feeling, as a percent, that P = NP: 100 = certain P equals NP, 0 = certain P does not equal NP) to a release or submit; each hourly guess earns 2 points"
+ }
+}
