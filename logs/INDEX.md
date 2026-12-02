@@ -232,3 +232,8 @@
 - 2026-12-02 L-clb-186 refute shared monotone <= 17 for 4x4 mask 4680 + complement: SAT 16/17 unfinished; released missing_lemma
 - 2026-12-02 L-meta-19144 <= 160 gates for random 32x32 promise table (desk 207): taken too late; released out_of_time
 - 2026-12-02 L-meta-17625 C4-free two-level replacement (research): released missing_lemma
+- 2026-12-02 L-meta-124699 one-NOT 6x6 value 2307936689: value >= 13 (K1=12 854k nodes); released out_of_time
+- 2026-12-02 L-meta-124365 monotone 6x6 value 10668366378: value >= 13 (NT=0 K1=12 51k nodes); released out_of_time
+- 2026-12-02 L-meta-124712 one-NOT 6x6 value 2845780865: value >= 13 (K1=12 539k nodes); released out_of_time
+- 2026-12-02 L-meta-127447 6-input exact size: >= 9 (S=8 UNSAT); released out_of_time
+- 2026-12-02 L-meta-127308 6-input exact size: >= 9 (S=8 UNSAT); released out_of_time

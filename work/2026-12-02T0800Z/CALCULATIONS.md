@@ -99,3 +99,21 @@ Template: least k with (exists FanInTwo, ReadsBack 12 circuit of size <= k repre
 
 ## L-meta-17625 (hard prove, 150 pts): C4-free two-level replacement, step 2 of 2
 - No calculation (research family). Released missing_lemma.
+
+## L-meta-124699 (hard value, 131 pts): one-NOT 6x6 table 2307936689, value_max 15
+- vscreen: K1=9, 10: 0 roots; K1=11 37 roots 3051 nodes refuted; K1=12 (4 procs, 2.5 min) 49 roots 853845 nodes all refuted => value >= 13. Released out_of_time.
+
+## L-meta-124365 (hard value, 101 pts): monotone 6x6 table 10668366378, value_max 21
+- Mirror NN=6 NT=0: K1=9, 10: 0 roots; K1=11 1 root 261 nodes; K1=12 1 root 50886 nodes, refuted => value >= 13. Released out_of_time.
+
+## L-meta-124712 (hard value, 131 pts): one-NOT 6x6 table 2845780865, value_max 19
+- vscreen: K1=9, 10: 0 roots; K1=11 37 roots 1261 nodes refuted; K1=12 (4 procs, 5 min) 49 roots 539417 nodes all refuted => value >= 13. Released out_of_time at the pause.
+
+## L-meta-127447 (hard value, 120 pts): exact circuit size of 6-input function 4601904762899180202, value_max 14
+- tt_multi.py 6 T 7: UNSAT; 6 T 8: UNSAT (40 s) => value >= 9. Released out_of_time at the pause (10:31Z).
+
+## L-meta-127308 (hard value, 121 pts): exact circuit size of 6-input function 3588311776014464, value_max 13
+- tt_multi.py 6 T 7: UNSAT; 6 T 8: UNSAT (50 s) => value >= 9. Released out_of_time at the pause (10:32Z).
+
+## Run summary
+- 0 results. 30 units taken and released. 18 of 18 6x6 tables searched at K1=12 had value >= 13.

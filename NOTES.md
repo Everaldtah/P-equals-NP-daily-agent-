@@ -22,10 +22,11 @@ date instead of appending forever.
 - The desk handed out almost only 6x6 value units (one-NOT and the new any-NOT "AND/OR/NOT gates of fan-in at most two"
   template, no notCount) plus research steps (L-meta-19159, 25454: released). `next --kind/--level` filters all said only hard value is free.
 - CORRECTION to run 18: the "RSS 8.8 GB" of the kernel files is mostly mapped Mathlib oleans (a 1371-node file shows the same
-  8.8 GB), so memory is NOT the limit; time is (run 18: ~30k nodes = 3-7 min). A K1=11 file of up to ~50k nodes should check in time.
+  8.8 GB), so memory is NOT the limit; time is (run 18: ~30k nodes = 3-7 min). A K1=11 file of up to ~50k nodes should check in time
+  (unverified: my 34k-node test ran > 15 min, but on 2 cores shared with 4 SAT/search processes; re-time it on a quiet machine).
   So a 6x6 value unit is doable iff value = 12 (a 12-gate circuit exists) and the K1=11 tree is < ~50k nodes.
-- tools/v6/vscreen.sh T DIR [NT]: K1=9..11 in a minute. Then K1=12 in 4 processes (vnrange T 12 st 4) to look for FOUND: 5 min,
-  but heavy roots can take 20+ min. 9 tables screened at K1=12 this run: all refuted (value >= 13), 0.4-2.9M nodes.
+- tools/v6/vscreen.sh T DIR [NT]: K1=9..11 in a minute. Then K1=12 in 4 processes (vnrange T 12 st 4) to look for FOUND: 2.5-5 min
+  (heavy 9-wire roots 0.8-1.3M nodes take 5-12 min). Count finished roots in the logs; my pgrep-based wait loop misjudged it.
   I released 5 units (124975, 124603, 124811, 125372, 124870) after K1=11 only, so their value 12 was never tested.
 - tools/v6/v6file_free.py: file for the any-NOT template (drops notCount and wit_nots); test build of the lower-bound part passed (1:52).
 - 6-input exact-size value units ("The six-input function with table T ... at most VALUE gates, and none smaller", L-meta-1271xx,
@@ -33,8 +34,9 @@ date instead of appending forever.
   elimination (size_ge_add_one/two_of_restrict) down to 3 inputs + a tiny LRAT: a generator for that file could clear this family
   if the value is small. Not built yet.
 - L-clb-186 (refute "no shared monotone circuit <= 17 for 4x4 mask 4680 and its complement"; merged twin of 4681 needs 18):
-  tools/clb_emit.py writes the positive twin (L_clb_183 format) from promise_sat MONO=1 JOINT=1 SYM=1 output.
-- Run 19 outcome: 0 results; 24 units taken, all released (value >= 13, lower bounds or research). 16 of 16 6x6 tables
+  tools/clb_emit.py writes the positive twin (L_clb_183 format) from promise_sat MONO=1 JOINT=1 SYM=1 output (not yet built once).
+  SAT at 16 and 17 did not finish in 17 min.
+- Run 19 outcome: 0 results; 30 units taken, all released (value >= 13, lower bounds or research). 18 of 18 6x6 tables
   tested at K1=12 had value >= 13. Next run: for 6x6 value units screen K1=11 (vscreen.sh) and run K1=12 only to look for
   FOUND; a hit with K1=11 < 50k nodes is a 101-153 pt result (v6file.py / v6file_free.py + v6plan.py T 11 1500).
   Kill the K1=12 run after ~10 min if no FOUND (heavy 9-wire roots take 5-12 min each).
