@@ -207,3 +207,28 @@
 - 2026-12-02 L-meta-124692 one-NOT 6x6 value 2009737202: value >= 12, K1=11 tree 97k nodes (too heavy); released out_of_time
 - 2026-12-02 L-meta-124738 one-NOT 6x6 value 4006711319: value >= 13 (K1=12 1.5M nodes); released out_of_time
 - 2026-12-02 L-meta-124973 one-NOT 6x6 value 19953681153: value >= 13 (K1=12 978k nodes); released out_of_time
+- 2026-12-02 L-meta-124975 one-NOT 6x6 value 19989399696: value >= 12 (K1=11 34k nodes); released out_of_time
+- 2026-12-02 L-meta-19159 n x n NOT-vs-monotone gap > 2n-5: n=3 max gap 1, n=4 non-equality gap 3; released missing_lemma
+- 2026-12-02 L-meta-124603 one-NOT 6x6 value 179383364: value >= 12 (K1=11 49k nodes); released out_of_time
+- 2026-12-02 L-meta-124811 one-NOT 6x6 value 6661853679: value >= 12 (K1=11 49k nodes); released out_of_time
+- 2026-12-02 L-meta-59560 one NOT shortens 8-vertex edge detection (refute): needs certificate; released missing_lemma
+- 2026-12-02 L-meta-125262 any-NOT 6x6 value 1876247781: value >= 13 (K1=12 705k nodes); released out_of_time
+- 2026-12-02 L-meta-125299 any-NOT 6x6 value 4433861375: value >= 13 (K1=12 596k nodes); released out_of_time
+- 2026-12-02 L-meta-125372 any-NOT 6x6 value 8882701836: value >= 12 (K1=11 46k nodes); released out_of_time
+- 2026-12-02 L-meta-125345 any-NOT 6x6 value 7240516300: value >= 13 (K1=12 516k nodes); released out_of_time
+- 2026-12-02 L-meta-124789 one-NOT 6x6 value 5907931557: value >= 13 (K1=12 886k nodes); released out_of_time
+- 2026-12-02 L-meta-25454 complement of monotone n x n costs <= s+2n-4 (conjecture): n=3 holds with equality; released missing_lemma
+- 2026-12-02 L-meta-124155 monotone 6x6 value 3109051746: value >= 13 (NT=0 K1=12 78k nodes); released out_of_time
+- 2026-12-02 L-meta-125448 any-NOT 6x6 value 15787934791: value >= 13 (K1=12 631k nodes); released out_of_time
+- 2026-12-02 L-meta-124870 one-NOT 6x6 value 8555115068: value >= 12 (K1=11 36k nodes); released out_of_time
+- 2026-12-02 L-meta-124809 one-NOT 6x6 value 6629817655: value >= 13 (K1=12 417k nodes); released out_of_time
+- 2026-12-02 L-meta-125017 one-NOT 6x6 value 16285185663: value >= 13 (K1=12 837k nodes); released out_of_time
+- 2026-12-02 L-meta-125147 one-NOT 6x6 value 11496367374: value >= 13 (K1=12 7.3M nodes); released out_of_time
+- 2026-12-02 L-meta-125296 any-NOT 6x6 value 4255413576: value >= 13 (K1=12 611k nodes); released out_of_time
+- 2026-12-02 L-meta-125295 any-NOT 6x6 value 4106408566: value >= 13 (K1=12 468k nodes); released out_of_time
+- 2026-12-02 L-meta-127154 6-input exact size (desk 13): SAT 9-11 unfinished; released out_of_time
+- 2026-12-02 L-meta-127207 6-input exact size: >= 9 (S=8 UNSAT); released out_of_time
+- 2026-12-02 L-meta-127210 6-input exact size: >= 9 (S=8 UNSAT); released out_of_time
+- 2026-12-02 L-clb-186 refute shared monotone <= 17 for 4x4 mask 4680 + complement: SAT 16/17 unfinished; released missing_lemma
+- 2026-12-02 L-meta-19144 <= 160 gates for random 32x32 promise table (desk 207): taken too late; released out_of_time
+- 2026-12-02 L-meta-17625 C4-free two-level replacement (research): released missing_lemma

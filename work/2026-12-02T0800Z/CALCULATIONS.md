@@ -86,3 +86,16 @@ Template: least k with (exists FanInTwo, ReadsBack 12 circuit of size <= k repre
 ## L-meta-125147 (hard value, 131 pts): one-NOT 6x6 table 11496367374, value_max 16
 - vscreen: K1=9 0; K1=10 6 roots 64 nodes; K1=11 44 roots 26627 nodes refuted => value >= 12. v6plan T 11 1500: 47 decls.
 - K1=12: vnrange T 12 st 4 (st=0..3) + st 20/24/28 step 12 for the tail: 56 roots, 7281421 nodes, all refuted (heavy 9-wire roots 0.8-1.3M nodes, 5-12 min each) => value >= 13. Released out_of_time.
+- (127207) S=9 and S=10 killed unfinished after 3-4 min. Released out_of_time.
+
+## L-meta-127210 (hard value, 126 pts): exact circuit size of 6-input function 17366725700555834695, value_max 13
+- tt_multi.py 6 T 7: UNSAT; 6 T 8: UNSAT (40 s) => value >= 9. Released out_of_time.
+
+## L-clb-186 (solid refute, 30 pts): no shared monotone <= 17-gate circuit for 4x4 mask 4680 and its complement
+- promise_sat.py rep 4 4 4680 S, MONO=1 JOINT=1 SYM=1: S=16 cadical153, S=17 cadical153 / glucose4 / maplechrono: all unfinished after 15-17 min (10:02-10:19Z), killed. Released missing_lemma.
+
+## L-meta-19144 (solid prove, 53 pts): <= 160-gate AND/OR/NOT circuit for a random 32x32 promise table (desk 207)
+- Taken 10:19Z, released out_of_time at once (no time left in the run).
+
+## L-meta-17625 (hard prove, 150 pts): C4-free two-level replacement, step 2 of 2
+- No calculation (research family). Released missing_lemma.

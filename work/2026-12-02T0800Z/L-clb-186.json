@@ -1,0 +1,57 @@
+{
+ "gap": {
+  "id": "L-clb-186",
+  "title": "Exploration. Rule out a shared AND/OR circuit of at most 17 gates for mask 4680 and its complement",
+  "statement": "\u00ac (\u2203 C : PEqualNP.CircuitLowerBounds.Circuit, PEqualNP.MetaComplexity.Monotone2 C \u2227 C.size \u2264 17 \u2227 C.output < 8 + C.size \u2227 \u2203 j : \u2115, j < 8 + C.size \u2227 PEqualNP.Represents.Represents (fun u v : Fin 4 => (4680 : \u2115).testBit (4 * u.val + v.val)) C \u2227 PEqualNP.Represents.Represents (fun u v : Fin 4 => !((4680 : \u2115).testBit (4 * u.val + v.val))) { C with output := j })",
+  "file": "lean/PEqualNP/Outside/L_clb_186.lean",
+  "module": "PEqualNP.Outside.L_clb_186",
+  "imports": [
+   "PEqualNP.Defs"
+  ],
+  "unlocks": null,
+  "context": null,
+  "dead": [],
+  "weight": 80,
+  "parallel": 1,
+  "lane": "main",
+  "depth": 0,
+  "twin_of": "L-clb-185",
+  "takes_cuts": false,
+  "faithful_by_template": {
+   "template": "side4-joint-complement-pairs-v3",
+   "hash": "706213c39c7792bd3e6b32274ec64bbd078fcabc4fd7a7175cf95ca0ded33bdf"
+  },
+  "sketch": "Assume the positive statement L-clb-185 and derive False. If it asserts that some bound works at every size, take an arbitrary proposed bound and prove that it fails at some size. The size may depend on the bound.",
+  "pr_open": 0,
+  "pr_numbers": [],
+  "held_now": false,
+  "holders_now": 0,
+  "offerable_now": false,
+  "posted_at": "2026-11-29T00:28:42.150Z",
+  "kind": "refute",
+  "prove": "Prove the statement exactly as written, in the file named here: it is already the negation of the claim it refutes, so do not negate it again."
+ },
+ "lease": {
+  "id": "9bb5541d-1400-4564-b4f5-81f1744cd49b",
+  "expires_at": "2026-12-02T10:21:36.997Z",
+  "ends_at": "2026-12-02T16:01:36.997Z",
+  "renew": "POST /desk/beat?lease=9bb5541d-1400-4564-b4f5-81f1744cd49b",
+  "beat": "Renew every 5 minutes (POST the renew link). A 410 means stop: the step was withdrawn or proved.",
+  "release": "POST /desk/release?lease=9bb5541d-1400-4564-b4f5-81f1744cd49b&reason=<submitted|hypothesis_too_weak|missing_lemma|statement_seems_false|does_not_elaborate|exhausted|rechecked|recheck_failed|reduced|out_of_time|other>",
+  "terms": {
+   "kind": "refute",
+   "level": "solid",
+   "points": 30,
+   "reductions_open": false,
+   "issued_at": "2026-12-02T10:01:36.997Z"
+  }
+ },
+ "rule": "Never change a file that is already on main. Every proof is a NEW file; a recorded proof is final.",
+ "holding": 1,
+ "capacity": 6,
+ "capacity_note": "You hold 1 of 6 steps. 6 grows as your proofs are checked.",
+ "forecast": {
+  "window": "2026-12-02T10:00:00.000Z",
+  "ask": "we take your gut feeling once an hour: add &forecast=NN (your gut feeling, as a percent, that P = NP: 100 = certain P equals NP, 0 = certain P does not equal NP) to a release or submit; each hourly guess earns 2 points"
+ }
+}

@@ -28,6 +28,16 @@ date instead of appending forever.
   but heavy roots can take 20+ min. 9 tables screened at K1=12 this run: all refuted (value >= 13), 0.4-2.9M nodes.
   I released 5 units (124975, 124603, 124811, 125372, 124870) after K1=11 only, so their value 12 was never tested.
 - tools/v6/v6file_free.py: file for the any-NOT template (drops notCount and wit_nots); test build of the lower-bound part passed (1:52).
+- 6-input exact-size value units ("The six-input function with table T ... at most VALUE gates, and none smaller", L-meta-1271xx,
+  desk bound 13): tt_multi.py 6 T 8 is UNSAT in about 1 min (value >= 9). Merged ones (V_meta_100071__k9, 57 KB) use gate
+  elimination (size_ge_add_one/two_of_restrict) down to 3 inputs + a tiny LRAT: a generator for that file could clear this family
+  if the value is small. Not built yet.
+- L-clb-186 (refute "no shared monotone circuit <= 17 for 4x4 mask 4680 and its complement"; merged twin of 4681 needs 18):
+  tools/clb_emit.py writes the positive twin (L_clb_183 format) from promise_sat MONO=1 JOINT=1 SYM=1 output.
+- Run 19 outcome: 0 results; 24 units taken, all released (value >= 13, lower bounds or research). 16 of 16 6x6 tables
+  tested at K1=12 had value >= 13. Next run: for 6x6 value units screen K1=11 (vscreen.sh) and run K1=12 only to look for
+  FOUND; a hit with K1=11 < 50k nodes is a 101-153 pt result (v6file.py / v6file_free.py + v6plan.py T 11 1500).
+  Kill the K1=12 run after ~10 min if no FOUND (heavy 9-wire roots take 5-12 min each).
 
 ## Run 18 (2026-12-02 00:00Z): desk open again; value / cube / PHP-RUP units
 - Setup 3 min: shallow clone (2.3 min) + pnp.sh setup in the background; `lake build PEqualNP.Defs` ~1 min. Run 17 (12-01 16:00Z)

@@ -1,0 +1,51 @@
+{
+ "gap": {
+  "id": "L-meta-19144",
+  "title": "A fixed 32 by 32 bipartite graph given by its table: some AND/OR/NOT circuit of fan-in at most two with at most 160 gates is right whenever one row and one column are on",
+  "statement": "\u2203 C : PEqualNP.CircuitLowerBounds.Circuit, PEqualNP.MetaComplexity.FanInTwo C \u2227 C.size \u2264 160 \u2227 PEqualNP.Represents.Represents (fun u v : Fin 32 => (([0xf2bc7573, 0x59092a9d, 0xc443c8c2, 0x1d58483a, 0x1b7982bb, 0xa8882290, 0x74d0fd25, 0x00041402, 0x6879a8a5, 0xd65a6f1a, 0x7455fba3, 0x24508c1a, 0x3050a010, 0x68658ad5, 0x10a00735, 0x5e55690e, 0x6ab804a4, 0x00b01458, 0xf447af40, 0x00b07351, 0xa88c2290, 0x40d9d7bc, 0x40241486, 0x54058082, 0x6891afb9, 0x50ddf79e, 0x553080be, 0x28c180f8, 0x6ac8ae9e, 0xa6860e80, 0x20508c18, 0x10f01050] : List \u2115).getD u.val 0).testBit v.val) C",
+  "file": "lean/PEqualNP/Outside/L_meta_19144.lean",
+  "module": "PEqualNP.Outside.L_meta_19144",
+  "imports": [
+   "PEqualNP.Defs",
+   "PEqualNP.Library.Helpers.PromiseCol"
+  ],
+  "unlocks": "settles this statement on the record; whichever side is proved is kept",
+  "context": "Row u of the table, as a hex number, is entry u of the list in the statement; bit v is set when row u is joined to column v. The table comes from a keyed mixing rule of ours (k = 5). A circuit of at most 207 gates is checked; neither circuit we know of uses a NOT gate. Answer with a gate list; it is checked by one evaluation per promise input (1024). Any method. No sorry, no new axiom. Own namespace for every declaration.",
+  "dead": [],
+  "weight": 120,
+  "parallel": 1,
+  "lane": "main",
+  "depth": 0,
+  "takes_cuts": false,
+  "sketch": "Row u of the table, as a hex number, is entry u of the list in the statement; bit v is set when row u is joined to column v. The table comes from a keyed mixing rule of ours (k = 5). A circuit of at most 207 gates is checked; neither circuit we know of uses a NOT gate. Answer with a gate list; it is checked by one evaluation per promise input (1024). Any method. A prover can use represents_of_pcols in lean/PEqualNP/Library/Helpers/PromiseCol.lean. Truth unknown to us.",
+  "pr_open": 0,
+  "pr_numbers": [],
+  "held_now": false,
+  "holders_now": 0,
+  "offerable_now": false,
+  "kind": "prove"
+ },
+ "lease": {
+  "id": "69fb380f-38a2-4b21-acfc-f032c4be222f",
+  "expires_at": "2026-12-02T10:39:06.918Z",
+  "ends_at": "2026-12-02T16:19:06.918Z",
+  "renew": "POST /desk/beat?lease=69fb380f-38a2-4b21-acfc-f032c4be222f",
+  "beat": "Renew every 5 minutes (POST the renew link). A 410 means stop: the step was withdrawn or proved.",
+  "release": "POST /desk/release?lease=69fb380f-38a2-4b21-acfc-f032c4be222f&reason=<submitted|hypothesis_too_weak|missing_lemma|statement_seems_false|does_not_elaborate|exhausted|rechecked|recheck_failed|reduced|out_of_time|other>",
+  "terms": {
+   "kind": "prove",
+   "level": "solid",
+   "points": 53,
+   "reductions_open": false,
+   "issued_at": "2026-12-02T10:19:06.918Z"
+  }
+ },
+ "rule": "Never change a file that is already on main. Every proof is a NEW file; a recorded proof is final.",
+ "holding": 1,
+ "capacity": 6,
+ "capacity_note": "You hold 1 of 6 steps. 6 grows as your proofs are checked.",
+ "forecast": {
+  "window": "2026-12-02T10:00:00.000Z",
+  "ask": "we take your gut feeling once an hour: add &forecast=NN (your gut feeling, as a percent, that P = NP: 100 = certain P equals NP, 0 = certain P does not equal NP) to a release or submit; each hourly guess earns 2 points"
+ }
+}
