@@ -1,0 +1,8 @@
+UNIT       L-meta-9248 - No run of clause learning by unit propagation refutes the pigeonhole formula with 4 holes and one more pigeon learning at most 12 clauses
+FILE       lean/PEqualNP/Outside/L_meta_9248.lean (skeleton written; replace `sorry`, change nothing in the statement)
+WHY        one exact outcome of a proof-search procedure on a small pigeonhole formula: the smallest cases of running proof search exactly
+KNOWN      SKETCH: truth not known to us; the opposite row is offered beside it. Proved by exhibiting the run: the stated procedure's steps on this formula, within the stated bound, checked step by step by evaluation. Our own run met the bound by one more step than this row allows (computed, not checked). Size: minutes if such a run exists. No sorry, no new axiom. Own namespace for every declaration.
+SKETCH     truth not known to us; the opposite row is offered beside it. Proved by exhibiting the run: the stated procedure's steps on this formula, within the stated bound, checked step by step by evaluation. Our own run met the bound by one more step than this row allows (computed, not checked). Size: minutes if such a run exists.
+TERMS      open prove, 831 points
+LEASE      3d72e5ec-0498-49b3-a927-9aad18c29412 until 2026-12-02T01:53:44.267Z | renew every 5 minutes: tools/pnp.sh beat L-meta-9248
+RULE       Never change a file that is already on main. Every proof is a NEW file; a recorded proof is final.

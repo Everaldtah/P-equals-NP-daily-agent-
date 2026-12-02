@@ -76,3 +76,20 @@ Table rows: 110000 / 111000 / 110101 / 000111 / 110110 / 100100.
   => value >= 13; a kernel proof at K1=12 replays ~521k nodes (about 30-50 min): over the check limit. Released out_of_time 01:16Z.
 - Planner test: gen/v6plan.py (budget 1500 nodes per decl, expand_refute splits) on the sibling table: file builds, 6:00 wall
   under heavy CPU load, RSS 5.25 GB.
+
+## L-meta-125023 (hard value): one-NOT 6x6 table 17816494766, value_max 16
+- Mirror (gen/screen.sh): K1=10: 0 roots. K1=11: 37 roots, 1265 nodes, refuted. K1=12: 49 roots, 486266 nodes, all refuted => value >= 13.
+  Kernel replay of ~486k nodes is far over the limit. Released out_of_time 01:34Z.
+- Merged V_meta_124601__k10 uses the same template with only P = 31 chosen pairs (rows2P is a short list) and splits ROOTS by
+  high-pin suffixes. gen/cegar.py (pair-subset CEGAR) from 6 random pairs: no iteration finished in 6 min (killed).
+- Kernel timing, gen/t607.lean (K1=11 refutation for 124607, 99063 nodes, 95 decls, budget 3000): still building after 11 min.
+- L-meta-124607: roots 42 and 46 at K1=12 unfinished after 37 min (killed). Even at value 12 the K1=11 file (99k nodes) did not build in 14 min. Released out_of_time 01:36Z.
+
+## L-meta-9248 (open prove, 831 pts): no RUP run (clause learning by unit propagation) of length <= 12 refutes PHP(5,4)
+- Merged positive rows: L_meta_115672 (<= 15, 6.9 KB, clauses + UP trails checked by decide), L_meta_9250 (<= 24), 9466 (<= 53).
+  The desk's own run reached 13. A 12-clause run would make this row false (and its positive twin provable in the 115672 format).
+- L-meta-9248/rupsat.py L R: SAT encoding (L learned clauses, last empty; UP closure unrolled R rounds). Runs started 01:35Z:
+  (12,6) 647k vars 2.56M clauses; (13,6) 764k vars 3.02M clauses; 01:37Z (12,10).
+- gen/t607.lean finished: 15:19 wall, max RSS 11.26 GB (99063 nodes, budget 3000 nodes per decl). Chunking does not bound memory:
+  RSS grows with the total number of nodes in the file (merged sibling: ~6k nodes, 4.4 GB). Feasible files need well under ~20k nodes.
+  (It also exposed a v6file.py replacement-order bug for k=12, fixed: tools/v6/v6file.py.)

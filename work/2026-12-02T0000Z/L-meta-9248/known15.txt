@@ -1,0 +1,15 @@
+x01 v x02 v -x20 v x31
+x00 v x02 v x20 v -x31
+x02 v x32 v -x40
+x02 v -x10 v x32
+-x11 v x32 v x40 v x42
+-x22
+x01 v x02 v x21 v x31
+-x11
+x12 v -x30
+-x42
+-x41
+-x20
+-x12
+x10
+EMPTY
