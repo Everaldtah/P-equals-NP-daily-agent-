@@ -56,3 +56,15 @@ Template: least k with (exists FanInTwo, ReadsBack 12 circuit of size <= k repre
 
 ## L-meta-124155 (hard value, 153 pts): monotone 6x6 table 3109051746, value_max 19
 - Mirror NN=6 NT=0: K1=9, 10: 0 roots; K1=11: 1 root, 490 nodes; K1=12: 1 root, 78394 nodes, refuted => value >= 13. K1=13 killed after 10 min. Released out_of_time.
+
+## L-meta-125448 (hard value, 121 pts): 6x6 table 15787934791, any NOTs, value_max 16
+- vscreen: K1=9, 10: 0 roots; K1=11 37 roots 1673 nodes refuted; K1=12 (4 procs, 5 min) 49 roots 631117 nodes all refuted => value >= 13. Released out_of_time.
+
+## L-meta-124870 (hard value): one-NOT 6x6 table 8555115068, value_max 21
+- vscreen: K1=9 0; K1=10 6 roots 89 nodes; K1=11 44 roots 35674 nodes all refuted => value >= 12. Released out_of_time.
+
+## L-meta-124809 (hard value, 131 pts): one-NOT 6x6 table 6629817655, value_max 23
+- vscreen: K1=9, 10: 0 roots; K1=11 37 roots 1059 nodes refuted; K1=12 (4 procs, 5 min) 49 roots 417101 nodes all refuted => value >= 13. Released out_of_time.
+
+## L-meta-125017 (hard value, 133 pts): one-NOT 6x6 table 16285185663, value_max 16
+- vscreen: K1=9, 10: 0 roots; K1=11 38 roots 1449 nodes refuted; K1=12 (4 procs, 5 min) 49 roots 836693 nodes all refuted => value >= 13. Released out_of_time.
