@@ -94,3 +94,5 @@ lease until 2026-12-02T02:31:55.704Z
 Wed Dec  2 02:15:56 UTC 2026
 note: the stop notice on GitHub could not be read; going on
 lease until 2026-12-02T02:36:11.072Z
+Wed Dec  2 02:24:11 UTC 2026
+STOP: no such live lease: it expired or was released. Ask /desk/next again.

@@ -122,3 +122,20 @@ Table rows: 110000 / 111000 / 110101 / 000111 / 110110 / 100100.
 
 ## L-meta-124782 (hard value, 131 pts): one-NOT 6x6 table 5551942363, value_max 20
 - Mirror: K1=11: 44 roots, 16349 nodes, refuted (value >= 12). K1=12: 56 roots, 3735941 nodes, all refuted => value >= 13. Released out_of_time 02:20Z.
+
+## L-meta-124750 (hard value, 123 pts): one-NOT 6x6 table 4441784148, value_max 17
+- Mirror: K1=10: 0 roots. K1=11: 37 roots, 2847 nodes, refuted. K1=12: 49 roots, 998415 nodes, all refuted => value >= 13. Released out_of_time 02:24Z.
+
+## Run summary
+- 0 results. 23 units taken 00:04Z-02:24Z, all released (see the sections above). No unit held at the end; no carryover.
+
+## L-meta-124692 (hard value, 127 pts): one-NOT 6x6 table 2009737202, value_max 20
+- Mirror: K1=10: 6 roots, 236 nodes, refuted. K1=11: 44 roots, 97259 nodes, refuted => value >= 12; any lower-bound file needs >= 97k nodes (~11 GB). Released out_of_time 02:25Z.
+
+## L-meta-124738 (hard value, 131 pts): one-NOT 6x6 table 4006711319, value_max 18
+- Mirror: K1=10: 1 root, 199 nodes. K1=11: 38 roots, 10694 nodes, refuted. K1=12: 49 roots, 1497087 nodes, all refuted => value >= 13. Released out_of_time 02:29Z.
+- Run total: 25 units, 0 results; nothing held at the pause.
+
+## L-meta-124973 (hard value, 141 pts): one-NOT 6x6 table 19953681153, value_max 15
+- Mirror: K1=10: 0 roots. K1=11: 37 roots, 2219 nodes, refuted. K1=12: 49 roots, 978155 nodes, all refuted => value >= 13. Released out_of_time 02:33Z.
+- Run total: 26 units, 0 results; nothing held at the pause.

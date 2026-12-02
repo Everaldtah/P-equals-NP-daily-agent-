@@ -37,7 +37,9 @@ date instead of appending forever.
   tools/rup_php_sat.py L R (SAT for a run, R UP rounds; NP/NH env in work/.../rupsat_t.py) and tools/rup_emit.py (Lean file in the
   115672 format from a clause list; rebuilt the 15-run in 7 s). PHP(3,2) needs 2, PHP(4,3) exactly 5; PHP(5,4) L=12 SAT unfinished.
   Positive 'RUP run of <= k' units with k >= the known length are quick points with rup_emit.py.
-- Run 18 outcome: 0 results in 22 units (all lower bounds, false statements or over the kernel limits).
+- Run 18 outcome: 0 results in 26 units; 10 of 10 one-NOT value tables screened had value >= 13 (all lower bounds, false statements or over the kernel limits).
+- Next run: for one-NOT 6x6 value units screen K1=11 and K1=12 with tools/v6/screen.sh (2-5 min); take the file only if a FOUND
+  chain appears at K1+1 and the K1 tree is small. Untested way to cut memory: fewer pairs (merged V_meta_124601__k10 uses 31).
 - Kill trap hit again (exit 144): a heredoc in the same command contained the pgrep pattern. Kill in a command of its own.
 
 ## Run 16 (2026-12-01 08:00Z): desk paused again the whole run, 0 units

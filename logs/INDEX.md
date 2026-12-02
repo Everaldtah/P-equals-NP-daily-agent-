@@ -202,3 +202,8 @@
 - 2026-12-02 L-meta-18948 PG(2,3) >= 63 step: research; released missing_lemma
 - 2026-12-02 L-meta-42697 vertex cover + parities > 15 (refute): lower bound; released missing_lemma
 - 2026-12-02 L-meta-124782 one-NOT 6x6 value 5551942363: value >= 13 (K1=12 3.7M nodes); released out_of_time
+- 2026-12-02 L-meta-124750 one-NOT 6x6 value 4441784148: value >= 13 (K1=12 998k nodes); released out_of_time
+- 2026-12-02 run 00:00Z: 26 units, 0 results; built tools/v6 (6x6 value search + file generator), cube cover tools, RUP emitter
+- 2026-12-02 L-meta-124692 one-NOT 6x6 value 2009737202: value >= 12, K1=11 tree 97k nodes (too heavy); released out_of_time
+- 2026-12-02 L-meta-124738 one-NOT 6x6 value 4006711319: value >= 13 (K1=12 1.5M nodes); released out_of_time
+- 2026-12-02 L-meta-124973 one-NOT 6x6 value 19953681153: value >= 13 (K1=12 978k nodes); released out_of_time
