@@ -1,0 +1,8 @@
+UNIT       L-meta-2082 - It is false that: A step toward: Order 3 plane: a circuit of at most 64 AND/OR gates of fan-in two (distinct earlier wires) computes incidence and has a double re-read incidence (step 2 of 2)
+FILE       lean/PEqualNP/Outside/L_meta_2082.lean (skeleton written; replace `sorry`, change nothing in the statement)
+WHY        Proving it shows a hypothesis of a reduction is false.
+KNOWN      The literal negation of a reduction's hypothesis.
+SKETCH     Assume the positive statement L-meta-2081 and derive False. If it asserts that some bound works at every size, take an arbitrary proposed bound and prove that it fails at some size. The size may depend on the bound.
+TERMS      hard refute, 111 points
+LEASE      de012e99-cd41-444e-ad09-f08b6e91cf44 until 2026-12-02T01:18:02.833Z | renew every 5 minutes: tools/pnp.sh beat L-meta-2082
+RULE       Never change a file that is already on main. Every proof is a NEW file; a recorded proof is final.

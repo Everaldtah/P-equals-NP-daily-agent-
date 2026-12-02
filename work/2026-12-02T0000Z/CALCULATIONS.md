@@ -16,3 +16,48 @@ Table (row i = x_i, column j = y_j, bit 6i+j):
   K1=10: 14 roots (same as the merged file), root 6 expands to 55 children, its children 6 and 20 to 36 and 38 (same as rk1/rk2/rk3).
 - gen/v6value.py 1567445865 11: 39 roots, all False (32079 nodes, ~10 s): no circuit of <= 11 gates (any number of NOTs). Value >= 12.
 - 00:35Z SAT runs killed (the mirror search replaces them; mono 12/13/14 gave nothing in 20-28 min).
+- gen/v6value.py 1567445865 12 (+ v6one.py for roots 43-48 in parallel): 49 roots, all refuted; 7,085,024 search nodes
+  (root 42 alone about 6.8M, root 48 176k). So no circuit of <= 12 gates: value >= 13 (value_max 15).
+  The kernel proof at K1 = 12 would replay >= 7M nodes; at the measured ~165 nodes/s that is about 12 hours: far over the
+  20-minute check. 00:48Z released L-meta-124683 out_of_time.
+- Kernel timing test (gen/t12.lean, K1=11, one decl per root, root 37 = 30804 nodes): type checking 187 s.
+
+## L-meta-124347 (hard value, 131 pts), taken 00:43Z with next --another
+Statement: least k <= 22 with a Monotone2 (AND/OR, fan-in <= 2) circuit of size <= k representing 6x6 table 10131517891.
+Table rows: 110000 / 111000 / 110101 / 000111 / 110110 / 100100.
+- Merged monotone siblings (V_meta_124348__k16.lean etc., ~490 KB) use a different, sharded certificate format (no generator here).
+- Mirror search with NT=false (gen/v6one.py, NT=0): one root (all 12 inputs). K1=11: 401 nodes, refuted; K1=12: 89052 nodes, refuted.
+
+## L-lib-6423 (solid prove, 30 pts): 6-bit table low 2165041984 high 3391077739 = union of <= 15 subcubes
+- L-lib-6423/cover.py (pysat, maximal inside cubes, set cover with at-most-K): 32 ones, 92 inside cubes, 28 maximal.
+  K=15 UNSAT, 14 UNSAT, 13 UNSAT; K=16 SAT (16 cubes listed in the log). Least cover = 16 > 15: statement false.
+- fool.py: a fooling set of 16 true points, no two in a common inside cube: [8,13,14,16,19,31,32,35,37,38,42,44,50,52,57,62].
+- 00:50Z released statement_seems_false. `next --unit L-lib-6424/6422` (twin guess): desk answered another unit.
+- Proof format check (scratch t6423.lean, same table with bound 16): `refine ⟨{![..],..}, by decide, ?_⟩; decide` builds in 52 s.
+  Tool: tools/cube_cover_emit.py <skeleton> low high k.
+
+## L-lib-6379 (solid prove, 36 pts): low 3846288804 high 2661495227, <= 13 subcubes
+- cover.py: 33 ones, 98 inside cubes, 28 maximal; K=13 UNSAT, K=14 SAT. Statement false; released statement_seems_false 00:50Z.
+
+## L-clb-146 (solid refute, 33 pts): no monotone circuit <= 12 gates with wires = 4x4 mask 311 and its complement
+- mask 311 rows: 1110 / 1100 / 1000 / 0000 (u+v <= 2). Hand circuits: table 7 gates, complement 8 (nested chains).
+- promise_sat MONO=1 JOINT=1 SYM=1 rep 4 4 311 S, S=12 and S=11 started 00:50Z.
+- Only merged refute of this family: L_clb_162.lean (273 KB, bespoke proof).
+
+## L-meta-19528 (solid prove, 45 pts): 5x5 mask 3195660, AND/OR/NOT fan-in 2, <= 10 gates
+- Table rows: 00110 / 00011 / 00001 / 10000 / 11000.
+- gen/vnrange.py (the mirror search, NN=5, any number of NOTs) at K1=10: 36 roots, all refuted, 147065 nodes, ~20 s.
+  No circuit of <= 10 gates. (promise_sat S=10 cadical/glucose unfinished after 1.5 min.) Released statement_seems_false 00:57Z.
+- L-lib-7079 (low 3843521523 high 1400677084, <= 13): cover.py K=13 UNSAT; released statement_seems_false 00:58Z.
+- L-lib-7223 (low 284338923 high 2053750774, <= 15): K=15 UNSAT, K=16 SAT; released statement_seems_false 00:58Z.
+
+## L-meta-2082 (hard refute, 111 pts): PG(2,3) 'no 64-gate AND/OR circuit with a double re-read incidence'
+- A lower bound over all 64-gate circuits on 26 inputs (PG(2,3) family, research per NOTES). Released missing_lemma 00:58Z.
+- L-lib-7053 (low 926798995 high 2758500580, <= 15): K=15 UNSAT; released statement_seems_false 00:59Z.
+- L-meta-124347: monotone K1=13 mirror search unfinished after 15 min (K1=12 alone was 89052 nodes; growth ~200x per level,
+  value presumably >= 14). A kernel certificate in the V_meta first-template format is far over the check limit. Released out_of_time 00:59Z.
+
+## L-meta-124427 (hard value, 122 pts): monotone 6x6 table 13225311421, value_max 21
+- rows 101111 / 010011 / 110001 / 010010 / 001010 / 001100.
+- Mirror search NT=0 (gen/vnrange.py): K1=11: 534 nodes refuted; K1=12: 47856 nodes refuted (~90x per level).
+  Released out_of_time 00:59Z (same reason as 124347).

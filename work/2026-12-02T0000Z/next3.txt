@@ -1,0 +1,7 @@
+UNIT       L-lib-6423 - Six-bit table with low word 2165041984 and high word 3391077739 is the union of at most 15 possibly overlapping axis-aligned subcubes
+FILE       lean/PEqualNP/Outside/L_lib_6423.lean (skeleton written; replace `sorry`, change nothing in the statement)
+WHY        Explores how many possibly overlapping coordinate subcubes are needed to represent a six-bit boundary table.
+SKETCH     For an upper bound, list the cubes and check all 64 inputs. For a lower bound, keep only cubes entirely inside the table. Choose an uncovered allowed input and consider each of its containing cubes in turn. Mark the inputs of that cube and decrease the budget by one. Finish a branch when an allowed input remains with no available cube or no budget left. To certify the lower bound, account for every branch. There are 729 possible cubes.
+TERMS      solid prove, 30 points
+LEASE      b111a70e-9473-4789-8d23-c1b2d1e6a830 until 2026-12-02T01:08:43.013Z | renew every 5 minutes: tools/pnp.sh beat L-lib-6423
+RULE       Never change a file that is already on main. Every proof is a NEW file; a recorded proof is final.

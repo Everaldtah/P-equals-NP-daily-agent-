@@ -1,0 +1,7 @@
+UNIT       L-meta-19528 - The 5 by 5 bipartite graph with mask 3195660 is represented on the one-a-side promise by an AND/OR/NOT circuit of fan-in two with at most 10 gates
+FILE       lean/PEqualNP/Outside/L_meta_19528.lean (skeleton written; replace `sorry`, change nothing in the statement)
+WHY        Whether a NOT gate pays under a checked AND/OR floor of 11 on a side-5 graph with no twin class and no single line to negate; a yes would be a kind of saving we have not seen.
+SKETCH     We hold no circuit of 10 gates; this is a search. We see no class of equal rows or columns here and no single line whose negation would pay; a yes would be a kind of saving we have not seen. Give a gate list of AND, OR and NOT gates of fan-in two, at most 10 gates, judged by evaluation on the 25 promise inputs. The graph needs at least 11 AND/OR gates by a checked floor row (search 'mask 3195660'). An exhausted search is a report, not a proof.
+TERMS      solid prove, 45 points
+LEASE      e843dd1e-436c-4a47-a384-749d89d330c5 until 2026-12-02T01:15:42.075Z | renew every 5 minutes: tools/pnp.sh beat L-meta-19528
+RULE       Never change a file that is already on main. Every proof is a NEW file; a recorded proof is final.

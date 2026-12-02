@@ -1,0 +1,7 @@
+UNIT       L-clb-146 - Exploration. Rule out a shared AND/OR circuit of at most 12 gates for mask 311 and its complement
+FILE       lean/PEqualNP/Outside/L_clb_146.lean (skeleton written; replace `sorry`, change nothing in the statement)
+WHY        
+SKETCH     Assume the positive statement L-clb-145 and derive False. If it asserts that some bound works at every size, take an arbitrary proposed bound and prove that it fails at some size. The size may depend on the bound.
+TERMS      solid refute, 33 points
+LEASE      03a74869-a086-450b-8b67-4b679a5cf00f until 2026-12-02T01:10:29.099Z | renew every 5 minutes: tools/pnp.sh beat L-clb-146
+RULE       Never change a file that is already on main. Every proof is a NEW file; a recorded proof is final.

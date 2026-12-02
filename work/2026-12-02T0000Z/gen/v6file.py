@@ -27,7 +27,9 @@ pre=pre.replace('2617310191',str(T))
 # rk section
 SO='set_option maxRecDepth 100000 in set_option maxHeartbeats 0 in\n'
 f='(fun l => !nopt %d l)'%K1
-if not chunks:
+if len(sys.argv)>7:
+    rk=open(sys.argv[7]).read()
+elif not chunks:
     rk=SO+'theorem rk0 : ROOTS.all %s = true := by decide +kernel\n'%f
 else:
     rk=''; s=0; names=[]
