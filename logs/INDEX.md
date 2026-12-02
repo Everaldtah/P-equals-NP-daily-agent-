@@ -259,3 +259,9 @@
 - 2026-12-02 L-meta-124878 one-NOT 6x6 value 5087861853 (= 125313's table): value >= 13; released out_of_time
 - 2026-12-02 L-meta-124997 one-NOT 6x6 value 12109555877: value >= 13; released out_of_time
 - 2026-12-02 L-meta-124399 monotone 6x6 value: released out_of_time at once
+- 2026-12-02 L-meta-124763 one-NOT 6x6 value 4969973070: K1=11 28k nodes, K1=12 46 roots no circuit (unfinished); released out_of_time
+- 2026-12-02 L-meta-123864 any-NOT 5x5 value 16030850: value >= 11, K1=10 tree 346k nodes; released out_of_time
+- 2026-12-02 L-meta-127819 6-input exact size: value >= 12 (gate elimination), certifiable 10; released out_of_time
+- 2026-12-02 L-meta-127676 6-input exact size: value >= 11 (FAN1 synth), certifiable 10; released out_of_time
+- 2026-12-02 L-meta-129902 6-input exact size (desk 13): value >= 11 (gate elimination), certifiable 10; released out_of_time
+- 2026-12-02 L-meta-42691 VC + two parities refute (= lower bound 'no circuit <= 15'): released missing_lemma

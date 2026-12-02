@@ -1,0 +1,21 @@
+note: the stop notice on GitHub could not be read; going on
+UNIT       L-meta-123864 - On one active row and one active column, table 16030850 needs exactly VALUE AND/OR/NOT gates of fan-in at most two
+VALUE UNIT Find the least value k from 0 to value_max for which the statement holds, name the file with k (file_form), and prove the statement with k put in for every @@VALUE@@.
+TEMPLATE   (∃ C : PEqualNP.CircuitLowerBounds.Circuit,
+  PEqualNP.MetaComplexity.FanInTwo C ∧
+  PEqualNP.MetaComplexity.NestedCover.ReadsBack 10 C ∧
+  C.size ≤ @@VALUE@@ ∧
+  PEqualNP.Represents.Represents (fun (i : Fin 5) (j : Fin 5) => Nat.testBit 16030850 (5 * i.val + j.val)) C) ∧
+(∀ C : PEqualNP.CircuitLowerBounds.Circuit,
+  PEqualNP.MetaComplexity.FanInTwo C →
+  PEqualNP.MetaComplexity.NestedCover.ReadsBack 10 C →
+  PEqualNP.Represents.Represents (fun (i : Fin 5) (j : Fin 5) => Nat.testBit 16030850 (5 * i.val + j.val)) C →
+  @@VALUE@@ ≤ C.size)
+VALUE_MAX  13 | A checked circuit computes this table on all 25 promised inputs with at most 13 AND, OR and NOT gates, each reading at most two earlier wires.
+SIZE       On inputs with one active row and one active column, count every AND, OR or NOT gate, including constant gates. Each gate reads at most two earlier wires. The ten input wires are free. The circuit designates its output wire and an invalid output reads false.
+FILE       lean/PEqualNP/Outside/V_meta_123864__k<k>.lean (nothing written yet: once you know k, run tools/pnp.sh value L-meta-123864 <k>)
+WHY        It gives the exact circuit cost of a specified table when input negations and internal negations are allowed.
+SKETCH     Find the smallest gate count that works. For the upper bound, give a gate list and output and check all 25 promised inputs against bit 5i+j of the table. For the lower bound, prove that every circuit with fewer gates fails on a promised input. A complete search certificate must cover zero, one and two operands, repeated wires, constant gates and input wires as outputs. Justify every reduction of the search space in Lean.
+TERMS      hard value, 165 points
+LEASE      4c10bed2-07b5-43e4-a3a1-5ec9bab2b81a until 2026-12-02T18:05:43.844Z | renew every 5 minutes: tools/pnp.sh beat L-meta-123864
+RULE       Never change a file that is already on main. Every proof is a NEW file; a recorded proof is final.

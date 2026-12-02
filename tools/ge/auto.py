@@ -16,6 +16,9 @@ b, mv = B(6, T)
 print('certifiable bound', b, mv, flush=True)
 import gelib
 gelib.CAP.clear(); set_leaf(4)  # FAN1 may use the uncapped (sound) bounds
+bx = B(6, T)[0]
+if bx > b:
+    print('exact-leaf bound', bx, '> certifiable', b, ': value >', b); sys.exit(1)
 fan = []
 for i in range(6):
     for c in (0, 1):

@@ -83,3 +83,22 @@
 
 ## L-meta-124997: 6x6 one-NOT value, table 12109555877 (value_max 16)
 - fullscreen.sh: K1=11 37 roots / 1,621 nodes; K1=12 49 roots / 566,956 nodes, no FOUND. Value >= 13. Released out_of_time.
+
+## L-meta-124763: 6x6 one-NOT value, table 4969973070 (value_max 17)
+- vscreen.sh: K1=10 6 roots / 72 nodes, K1=11 44 roots / 28,214 nodes, no FOUND.
+- vnrange.py 4969973070 12 {0..3} 4: killed after 13 min (background limit); 46 roots done, 3,558,199 nodes, no FOUND; roots 18,22,... (lane 2) and the tails of the other lanes not done. Released out_of_time.
+
+## L-meta-123864: 5x5 any-NOT value, table 16030850 (value_max 13)
+- NN=5 NT=1 vnrange.py 16030850 K 0 1: K=8 2 roots / 29 nodes, K=9 28 / 2,708, K=10 36 / 346,420, no FOUND. Value >= 11; K=11 run stopped. Released out_of_time.
+
+## L-meta-127819: six-input table 1138301788261714034, exact size (desk 14)
+- gelib.py 6 T 4 (exact leaves): 12 (two-step x5). Cap 7: 10. auto.py FAN1 [0:or,0:and,1:and,2:and,3:or,4:or,5:or,5:and] S=10 UNSAT. Value >= 12. Released out_of_time.
+
+## L-meta-127676: six-input table 12397468594547427379, exact size (desk 14)
+- gelib bound 10 (exact and cap 7). auto.py FAN1 [0:and,4:and,5:or] S=10 UNSAT (about 70 s). Value >= 11. Released out_of_time.
+
+## L-meta-129902: six-input table 15096277610483662988, exact size (desk 13)
+- gelib exact leaves: 11 (one x4:=1); cap 7: 10. Value >= 11. Released out_of_time.
+
+## L-meta-42691: no circuit <= 15 for 8-input vertex cover (mask 200266944) + taps xor(x0,x4), xor(x4,x5) on covers
+- 16 edges listed in the log. tt_multi.py 8 E,x0|x4,x4|x5 S (MONO=1 MINMAX=1) for S=12,13,14: unfinished after 6 min (killed). Released missing_lemma.
