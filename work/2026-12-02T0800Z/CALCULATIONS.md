@@ -45,3 +45,14 @@ Template: least k with (exists FanInTwo, ReadsBack 12 circuit of size <= k repre
 
 ## L-meta-125345 (hard value, 122 pts): 6x6 table 7240516300, any NOTs, value_max 16
 - vscreen: K1=9 0, K1=10 0 roots; K1=11 37 roots 1291 nodes refuted; K1=12 (4 procs, 5 min) 49 roots 515785 nodes all refuted => value >= 13. Released out_of_time.
+
+## L-meta-124789 (hard value, 144 pts): one-NOT 6x6 table 5907931557, value_max 18
+- vscreen: K1=9 0, K1=10 0 roots; K1=11 37 roots 1773 nodes refuted; K1=12 (4 procs, 5 min) 49 roots 885556 nodes all refuted => value >= 13. Released out_of_time.
+
+## L-meta-25454 (hard prove, 227 pts): complement of an n x n monotone-s table costs <= s + 2n - 4 (n >= 3)
+- 19159/comp3.py on sweep3.log (exact monotone sizes of all 3x3 classes; all-false 0 gates, all-true 1 gate):
+  max of m(complement) - m(table) = 2 (tables 1, 10, 79, 84 and the all-false table): the n=3 case holds with equality.
+- No general argument; released missing_lemma.
+
+## L-meta-124155 (hard value, 153 pts): monotone 6x6 table 3109051746, value_max 19
+- Mirror NN=6 NT=0: K1=9, 10: 0 roots; K1=11: 1 root, 490 nodes; K1=12: 1 root, 78394 nodes, refuted => value >= 13. K1=13 killed after 10 min. Released out_of_time.

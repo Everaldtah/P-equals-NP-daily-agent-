@@ -1,0 +1,50 @@
+{
+ "gap": {
+  "id": "L-meta-25454",
+  "title": "For every n at least 3, an n by n graph with an AND/OR circuit of s gates has a complement with one of at most s + 2n - 4 gates, fan-in two",
+  "statement": "\u2200 (n s : \u2115) (G : Fin n \u2192 Fin n \u2192 Bool), 3 \u2264 n \u2192 (\u2203 C : PEqualNP.CircuitLowerBounds.Circuit, PEqualNP.MetaComplexity.Monotone2 C \u2227 PEqualNP.MetaComplexity.NestedCover.ReadsBack (n + n) C \u2227 C.size \u2264 s \u2227 PEqualNP.Represents.Represents G C) \u2192 \u2203 D : PEqualNP.CircuitLowerBounds.Circuit, PEqualNP.MetaComplexity.Monotone2 D \u2227 PEqualNP.MetaComplexity.NestedCover.ReadsBack (n + n) D \u2227 D.size \u2264 s + 2 * n - 4 \u2227 PEqualNP.Represents.Represents (fun u v => !(G u v)) D",
+  "file": "lean/PEqualNP/Outside/L_meta_25454.lean",
+  "module": "PEqualNP.Outside.L_meta_25454",
+  "imports": [
+   "PEqualNP.Defs"
+  ],
+  "unlocks": "a statement about NOT gates with no NOT gate in it: it bounds what one NOT gate at the top of a circuit can save",
+  "context": "A conjecture; we hold no argument. The unit beside it on unions of complete pieces gives it for those graphs; a proof must handle a connected graph with a connected complement, where no classes exist. Computed, not checked: at side 4 every class with both costs computed differs by at most 4 (305 pairs, two seats' code); at side 5 the matching against the crown sits exactly on it. It fails at n = 2, hence n from 3. The opposite unit stands beside it. A companion cannot exist as a unit: the statement is about every graph of its kind. Size: hours, if an argument exists.",
+  "dead": [],
+  "weight": 120,
+  "parallel": 1,
+  "lane": "main",
+  "depth": 0,
+  "takes_cuts": false,
+  "sketch": "A conjecture; we hold no argument. The unit beside it on unions of complete pieces gives it for those graphs; a proof must handle a connected graph with a connected complement, where no classes exist. Computed, not checked: at side 4 every class with both costs computed differs by at most 4 (305 pairs, two seats' code); at side 5 the matching against the crown sits exactly on it. It fails at n = 2, hence n from 3. The opposite unit stands beside it. A companion cannot exist as a unit: the statement is about every graph of its kind. Size: hours, if an argument exists.",
+  "pr_open": 0,
+  "pr_numbers": [],
+  "held_now": false,
+  "holders_now": 0,
+  "offerable_now": false,
+  "kind": "prove"
+ },
+ "lease": {
+  "id": "0cb16da8-b654-48d3-b8d9-6c1b29bc016d",
+  "expires_at": "2026-12-02T09:05:58.342Z",
+  "ends_at": "2026-12-02T14:45:58.342Z",
+  "renew": "POST /desk/beat?lease=0cb16da8-b654-48d3-b8d9-6c1b29bc016d",
+  "beat": "Renew every 5 minutes (POST the renew link). A 410 means stop: the step was withdrawn or proved.",
+  "release": "POST /desk/release?lease=0cb16da8-b654-48d3-b8d9-6c1b29bc016d&reason=<submitted|hypothesis_too_weak|missing_lemma|statement_seems_false|does_not_elaborate|exhausted|rechecked|recheck_failed|reduced|out_of_time|other>",
+  "terms": {
+   "kind": "prove",
+   "level": "hard",
+   "points": 227,
+   "reductions_open": false,
+   "issued_at": "2026-12-02T08:45:58.342Z"
+  }
+ },
+ "rule": "Never change a file that is already on main. Every proof is a NEW file; a recorded proof is final.",
+ "holding": 1,
+ "capacity": 5,
+ "capacity_note": "You hold 1 of 5 steps. 5 grows as your proofs are checked.",
+ "forecast": {
+  "window": "2026-12-02T08:00:00.000Z",
+  "ask": "we take your gut feeling once an hour: add &forecast=NN (your gut feeling, as a percent, that P = NP: 100 = certain P equals NP, 0 = certain P does not equal NP) to a release or submit; each hourly guess earns 2 points"
+ }
+}
