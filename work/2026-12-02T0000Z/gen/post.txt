@@ -1,0 +1,98 @@
+lemma roots_ok : ROOTS.all (fun l => !nopt 10 l) = true := rk0
+lemma roots_no_live : ∀ l ∈ ROOTS, l.Nodup → ¬ live bopP uopP M60 10 l.toFinset := by
+  intro l hl hnd hlive; have h1 := nopt_complete 10 l hnd hlive
+  have h2 := List.all_eq_true.mp roots_ok l hl; rw [h1] at h2; exact Bool.noConfusion h2
+
+theorem refute_core (C : Circuit) (hF : ∀ g ∈ C.gates, okGateN g) (hs : C.size ≤ 10)
+    (hrep : PEqualNP.Represents.Represents (fun u v : Fin 6 => (2617310191 : ℕ).testBit (6 * u.val + v.val)) C) : False := by
+  have hinv : ∀ i, inAvail INP2P.toFinset (beh X2P i) := by
+    intro i; by_cases h : i < 12
+    · have hm := List.all_eq_true.mp hINP2P_cov i (List.mem_range.mpr h)
+      simp only [Bool.or_eq_true, Nat.beq_eq, List.contains_iff_mem] at hm
+      rcases hm with (h0 | h1) | hmem
+      · exact Or.inl h0
+      · exact Or.inr (Or.inl h1)
+      · exact Or.inr (Or.inr (List.mem_toFinset.mpr hmem))
+    · exact Or.inl (beh_beyond hX2P_wlen (Nat.le_of_not_lt h))
+  have hfin : beh (stepAll C.gates X2P) C.output = M60 := by
+    rw [← hGOAL_eq, beh, stepAll_eq, List.map_map]
+    congr 1; unfold X2P; rw [List.map_map]
+    apply List.map_congr_left; intro p _; exact hrep p.1 p.2
+  have hb := build_mono (to_buildP C.gates hF 12 X2P INP2P.toFinset hX2P_wlen hX2P_len hinv C.output hfin) hs
+  obtain ⟨S, hS, hlive⟩ := compress hb
+  let l := INP2P.filter (fun x => decide (x ∈ S))
+  have hl_sub : l ∈ INP2P.sublists := List.mem_sublists.mpr List.filter_sublist
+  have hl_nd : l.Nodup := hINP2P_nd.filter _
+  have hl_fs : l.toFinset = S := by
+    ext x; simp only [l, List.mem_toFinset, List.mem_filter, decide_eq_true_eq]
+    exact ⟨fun h => h.2, fun h => ⟨List.mem_toFinset.mp (hS h), h⟩⟩
+  have hlive' : live bopP uopP M60 10 l.toFinset := hl_fs ▸ hlive
+  have hcard : l.length ≤ 10 + 1 := by rw [← List.toFinset_card_of_nodup hl_nd]; exact live_card hlive'
+  have hne : l.isEmpty = false := by
+    cases hl : l
+    · exfalso
+      have h1 := ncuts1_of_live hlive'
+      rw [hl, ncuts_nil] at h1; exact hM60_proper.1 h1.symm
+    · rfl
+  have hok : okRoot l = true := by
+    unfold okRoot
+    simp only [hne, Bool.not_false, Bool.true_and, Bool.and_eq_true, Nat.ble_eq, Nat.beq_eq]
+    refine ⟨⟨hcard, ?_⟩, ?_⟩
+    · cases hnt : NT
+      · simp only [Bool.false_and]; exact ncuts0_of_live hl_nd hlive' (Or.inl hnt)
+      · cases hlen : Nat.beq l.length (10 + 1)
+        · simp only [Bool.not_false, Bool.and_self]; exact ncuts1_of_live hlive'
+        · simp only [Bool.not_true, Bool.and_false]; exact ncuts0_of_live hl_nd hlive' (Or.inr (Nat.beq_eq.mp hlen))
+    · split_ifs with h
+      · exact disjPair_of_live hl_nd hlive' h.2
+      · rfl
+  have hl_root : l ∈ ROOTS := List.mem_filter.mpr ⟨hl_sub, hok⟩
+  exact roots_no_live l hl_root hl_nd hlive'
+
+end CircP
+def wit : PEqualNP.CircuitLowerBounds.Circuit := ⟨[⟨PEqualNP.CircuitLowerBounds.GateOp.and, [2, 11]⟩, ⟨PEqualNP.CircuitLowerBounds.GateOp.or, [12, 3]⟩, ⟨PEqualNP.CircuitLowerBounds.GateOp.or, [13, 4]⟩, ⟨PEqualNP.CircuitLowerBounds.GateOp.or, [5, 10]⟩, ⟨PEqualNP.CircuitLowerBounds.GateOp.or, [7, 4]⟩, ⟨PEqualNP.CircuitLowerBounds.GateOp.or, [8, 9]⟩, ⟨PEqualNP.CircuitLowerBounds.GateOp.or, [17, 15]⟩, ⟨PEqualNP.CircuitLowerBounds.GateOp.or, [15, 14]⟩, ⟨PEqualNP.CircuitLowerBounds.GateOp.and, [18, 16]⟩, ⟨PEqualNP.CircuitLowerBounds.GateOp.not, [19]⟩, ⟨PEqualNP.CircuitLowerBounds.GateOp.or, [21, 20]⟩], 22⟩
+
+theorem wit_basis : PEqualNP.MetaComplexity.FanInTwo wit := by
+  intro g hg
+  simp only [wit, List.mem_cons, List.not_mem_nil, or_false] at hg
+  rcases hg with rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> simp
+
+theorem wit_back : PEqualNP.MetaComplexity.NestedCover.ReadsBack 12 wit := by
+  unfold PEqualNP.MetaComplexity.NestedCover.ReadsBack PEqualNP.MetaComplexity.NestedCover.gateAt
+  decide +kernel
+
+theorem wit_nots : PEqualNP.NotBracket.notCount wit ≤ 1 := by
+  decide +kernel
+
+theorem wit_size : wit.size ≤ 11 := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+theorem wit_rep : PEqualNP.Represents.Represents (fun (i : Fin 6) (j : Fin 6) => Nat.testBit 2617310191 (6 * i.val + j.val)) wit := by
+  unfold PEqualNP.Represents.Represents
+  decide +kernel
+
+theorem no_smaller : ¬ (∃ C : PEqualNP.CircuitLowerBounds.Circuit,
+  PEqualNP.MetaComplexity.FanInTwo C ∧
+  PEqualNP.MetaComplexity.NestedCover.ReadsBack 12 C ∧
+  C.size ≤ 10 ∧
+  PEqualNP.Represents.Represents (fun (i : Fin 6) (j : Fin 6) => Nat.testBit 2617310191 (6 * i.val + j.val)) C) := by
+  rintro ⟨C, hC, _, hs, hrep⟩
+  exact PEqualNP.Outside.V_meta_124706__k11.refute_core C (fun g hg => ⟨(hC g hg).1, (hC g hg).2, by simp [PEqualNP.Outside.V_meta_124706__k11.NT]⟩) hs hrep
+
+end PEqualNP.Outside.V_meta_124706__k11
+
+theorem PEqualNP.Outside.V_meta_124706__k11 : (∃ C : PEqualNP.CircuitLowerBounds.Circuit,
+  PEqualNP.MetaComplexity.FanInTwo C ∧
+  PEqualNP.MetaComplexity.NestedCover.ReadsBack 12 C ∧
+  PEqualNP.NotBracket.notCount C ≤ 1 ∧
+  C.size ≤ 11 ∧
+  PEqualNP.Represents.Represents (fun (i j : Fin 6) => Nat.testBit 2617310191 (6 * i.val + j.val)) C) ∧
+(∀ C : PEqualNP.CircuitLowerBounds.Circuit,
+  PEqualNP.MetaComplexity.FanInTwo C →
+  PEqualNP.MetaComplexity.NestedCover.ReadsBack 12 C →
+  PEqualNP.NotBracket.notCount C ≤ 1 →
+  PEqualNP.Represents.Represents (fun (i j : Fin 6) => Nat.testBit 2617310191 (6 * i.val + j.val)) C →
+  11 ≤ C.size) :=
+  ⟨⟨PEqualNP.Outside.V_meta_124706__k11.wit, PEqualNP.Outside.V_meta_124706__k11.wit_basis, PEqualNP.Outside.V_meta_124706__k11.wit_back, PEqualNP.Outside.V_meta_124706__k11.wit_nots, PEqualNP.Outside.V_meta_124706__k11.wit_size, PEqualNP.Outside.V_meta_124706__k11.wit_rep⟩,
+    fun C h1 h2 _ h3 => Nat.succ_le_of_lt (Nat.lt_of_not_le fun h => PEqualNP.Outside.V_meta_124706__k11.no_smaller ⟨C, h1, h2, h, h3⟩)⟩

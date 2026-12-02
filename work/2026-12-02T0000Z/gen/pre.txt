@@ -1,0 +1,23 @@
+def INP2P : List ℕ := [bigNat_4,bigNat_5,bigNat_6,bigNat_7,bigNat_8,bigNat_9,bigNat_10,bigNat_11,bigNat_12,bigNat_13,bigNat_14,bigNat_15]
+def okRoot (l : List ℕ) : Bool :=
+  !l.isEmpty && Nat.ble l.length (10 + 1) &&
+    Nat.beq (ncuts (NT && !Nat.beq l.length (10 + 1)) l) M60 &&
+    (if NT && Nat.beq l.length 10 then disjPair l else true)
+def ROOTS : List (List ℕ) := INP2P.sublists.filter okRoot
+
+lemma hX2P_len : X2P.length = 2 * P := by decide +kernel
+lemma hX2P_wlen : ∀ w ∈ X2P, w.length = 12 := by decide +kernel
+lemma hINP2P_nd : INP2P.Nodup := by decide +kernel
+lemma hINP2P_cov : (List.range 12).all (fun i =>
+    let x := beh X2P i
+    Nat.beq x 0 || Nat.beq x M2 || INP2P.contains x) = true := by decide +kernel
+lemma hGOAL_eq : enc (rows2P.map (fun p => (2617310191 : ℕ).testBit (6 * p.1.val + p.2.val))) = M60 := by decide +kernel
+
+theorem all_step {α : Type} (l : List α) (p : α → Bool) (i m : ℕ) (h1 : ((l.drop i).take m).all p = true)
+    (h2 : (l.drop (i + m)).all p = true) : (l.drop i).all p = true := by
+  have h := List.take_append_drop m (l.drop i)
+  rw [← h, List.all_append, h1, List.drop_drop, h2]; rfl
+theorem all_nil_of {α : Type} (l : List α) (p : α → Bool) (h : l.isEmpty = true) : l.all p = true := by
+  cases l with
+  | nil => rfl
+  | cons a t => cases h
