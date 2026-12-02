@@ -41,7 +41,7 @@ date instead of appending forever.
   lane's remaining roots one per process with `vnrange.py T 12 <root> 1000`). Same table in one-NOT and any-NOT units:
   any-NOT >= 13 implies one-NOT >= 13. After ~35 tables with no value 12, consider releasing these at once.
 - 5x5 any-NOT value (L-meta-123864): NN=5 mirror, K1=10 tree 346k nodes, value >= 11: infeasible.
-- Run 20 outcome: 0 results; ~25 units taken, all released (value units above the certifiable bounds, lower bounds,
+- Run 20 outcome: 0 results; 33 units taken, all released (value units above the certifiable bounds, lower bounds,
   one L-clb-254 with imports missing on main -> does_not_elaborate). Desk said no prove/refute/search units were free.
 - Kill trap (exit 144) hit twice again: `pkill -f PATTERN` kills the tool's own shell because PATTERN is in its command line.
   Use `kill <pid>` from `ps aux | grep "[x]yz"` instead.

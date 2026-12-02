@@ -268,3 +268,5 @@
 - 2026-12-02 L-meta-125400 any-NOT 6x6 value 11566281994: value >= 13 (K1=11 15.5k nodes, K1=12 no circuit); released out_of_time
 - 2026-12-02 L-clb-254 clique lower bound combination: imports L115547 / L3476 missing on main; released does_not_elaborate
 - 2026-12-02 L-meta-125323 any-NOT 6x6 value 5907931557: value >= 13; released out_of_time
+- 2026-12-02 L-meta-124953 one-NOT 6x6 value 18086292963: K1=11 34k nodes, K1=12 12 roots no circuit (stopped); released out_of_time
+- 2026-12-02 L-meta-124935 one-NOT 6x6 value 16380445745: K1=11 29k nodes, K1=12 46 roots no circuit; released out_of_time (pause)

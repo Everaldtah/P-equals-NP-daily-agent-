@@ -114,6 +114,12 @@
 ## Summary of the run
 - 0 results. Units taken and released: 127472, 125406, 125302, 20580, 59560, 124219, 125148, 124964, 125459, 127837, 124819,
   125351, 124793, 125287, 129842, 125313, 124827, 125479, 125350, 124878, 124997, 124399, 124763, 123864, 127819, 127676,
-  129902, 42691, 125400, L-clb-254, 125323, 124953.
+  129902, 42691, 125400, L-clb-254, 125323, 124953, 124935.
 - New tools: tools/ge/ (gate elimination + LRAT leaves file writer, symmetry-broken synthesis with FAN1 constraints,
   merged-theorem databases), tools/v6/fullscreen.sh.
+
+## L-meta-124953: 6x6 one-NOT value, table 18086292963 (value_max 15)
+- vscreen.sh: K1=10 6 roots / 96 nodes, K1=11 44 roots / 34,449 nodes. vnrange.py 18086292963 12 {0..3} 4: stopped at 18:25Z after 12 roots, 2,483,632 nodes, no FOUND. Released out_of_time.
+
+## L-meta-124935: 6x6 one-NOT value, table 16380445745 (value_max 16)
+- vscreen.sh: K1=10 6 roots / 67 nodes, K1=11 44 roots / 28,737 nodes. vnrange.py 16380445745 12 {0..3} 4 (timeout 420 s): 46 roots, 2,559,215 nodes, no FOUND. Released out_of_time at 18:33Z (pause).
