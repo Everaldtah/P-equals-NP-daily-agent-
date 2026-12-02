@@ -1,0 +1,74 @@
+#!/usr/bin/env python3
+# Exact synthesis: fan-in-2 AND/OR/NOT circuit with exactly S gates for an n-input table T (output = last gate),
+# symmetry broken: every gate used, NOT never reads a NOT, no gate reads the same wire twice, adjacent independent
+# gates in increasing choice order. Prints "SAT and a b;or a b;not a;..." (gefile.py format) or UNSAT.
+# Usage: python3 synth.py n T S [solver]
+import sys
+from pysat.solvers import Solver
+n = int(sys.argv[1]); T = int(sys.argv[2], 0); S = int(sys.argv[3]); SOLV = sys.argv[4] if len(sys.argv) > 4 else 'cadical153'
+P = 1 << n
+cnt = [0]
+def nv(): cnt[0] += 1; return cnt[0]
+cl = []
+val = {(n + g, k): nv() for g in range(S) for k in range(P)}
+def V(w, k): return bool((k >> w) & 1) if w < n else val[w, k]
+choices = {}; sel = {}
+for g in range(S):
+    w = n + g; ch = []
+    for a in range(w):
+        for b in range(a + 1, w):
+            ch += [('and', a, b), ('or', a, b)]
+        ch.append(('not', a, a))
+    choices[g] = ch
+    for c in ch: sel[g, c] = nv()
+    lits = [sel[g, c] for c in ch]
+    cl.append(lits)
+    for i in range(len(lits)):
+        for j in range(i): cl.append([-lits[i], -lits[j]])
+    for c in ch:
+        s = sel[g, c]; op, a, b = c
+        for k in range(P):
+            o = val[w, k]; va = V(a, k); vb = V(b, k)
+            for x in (0, 1):
+                if isinstance(va, bool) and va != bool(x): continue
+                for y in (0, 1):
+                    if isinstance(vb, bool) and vb != bool(y): continue
+                    if op == 'not' and x != y: continue
+                    r = (x & y) if op == 'and' else (x | y) if op == 'or' else 1 - x
+                    cc = [-s]
+                    if not isinstance(va, bool): cc.append(-va if x else va)
+                    if op != 'not' and not isinstance(vb, bool): cc.append(-vb if y else vb)
+                    cc.append(o if r else -o); cl.append(cc)
+isnot = {g: nv() for g in range(S)}
+for g in range(S):
+    nots = [sel[g, c] for c in choices[g] if c[0] == 'not']
+    cl.append([-isnot[g]] + nots)
+    for s in nots: cl.append([isnot[g], -s])
+# NOT never reads a NOT gate
+for g in range(S):
+    for c in choices[g]:
+        if c[0] == 'not' and c[1] >= n: cl.append([-sel[g, c], -isnot[c[1] - n]])
+# every non-output gate is read by a later gate
+for g in range(S - 1):
+    w = n + g
+    cl.append([sel[h, c] for h in range(g + 1, S) for c in choices[h] if w in (c[1], c[2])])
+# output
+for k in range(P): cl.append([val[n + S - 1, k]] if (T >> k) & 1 else [-val[n + S - 1, k]])
+# no two gates compute the same: skip (costly). adjacent independent gates ordered
+for g in range(S - 1):
+    w = n + g; idx = {c: i for i, c in enumerate(choices[g])}
+    for c2 in choices[g + 1]:
+        if w in (c2[1], c2[2]): continue
+        i2 = idx[c2]
+        for c in choices[g][i2 + 1:]:
+            cl.append([-sel[g, c], -sel[g + 1, c2]])
+with Solver(name=SOLV, bootstrap_with=cl) as sv:
+    if sv.solve():
+        m = set(l for l in sv.get_model() if l > 0)
+        res = []
+        for g in range(S):
+            c = next(c for c in choices[g] if sel[g, c] in m)
+            res.append(f'not {c[1]}' if c[0] == 'not' else f'{c[0]} {c[1]} {c[2]}')
+        print('SAT ' + ';'.join(res))
+    else:
+        print('UNSAT')
