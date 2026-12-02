@@ -15,3 +15,33 @@ one-a-side table bit (6i+j) of 19989399696) and (every such circuit has size >= 
   [or 0 4, or 1 5, or 2 6, or 8 10, and 8 10, or 3 12, or 7 13, and 9 14, or 9 14, and 11 16, or 15 17] (19159/neq4_m11.log, ~7 min);
   mirror vnrange NN=4 NT=0: K1=8 457 nodes, K1=9 73877 nodes, K1=10 3327117 nodes, all refuted => monotone exactly 11. Gap 3 < 4.
 - Released missing_lemma 08:18Z.
+- (124975) 12-gate SAT runs killed unfinished after 17 min. Memory test: lean single-threaded (96% CPU), RSS capped at
+  6.5 GB (no swap used: mapped oleans), still building after 15 min. Released out_of_time 08:22Z.
+
+## L-meta-124603 (hard value, 101 pts): one-NOT 6x6 table 179383364, value_max 14
+- Mirror vnrange.py NN=6 T K 0 1: K1=9: 0 roots. K1=10: 1 root, 442 nodes. K1=11: 38 roots, 49223 nodes, all refuted => value >= 12.
+- K1=12 run started 08:17Z, killed at 08:22Z (roots 0-15 refuted, 13k-37k nodes each). Released out_of_time.
+
+## L-meta-124811 (hard value, 150 pts): one-NOT 6x6 table 6661853679, value_max 16
+- Mirror NN=6: K1=9 0 roots; K1=10 2 roots, 92 nodes; K1=11 39 roots, 48978 nodes, all refuted => value >= 12. Released out_of_time.
+
+## L-meta-59560 (solid refute, 37 pts): one NOT shortens edge detection, 8 vertices 19 edges
+- No calculation: needs a monotone lower-bound certificate. Released missing_lemma.
+
+## L-meta-125262 (hard value, 111 pts): 6x6 table 1876247781, AND/OR/NOT (any number of NOTs), value_max 16
+Template: least k with (exists FanInTwo, ReadsBack 12 circuit of size <= k representing table) and (every such has size >= k).
+- Mirror vnrange.py NN=6 (NT=1 = NOT allowed at every gate): K1=9: 0 roots. K1=10: 0 roots. K1=11: 37 roots, 1371 nodes, all refuted => value >= 12.
+- K1=12 search (3 processes, s12_*.log) and promise_sat rep 6 6 T 12 (SYM=1) started 08:24Z.
+- New tool tools/v6/v6file_free.py: v6file.py + final theorem without notCount, wit_nots dropped (format of merged V_meta_123577__k10).
+- Test file 125262/test12.lean (plan11 = 3 decls, dummy witness) building to check the lower-bound part.
+- test12.lean (lower bound K1=11 with a dummy witness): lake env lean 1:52 wall, max RSS 8.8 GB (incl. mapped oleans); only error = wit_rep (dummy witness), so v6file_free.py output is right.
+- K1=12 (s12_*.log, 4 min): 49 roots, 704665 nodes, all refuted => value >= 13. Kernel file at K1=12 far too big. Released out_of_time.
+
+## L-meta-125299 (hard value, 141 pts): 6x6 table 4433861375, any NOTs, value_max 15
+- tools/v6/vscreen.sh: K1=9 0, K1=10 0 roots; K1=11 38 roots 1030 nodes refuted. K1=12 (4 procs, 4.5 min): 49 roots, 596058 nodes, all refuted => value >= 13. Released out_of_time.
+
+## L-meta-125372 (hard value, 150 pts): 6x6 table 8882701836, any NOTs, value_max 15
+- vscreen: K1=9 0; K1=10 1 root, 214 nodes; K1=11 38 roots, 46063 nodes, all refuted => value >= 12. Released out_of_time.
+
+## L-meta-125345 (hard value, 122 pts): 6x6 table 7240516300, any NOTs, value_max 16
+- vscreen: K1=9 0, K1=10 0 roots; K1=11 37 roots 1291 nodes refuted; K1=12 (4 procs, 5 min) 49 roots 515785 nodes all refuted => value >= 13. Released out_of_time.

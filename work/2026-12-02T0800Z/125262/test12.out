@@ -1,0 +1,30 @@
+/home/runner/work/P-equals-NP-daily-agent-/P-equals-NP-daily-agent-/work/2026-12-02T0800Z/125262/test12.lean:1828:2: error: Tactic `decide` proved that the proposition
+  ∀ (u v : Fin 6), wit.eval (Represents.oneEach u v) = (fun i j => Nat.testBit 1876247781 (6 * ↑i + ↑j)) u v
+is false
+/home/runner/work/P-equals-NP-daily-agent-/P-equals-NP-daily-agent-/work/2026-12-02T0800Z/125262/test12.lean:1840:8: warning: The declaration 'PEqualNP.Outside.V_meta_125262__k12' contains '__', which does not follow the mathlib naming conventions. Consider using single underscores instead.
+
+Note: This linter can be disabled with `set_option linter.style.nameCheck false`
+Command exited with non-zero status 1
+	Command being timed: "lake env lean /home/runner/work/P-equals-NP-daily-agent-/P-equals-NP-daily-agent-/work/2026-12-02T0800Z/125262/test12.lean"
+	User time (seconds): 87.43
+	System time (seconds): 3.50
+	Percent of CPU this job got: 81%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:51.74
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 8798336
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 78
+	Minor (reclaiming a frame) page faults: 259195
+	Voluntary context switches: 26625
+	Involuntary context switches: 27067
+	Swaps: 0
+	File system inputs: 55176
+	File system outputs: 8
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 1

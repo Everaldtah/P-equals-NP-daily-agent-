@@ -1,0 +1,7 @@
+set_option maxRecDepth 100000 in set_option maxHeartbeats 0 in
+theorem rk0_0 : ((ROOTS.drop 0).take 37).all (fun l => !nopt 11 l) = true := by decide +kernel
+set_option maxRecDepth 100000 in set_option maxHeartbeats 0 in
+theorem rk0_end : (ROOTS.drop 37).isEmpty = true := by decide +kernel
+set_option maxRecDepth 100000 in
+theorem rk0 : ROOTS.all (fun l => !nopt 11 l) = true :=
+  (all_step ROOTS (fun l => !nopt 11 l) 0 37 rk0_0 (all_nil_of (ROOTS.drop 37) (fun l => !nopt 11 l) rk0_end))
