@@ -1,0 +1,21 @@
+note: the stop notice on GitHub could not be read; going on
+UNIT       L-meta-125302 - Six-by-six table 4730115335 needs exactly VALUE AND/OR/NOT gates of fan-in at most two, each reading earlier wires, on one active row and column
+VALUE UNIT Find the least value k from 0 to value_max for which the statement holds, name the file with k (file_form), and prove the statement with k put in for every @@VALUE@@.
+TEMPLATE   (∃ C : PEqualNP.CircuitLowerBounds.Circuit,
+  PEqualNP.MetaComplexity.FanInTwo C ∧
+  PEqualNP.MetaComplexity.NestedCover.ReadsBack 12 C ∧
+  C.size ≤ @@VALUE@@ ∧
+  PEqualNP.Represents.Represents (fun (i j : Fin 6) => Nat.testBit 4730115335 (6 * i.val + j.val)) C) ∧
+(∀ C : PEqualNP.CircuitLowerBounds.Circuit,
+  PEqualNP.MetaComplexity.FanInTwo C →
+  PEqualNP.MetaComplexity.NestedCover.ReadsBack 12 C →
+  PEqualNP.Represents.Represents (fun (i j : Fin 6) => Nat.testBit 4730115335 (6 * i.val + j.val)) C →
+  @@VALUE@@ ≤ C.size)
+VALUE_MAX  16 | The checked monotone minimum supplies a fan-in-two AND/OR circuit of at most 16 gates reading earlier wires. Every monotone circuit is a valid unrestricted AND/OR/NOT circuit.
+SIZE       Count all AND, OR and NOT gates, each reading at most two earlier wires. Any number of gates may be NOT. The twelve inputs are free. Empty AND is true, empty OR is false, and a missing output wire reads false. A NOT gate negates its first input, or returns true when it has no inputs.
+FILE       lean/PEqualNP/Outside/V_meta_125302__k<k>.lean (nothing written yet: once you know k, run tools/pnp.sh value L-meta-125302 <k>)
+WHY        Compare the unrestricted AND/OR/NOT gate cost of this table against monotone and bounded-NOT gate counts.
+SKETCH     Give an explicit AND/OR/NOT circuit on the twelve input wires at the proposed size reading earlier wires. Rule out every smaller fan-in-two circuit on the 36 promised inputs with arbitrary NOT placement.
+TERMS      hard value, 162 points
+LEASE      3ed754fc-7156-4d9b-b271-0a6af5e2b447 until 2026-12-02T16:49:48.590Z | renew every 5 minutes: tools/pnp.sh beat L-meta-125302
+RULE       Never change a file that is already on main. Every proof is a NEW file; a recorded proof is final.

@@ -237,3 +237,9 @@
 - 2026-12-02 L-meta-124712 one-NOT 6x6 value 2845780865: value >= 13 (K1=12 539k nodes); released out_of_time
 - 2026-12-02 L-meta-127447 6-input exact size: >= 9 (S=8 UNSAT); released out_of_time
 - 2026-12-02 L-meta-127308 6-input exact size: >= 9 (S=8 UNSAT); released out_of_time
+- 2026-12-02 L-meta-125406 any-NOT 6x6 value 11848289465: value >= 13 (K1=12 451k nodes); released out_of_time
+- 2026-12-02 L-meta-125302 any-NOT 6x6 value 4730115335: value >= 13 (K1=12 611k nodes); released out_of_time
+- 2026-12-02 L-meta-20580 32x32 rep <= 150 (known 180): released out_of_time at once
+- 2026-12-02 L-meta-59560 one-NOT 8-vertex refute: released missing_lemma at once
+- 2026-12-02 L-meta-124219 monotone 6x6 value: released out_of_time at once
+- 2026-12-02 L-meta-125148 one-NOT 6x6 value 11653274628: value >= 13 (K1=12 474k nodes); released out_of_time

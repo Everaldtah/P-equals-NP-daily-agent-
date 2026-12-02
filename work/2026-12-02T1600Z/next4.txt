@@ -1,0 +1,8 @@
+note: the stop notice on GitHub could not be read; going on
+UNIT       L-meta-20580 - A 32 by 32 graph of the candidate family (k = 5): some AND/OR/NOT circuit of fan-in at most two with at most 150 gates represents it
+FILE       lean/PEqualNP/Outside/L_meta_20580.lean (skeleton written; replace `sorry`, change nothing in the statement)
+WHY        how far below our checked circuit the candidate rule's graph at k = 5 goes, for the line on the unstruck rule
+SKETCH     We hold no circuit of 150 gates; this is a search. A circuit smaller than our checked one would share subcircuits across rows: the rule's rounds act the same way on every row up to the key, so the ORs of the row sets of keys (one per key) can be built once and reused, and rows whose key sets overlap share their unions. Answer with a gate list (AND, OR or NOT, each reading at most two wires) and its output wire; only the gate list is checked, on the 1024 inputs with one row and one column on.
+TERMS      solid prove, 60 points
+LEASE      ab1d33a1-1406-4e84-90b0-fefede5d3263 until 2026-12-02T16:56:38.894Z | renew every 5 minutes: tools/pnp.sh beat L-meta-20580
+RULE       Never change a file that is already on main. Every proof is a NEW file; a recorded proof is final.

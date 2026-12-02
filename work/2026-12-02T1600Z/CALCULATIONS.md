@@ -13,3 +13,16 @@
   at s=6: 98,888 hints.
 - Merged value theorems (tools/ge/vdb.txt, 7820 entries): no input permutation of f or of its 12 restrictions matches.
 - Exact size: tt_multi.py 6 T S for S=9..12 (4 processes), S=11,12 killed after ~8 min; tools/ge/synth.py (symmetry broken) S=9,10 started 16:18Z.
+
+## L-meta-125406: 6x6 any-NOT value, table 11848289465 (value_max 16)
+- vscreen.sh (NT=1): K1=9 0 nodes, K1=10 0 nodes, K1=11 37 roots / 1,249 nodes, no FOUND.
+- vnrange.py 11848289465 12 {0,1} 2 (NN=6 NT=1): 49 roots, 450,893 nodes, no FOUND (about 5 min). Value >= 13. Released out_of_time.
+
+## L-meta-125302: 6x6 any-NOT value, table 4730115335 (value_max 16)
+- vscreen.sh (NT=1): K1=9 0, K1=10 0, K1=11 37 roots / 1,362 nodes, no FOUND.
+- vnrange.py 4730115335 12 {0,1} 2: 49 roots, 611,405 nodes, no FOUND (6 min). Value >= 13. Released out_of_time.
+
+## L-meta-125148: 6x6 one-NOT value, table 11653274628 (value_max 16)
+- vscreen.sh (NT=1): K1=9 0, K1=10 0, K1=11 37 roots / 1,231 nodes, no FOUND.
+- vnrange.py 11653274628 12 {0,1} 2: 49 roots, 473,579 nodes, no FOUND (3 min). Value >= 13. Released out_of_time.
+## L-meta-20580 (32x32 <= 150), L-meta-59560 (one-NOT 8-vertex refute), L-meta-124219 (monotone 6x6 value): released at once, no calculation.
