@@ -11,8 +11,8 @@ def pairs_for(T):
     far=[(a,b) for a in ones for b in zeros if not(a[0]==b[0] or a[1]==b[1])]
     return near+far
 def enc(bits): return sum(b<<i for i,b in enumerate(bits))
-def consts(T):
-    pr=pairs_for(T); P=len(pr)
+def consts(T,pr=None):
+    pr=pr if pr is not None else pairs_for(T); P=len(pr)
     rows=[a for a,b in pr]+[b for a,b in pr]
     def inp(i):  # wire i: 0-5 row u, 6-11 col v
         return [int(p[0]==i) if i<NN else int(p[1]==i-NN) for p in rows]

@@ -61,3 +61,18 @@ Table rows: 110000 / 111000 / 110101 / 000111 / 110110 / 100100.
 - rows 101111 / 010011 / 110001 / 010010 / 001010 / 001100.
 - Mirror search NT=0 (gen/vnrange.py): K1=11: 534 nodes refuted; K1=12: 47856 nodes refuted (~90x per level).
   Released out_of_time 00:59Z (same reason as 124347).
+- L-clb-146: promise_sat S=12 and S=11 (JOINT) both unfinished after 21 min. Released missing_lemma 01:11Z (a lower bound; no generator).
+
+## L-meta-124144 (hard value): monotone 6x6 table 2633643143, value_max 20
+- Mirror NT=0: K1=11 446 nodes, K1=12 79885 nodes, both refuted (value >= 13, tree grows ~180x per level). Released out_of_time 01:12Z.
+- L-lib-6705 (low 2437780107 high 2108459375, <= 15): K=15 UNSAT; released statement_seems_false 01:12Z.
+
+## L-meta-124607 (hard value): one-NOT 6x6 table 281618028 (rows 001101/100110/010010/010011/000010/000000), value_max 14
+- Mirror (gen/vnrange.py, NN=6, any NOTs): K1=10: 1 root, 529 nodes, refuted. K1=11: 38 roots, 99063 nodes (root 36: 95934), all refuted
+  => no circuit <= 11. K1=12: 49 roots; 47 refuted (root 48 alone 828295 nodes), roots 42 and 46 still running at 01:16Z.
+
+## L-meta-124991 (hard value): one-NOT 6x6 table 11172692135 (rows 111001/010000/001110/001111/100110/010100), value_max 16
+- Mirror: K1=10: 0 roots (refuted trivially). K1=11: 37 roots, 1479 nodes, all refuted. K1=12: 49 roots, 521441 nodes, all refuted.
+  => value >= 13; a kernel proof at K1=12 replays ~521k nodes (about 30-50 min): over the check limit. Released out_of_time 01:16Z.
+- Planner test: gen/v6plan.py (budget 1500 nodes per decl, expand_refute splits) on the sibling table: file builds, 6:00 wall
+  under heavy CPU load, RSS 5.25 GB.

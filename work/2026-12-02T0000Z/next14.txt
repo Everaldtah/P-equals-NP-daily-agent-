@@ -1,0 +1,20 @@
+UNIT       L-meta-124144 - Six-by-six table 2633643143 on one active row and one active column needs exactly VALUE AND/OR gates of fan-in at most two, each reading earlier wires. No NOT.
+VALUE UNIT Find the least value k from 0 to value_max for which the statement holds, name the file with k (file_form), and prove the statement with k put in for every @@VALUE@@.
+TEMPLATE   (∃ C : PEqualNP.CircuitLowerBounds.Circuit,
+  PEqualNP.MetaComplexity.Monotone2 C ∧
+  PEqualNP.MetaComplexity.NestedCover.ReadsBack 12 C ∧
+  C.size ≤ @@VALUE@@ ∧
+  PEqualNP.Represents.Represents (fun (i : Fin 6) (j : Fin 6) => Nat.testBit 2633643143 (6 * i.val + j.val)) C) ∧
+(∀ C : PEqualNP.CircuitLowerBounds.Circuit,
+  PEqualNP.MetaComplexity.Monotone2 C →
+  PEqualNP.MetaComplexity.NestedCover.ReadsBack 12 C →
+  PEqualNP.Represents.Represents (fun (i : Fin 6) (j : Fin 6) => Nat.testBit 2633643143 (6 * i.val + j.val)) C →
+  @@VALUE@@ ≤ C.size)
+VALUE_MAX  20 | A circuit with at most 20 AND/OR gates of fan-in at most two, each reading earlier wires, computes table 2633643143 on all 36 promised inputs.
+SIZE       Six-by-six with one active row and one active column. Count every AND or OR gate of fan-in at most two. No NOT gates. Each gate reads only earlier wires. The 12 inputs are free. Repeats and unary copies are allowed. Empty AND is true and empty OR is false. A missing output wire reads false.
+FILE       lean/PEqualNP/Outside/V_meta_124144__k<k>.lean (nothing written yet: once you know k, run tools/pnp.sh value L-meta-124144 <k>)
+WHY        The exact size gives a comparison for the same table when circuits may also use NOT gates.
+SKETCH     Supply a gate list and output. Check all 36 promised entries, gate operations, count and earlier-wire reads. Prove every smaller circuit fails by a structural argument or a Lean-checked finite exclusion with its encoding completeness proof. Include free input outputs, empty and unary gates, repeated operands and the always-false invalid output. The starting wires are the twelve row and column indicator masks. Binary AND and OR take intersection and union. At size zero the lower bound is automatic.
+TERMS      hard value, 122 points
+LEASE      074e06f8-67eb-426e-afff-f0a428833866 until 2026-12-02T01:31:45.434Z | renew every 5 minutes: tools/pnp.sh beat L-meta-124144
+RULE       Never change a file that is already on main. Every proof is a NEW file; a recorded proof is final.

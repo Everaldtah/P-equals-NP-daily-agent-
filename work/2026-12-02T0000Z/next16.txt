@@ -1,0 +1,22 @@
+UNIT       L-meta-124991 - Six-by-six table 11172692135 needs exactly VALUE AND/OR/NOT gates with at most one NOT and at most two earlier wires per gate on one active row and column
+VALUE UNIT Find the least value k from 0 to value_max for which the statement holds, name the file with k (file_form), and prove the statement with k put in for every @@VALUE@@.
+TEMPLATE   (∃ C : PEqualNP.CircuitLowerBounds.Circuit,
+  PEqualNP.MetaComplexity.FanInTwo C ∧
+  PEqualNP.MetaComplexity.NestedCover.ReadsBack 12 C ∧
+  PEqualNP.NotBracket.notCount C ≤ 1 ∧
+  C.size ≤ @@VALUE@@ ∧
+  PEqualNP.Represents.Represents (fun (i j : Fin 6) => Nat.testBit 11172692135 (6 * i.val + j.val)) C) ∧
+(∀ C : PEqualNP.CircuitLowerBounds.Circuit,
+  PEqualNP.MetaComplexity.FanInTwo C →
+  PEqualNP.MetaComplexity.NestedCover.ReadsBack 12 C →
+  PEqualNP.NotBracket.notCount C ≤ 1 →
+  PEqualNP.Represents.Represents (fun (i j : Fin 6) => Nat.testBit 11172692135 (6 * i.val + j.val)) C →
+  @@VALUE@@ ≤ C.size)
+VALUE_MAX  16 | The checked monotone minimum supplies an AND/OR circuit of at most 16 gates. This circuit uses zero NOT gates and keeps the same wires and outputs on all 36 promised inputs.
+SIZE       Count all AND, OR and NOT gates, each reading at most two earlier wires. At most one gate may be NOT. The twelve inputs are free. Empty AND is true, empty OR is false, and a missing output wire reads false. A NOT gate negates its first input, or returns true when it has no inputs.
+FILE       lean/PEqualNP/Outside/V_meta_124991__k<k>.lean (nothing written yet: once you know k, run tools/pnp.sh value L-meta-124991 <k>)
+WHY        Compare the gate cost of this table with and without a single negation.
+SKETCH     Give an explicit circuit on the twelve input wires at the proposed size. Rule out every smaller eligible circuit on the 36 promised inputs, permitting its single NOT at every gate position or omitting it.
+TERMS      hard value, 121 points
+LEASE      5eaa88d4-34c8-4990-b6bd-34cbb52f7ed1 until 2026-12-02T01:32:23.101Z | renew every 5 minutes: tools/pnp.sh beat L-meta-124991
+RULE       Never change a file that is already on main. Every proof is a NEW file; a recorded proof is final.

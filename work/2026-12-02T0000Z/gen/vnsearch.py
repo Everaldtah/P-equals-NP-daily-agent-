@@ -4,8 +4,8 @@ sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from vngen import consts
 sys.setrecursionlimit(100000)
 class S:
-    def __init__(s,T,NT=True):
-        s.P,rows,bn=consts(T); P=s.P
+    def __init__(s,T,NT=True,pairs=None):
+        s.P,rows,bn=consts(T,pairs); P=s.P
         s.M60,s.P60,s.M2,s.NGOAL=bn[:4]; s.INP=bn[4:]; s.NT=NT
         s.cnt=0
     def nsep(s,d,x):
