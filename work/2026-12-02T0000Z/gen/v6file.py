@@ -39,7 +39,7 @@ else:
         e='(all_step ROOTS %s %d %d %s %s)'%(f,s0,c,nm,e)
     rk+='set_option maxRecDepth 100000 in\ntheorem rk0 : ROOTS.all %s = true :=\n  %s\n'%(f,e)
 # post
-post=post.replace('nopt 10','nopt %d'%K1).replace('M60 10 l','M60 %d l'%K1).replace('C.size ≤ 10','C.size ≤ %d'%K1)
+post=post.replace('nopt 10','nopt %d'%K1).replace('nopt_complete 10 ','nopt_complete %d '%K1).replace('M60 10 l','M60 %d l'%K1).replace('C.size ≤ 10','C.size ≤ %d'%K1)
 post=post.replace('≤ 10 + 1','≤ %d + 1'%K1).replace('(10 + 1)','(%d + 1)'%K1)
 post=post.replace('wit.size ≤ 11','wit.size ≤ %d'%k).replace('C.size ≤ 11','C.size ≤ %d'%k).replace('11 ≤ C.size','%d ≤ C.size'%k)
 post=post.replace('V_meta_124706__k11',name).replace('2617310191',str(T))

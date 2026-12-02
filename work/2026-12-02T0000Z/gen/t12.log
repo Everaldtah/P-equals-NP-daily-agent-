@@ -1,0 +1,81 @@
+type checking took 187s
+/home/runner/work/P-equals-NP-daily-agent-/P-equals-NP-daily-agent-/work/2026-12-02T0000Z/gen/t12.lean:1838:58: error: Application type mismatch: The argument
+  hlive
+has type
+  live bopP uopP M60 11 l.toFinset
+but is expected to have type
+  live bopP uopP M60 10 l.toFinset
+in the application
+  nopt_complete 10 l hnd hlive
+/home/runner/work/P-equals-NP-daily-agent-/P-equals-NP-daily-agent-/work/2026-12-02T0000Z/gen/t12.lean:1839:52: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  nopt 10 l
+in the target expression
+  (!nopt 11 l) = true
+
+l : List ℕ
+hl : l ∈ ROOTS
+hnd : l.Nodup
+hlive : live bopP uopP M60 11 l.toFinset
+h1 : nopt 10 l = true
+h2 : (!nopt 11 l) = true
+⊢ False
+/home/runner/work/P-equals-NP-daily-agent-/P-equals-NP-daily-agent-/work/2026-12-02T0000Z/gen/t12.lean:1864:60: error: Type mismatch
+  hlive
+has type
+  live bopP uopP M60 12 S
+but is expected to have type
+  live bopP uopP M60 11 S
+/home/runner/work/P-equals-NP-daily-agent-/P-equals-NP-daily-agent-/work/2026-12-02T0000Z/gen/t12.lean:1893:21: warning: Unused tactic linter: `<;>` can be replaced with `;`.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/home/runner/work/P-equals-NP-daily-agent-/P-equals-NP-daily-agent-/work/2026-12-02T0000Z/gen/t12.lean:1893:21: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/home/runner/work/P-equals-NP-daily-agent-/P-equals-NP-daily-agent-/work/2026-12-02T0000Z/gen/t12.lean:1908:2: error: Tactic `decide` proved that the proposition
+  ∀ (u v : Fin 6), wit.eval (Represents.oneEach u v) = (fun i j => Nat.testBit 1567445865 (6 * ↑i + ↑j)) u v
+is false
+/home/runner/work/P-equals-NP-daily-agent-/P-equals-NP-daily-agent-/work/2026-12-02T0000Z/gen/t12.lean:1933:128: error: Application type mismatch: The argument
+  h
+has type
+  C.size ≤ 11
+but is expected to have type
+  C.size ≤ 12
+in the application
+  And.intro h
+cumulative profiling times:
+	attribute application 0.0116ms
+	declTypeLinter 0.392ms
+	elaboration 0.552ms
+	fix level params 0.009ms
+	instantiate metavars 0.0138ms
+	let-to-have transformation 0.0111ms
+	process pre-definitions 0.27ms
+	share common exprs 0.0374ms
+	tactic execution 2.26ms
+	tacticAnalysis 0.392ms
+	type checking 187s
+	typeclass inference 0.329ms
+Command exited with non-zero status 1
+	Command being timed: "lake env lean /home/runner/work/P-equals-NP-daily-agent-/P-equals-NP-daily-agent-/work/2026-12-02T0000Z/gen/t12.lean"
+	User time (seconds): 205.00
+	System time (seconds): 4.80
+	Percent of CPU this job got: 102%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 3:25.32
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 10481772
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 502
+	Minor (reclaiming a frame) page faults: 501257
+	Voluntary context switches: 125426
+	Involuntary context switches: 18179
+	Swaps: 0
+	File system inputs: 130256
+	File system outputs: 8
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 1

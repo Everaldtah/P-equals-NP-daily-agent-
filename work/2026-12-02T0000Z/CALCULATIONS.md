@@ -12,3 +12,7 @@ Table (row i = x_i, column j = y_j, bit 6i+j):
   one decide per root (14 roots): 3:21, RSS 6.53 GB; the merged file (deeper chunks): 4:59, RSS 4.44 GB.
 - SAT (tools/promise_sat.py rep 6 6 1567445865 S, SYM=1): general S=10, 11 unfinished after 11 min (killed);
   S=12 general, mono 12/13/14 running.
+- gen/v6search.py: exact Python mirror of the file's kernel search (kidsL/nopt/ROOTS). Checked on the sibling table 2617310191,
+  K1=10: 14 roots (same as the merged file), root 6 expands to 55 children, its children 6 and 20 to 36 and 38 (same as rk1/rk2/rk3).
+- gen/v6value.py 1567445865 11: 39 roots, all False (32079 nodes, ~10 s): no circuit of <= 11 gates (any number of NOTs). Value >= 12.
+- 00:35Z SAT runs killed (the mirror search replaces them; mono 12/13/14 gave nothing in 20-28 min).
