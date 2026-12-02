@@ -68,3 +68,21 @@ Template: least k with (exists FanInTwo, ReadsBack 12 circuit of size <= k repre
 
 ## L-meta-125017 (hard value, 133 pts): one-NOT 6x6 table 16285185663, value_max 16
 - vscreen: K1=9, 10: 0 roots; K1=11 38 roots 1449 nodes refuted; K1=12 (4 procs, 5 min) 49 roots 836693 nodes all refuted => value >= 13. Released out_of_time.
+
+## L-meta-125296 (hard value, 135 pts): 6x6 table 4255413576, any NOTs, value_max 16
+- vscreen: K1=9, 10: 0 roots; K1=11 37 roots 1352 nodes refuted; K1=12 (3 procs, 5 min) 49 roots 610656 nodes all refuted => value >= 13. Released out_of_time.
+
+## L-meta-125295 (hard value, 133 pts): 6x6 table 4106408566, any NOTs, value_max 15
+- vscreen: K1=9, 10: 0 roots; K1=11 37 roots 1464 nodes refuted; K1=12 (3 procs, 2 min) 49 roots 468168 nodes all refuted => value >= 13. Released out_of_time.
+
+## L-meta-127154 (hard value, 123 pts): exact circuit size of 6-input function 6872436953579389166, value_max 13
+- tt_multi.py 6 T 9 / 10 / 11 (AND/OR/NOT, cadical153): all unfinished after 4 min, killed. Released out_of_time.
+
+## L-meta-127207 (hard value, 112 pts): exact circuit size of 6-input function 17279748776509033472 (0xefcdfff5cfcfcc00), value_max 13
+- tt_multi.py 6 T S (AND/OR/NOT): S=7 UNSAT (10 s), S=8 UNSAT (about 1 min) => value >= 9. S=9, 10 started 09:58/10:00.
+- Merged 6-input value files (e.g. V_meta_100071__k9, 57 KB) prove the lower bound by gate elimination (size_ge_add_one/two_of_restrict
+  over restrictions down to 3 inputs) plus a tiny LRAT (LinkN2) at the bottom; no generator here.
+
+## L-meta-125147 (hard value, 131 pts): one-NOT 6x6 table 11496367374, value_max 16
+- vscreen: K1=9 0; K1=10 6 roots 64 nodes; K1=11 44 roots 26627 nodes refuted => value >= 12. v6plan T 11 1500: 47 decls.
+- K1=12: vnrange T 12 st 4 (st=0..3) + st 20/24/28 step 12 for the tail: 56 roots, 7281421 nodes, all refuted (heavy 9-wire roots 0.8-1.3M nodes, 5-12 min each) => value >= 13. Released out_of_time.
