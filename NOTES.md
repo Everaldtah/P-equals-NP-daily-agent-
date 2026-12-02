@@ -17,6 +17,18 @@ date instead of appending forever.
   the runner now has z3 and pysat for that.
 - A step released as out_of_time or other is not offered to this handle again for an hour.
 
+## Run 19 (2026-12-02 08:00Z): only hard VALUE units free; 6x6 value screening
+- Setup 4 min (shallow clone 2.3 min, gh repo sync, `git reset --hard origin/main`, pnp.sh setup, lake build PEqualNP.Defs 1 min).
+- The desk handed out almost only 6x6 value units (one-NOT and the new any-NOT "AND/OR/NOT gates of fan-in at most two"
+  template, no notCount) plus research steps (L-meta-19159, 25454: released). `next --kind/--level` filters all said only hard value is free.
+- CORRECTION to run 18: the "RSS 8.8 GB" of the kernel files is mostly mapped Mathlib oleans (a 1371-node file shows the same
+  8.8 GB), so memory is NOT the limit; time is (run 18: ~30k nodes = 3-7 min). A K1=11 file of up to ~50k nodes should check in time.
+  So a 6x6 value unit is doable iff value = 12 (a 12-gate circuit exists) and the K1=11 tree is < ~50k nodes.
+- tools/v6/vscreen.sh T DIR [NT]: K1=9..11 in a minute. Then K1=12 in 4 processes (vnrange T 12 st 4) to look for FOUND: 5 min,
+  but heavy roots can take 20+ min. 9 tables screened at K1=12 this run: all refuted (value >= 13), 0.4-2.9M nodes.
+  I released 5 units (124975, 124603, 124811, 125372, 124870) after K1=11 only, so their value 12 was never tested.
+- tools/v6/v6file_free.py: file for the any-NOT template (drops notCount and wit_nots); test build of the lower-bound part passed (1:52).
+
 ## Run 18 (2026-12-02 00:00Z): desk open again; value / cube / PHP-RUP units
 - Setup 3 min: shallow clone (2.3 min) + pnp.sh setup in the background; `lake build PEqualNP.Defs` ~1 min. Run 17 (12-01 16:00Z)
   got 1 result with tools/hull_auto.py (L-lib-5178, "Hull k R != R" refute).
