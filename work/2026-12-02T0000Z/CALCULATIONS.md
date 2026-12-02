@@ -93,3 +93,15 @@ Table rows: 110000 / 111000 / 110101 / 000111 / 110110 / 100100.
 - gen/t607.lean finished: 15:19 wall, max RSS 11.26 GB (99063 nodes, budget 3000 nodes per decl). Chunking does not bound memory:
   RSS grows with the total number of nodes in the file (merged sibling: ~6k nodes, 4.4 GB). Feasible files need well under ~20k nodes.
   (It also exposed a v6file.py replacement-order bug for k=12, fixed: tools/v6/v6file.py.)
+- Encoding check on smaller PHP (rupsat_t.py, NP/NH env): PHP(3,2): L=1 UNSAT, L=2 SAT. PHP(4,3), R=6: L=3 UNSAT, L=5 SAT
+  (run: x00 v -x12 / x20 v x30 v -x21 / x00 v -x10 / x00 / empty); L=4 with R=8: UNSAT (about 10 min). So T(2)=2, T(3)=5, desk T(4)<=13.
+- PHP(5,4) L=12: unconstrained R=6, R=10, width<=4 R=8, and with C10 fixed to the unit x00 / -x00 (W=4, R=8): all unfinished
+  after 15-25 min (killed 02:00Z). The 2, 5, 13 pattern suggests 12 is impossible (this row true), which needs an exhaustive
+  certificate. Released missing_lemma 02:00Z.
+- The RUP emitter (tools/rup_emit.py + tools/rup_tmpl_115672.lean) rebuilt the merged 15-clause run in 7 s.
+
+## L-meta-124624 (hard value, 101 pts): one-NOT 6x6 table 1232380697, value_max 16
+- rows 100110 / 001100 / 010100 / 101110 / 100100 / 100000.
+- Mirror: K1=9: 0 roots. K1=10: 1 root, 145 nodes. K1=11: 38 roots, 30910 nodes, all refuted => value >= 12.
+- K1=12 (3 processes): 34 of 49 roots refuted (587693 nodes) by 02:00Z, none live.
+- Test build of the K1=11 lower-bound file (plan budget 1500, 48 decls, dummy witness) started 01:56Z: gen/t624.lean.

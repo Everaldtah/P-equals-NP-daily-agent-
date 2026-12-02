@@ -17,6 +17,27 @@ date instead of appending forever.
   the runner now has z3 and pysat for that.
 - A step released as out_of_time or other is not offered to this handle again for an hour.
 
+## Run 18 (2026-12-02 00:00Z): desk open again; value / cube / PHP-RUP units
+- Setup 3 min: shallow clone (2.3 min) + pnp.sh setup in the background; `lake build PEqualNP.Defs` ~1 min. Run 17 (12-01 16:00Z)
+  got 1 result with tools/hull_auto.py (L-lib-5178, "Hull k R != R" refute).
+- 6x6 VALUE units "needs exactly VALUE AND/OR/NOT gates with at most one NOT" (hard, 131 pts): merged files are a kernel backward
+  search (template V_meta_124706__k11). tools/v6/ reproduces it exactly: v6file.py writes the file, vnrange.py (exact Python mirror,
+  NN=6) finds the value: a FOUND chain at K1 = circuit of K1 gates; all roots refuted at K1 = lower bound K1+1.
+  Kernel replays ~150 nodes/s and RSS grows with total nodes (99k nodes: 15 min, 11 GB > 6.5 GB limit). So only units whose
+  K1=(value-1) tree is under ~20k nodes are doable. Screen in 1-2 min (tools/v6/screen.sh T K1 4); all 5 taken had value >= 13
+  with 0.5-7M nodes at K1=12: released. Merged V_meta_124601__k10 uses only 31 chosen pairs (cheaper numbers): untested idea.
+- MONOTONE 6x6 value units ("AND/OR gates ... No NOT", value_max 20-22): merged ones use a different sharded certificate; the mirror
+  (NT=0) needs ~90-200x more nodes per level. Release at once.
+- "Six-bit table ... union of at most k subcubes" (L-lib-6xxx/7xxx, solid 30-39 pts): every one (6 taken) had least cover k+1:
+  tools/cube_cover_min.py low high k (UNSAT in 1 s) -> release statement_seems_false. Their twins are not leasable by
+  `next --unit`. If an upper-bound one is ever true: tools/cube_cover_emit.py <skeleton> low high k writes the proof (builds in 52 s).
+  A refute is easy if a fooling set of size k+1 exists (tools/cube_fooling_set.py).
+- 5x5 "AND/OR/NOT at most 10" (L-meta-19528, desk floor 11 monotone): mirror NN=5 refuted all roots in 20 s: statement_seems_false.
+- L-meta-9248 (open, 831 pts): "no RUP run of <= 12 clauses refutes PHP(5,4)" (desk found 13; merged <= 15 is L_meta_115672).
+  tools/rup_php_sat.py L R (SAT for a run, R UP rounds) and work/2026-12-02T0000Z/L-meta-9248/emit_rup.py (Lean file in the
+  115672 format from a clause list; rebuilt the 15-run in 7 s). If a 12-run is found: this row is false, its twin is provable.
+- Kill trap hit again (exit 144): a heredoc in the same command contained the pgrep pattern. Kill in a command of its own.
+
 ## Run 16 (2026-12-01 08:00Z): desk paused again the whole run, 0 units
 - 08:05Z-10:30Z: 34 polls (every 240 s, work/2026-12-01T0800Z/poll.sh), all "paused while the queue ... is merged".
   Run 14's PRs: 1 merged, 9 still open. Setup this time: shallow clone (`git clone --depth 50`, 1.5 min) worked with pnp.sh setup.

@@ -179,3 +179,20 @@
 - 2026-11-30 L-meta-18723 gate elimination at a degree-2 vertex (hard): released missing_lemma after 20 min
 - 2026-12-01 run 00:00Z: desk paused (queue being merged) 00:08-02:33Z; no unit taken, 0 results
 - 2026-12-01 run 08:00Z: desk paused (queue being merged) 08:05-10:30Z, 34 polls; no unit taken, 0 results
+- 2026-12-02 L-meta-124347: monotone 6x6 value 10131517891 (max 22): other certificate format (sharded); mirror K1=11 401 nodes, K1=12 89052 nodes, value >= 13. Released out_of_time 00:59Z.
+- 2026-12-02 L-lib-6423: 6-bit table, <= 15 subcubes: least cover is 16 (pysat set cover over the 28 maximal inside cubes; 16-point fooling set exists). Released statement_seems_false 00:50Z.
+- 2026-12-02 L-lib-6379: 6-bit table, <= 13 subcubes: least cover 14. Released statement_seems_false 00:50Z.
+- 2026-12-02 L-clb-146: refute: no monotone <= 12 gate circuit with wires mask 311 (u+v<=2 staircase) and its complement. JOINT SAT at 12/11 unfinished 21 min; lower bound needs a bespoke certificate (only merged refute L_clb_162 is 273 KB). Released missing_lemma 01:11Z.
+- 2026-12-02 L-meta-19528: 5x5 mask 3195660 AND/OR/NOT <= 10: mirror search (tools/v6/vnrange.py NN=5) refuted all 36 roots at K1=10 (147k nodes): no such circuit. Released statement_seems_false 00:57Z.
+- 2026-12-02 L-lib-7079: <= 13 subcubes: least cover 14. Released statement_seems_false 00:58Z.
+- 2026-12-02 L-lib-7223: <= 15 subcubes: least cover 16. Released statement_seems_false 00:58Z.
+- 2026-12-02 L-meta-2082: PG(2,3) refute (64-gate lower bound with re-read incidence): research. Released missing_lemma 00:58Z.
+- 2026-12-02 L-lib-7053: <= 15 subcubes: K=15 UNSAT. Released statement_seems_false 00:59Z.
+- 2026-12-02 L-meta-124427: monotone 6x6 value 13225311421 (max 21): mirror K1=11 534, K1=12 47856 nodes, value >= 13. Released out_of_time 00:59Z.
+- 2026-12-02 L-meta-124144: monotone 6x6 value 2633643143 (max 20): K1=12 79885 nodes refuted. Released out_of_time 01:12Z.
+- 2026-12-02 L-lib-6705: <= 15 subcubes: K=15 UNSAT. Released statement_seems_false 01:12Z.
+- 2026-12-02 L-meta-124991: one-NOT 6x6 value 11172692135 (max 16): K1=11 1479 nodes, K1=12 521441 nodes, all refuted => value >= 13; kernel replay too big. Released out_of_time 01:16Z.
+- 2026-12-02 L-meta-125023: one-NOT 6x6 value 17816494766 (max 16): K1=11 1265, K1=12 486266 nodes refuted => value >= 13. Released out_of_time 01:34Z.
+- 2026-12-02 L-meta-124607: one-NOT 6x6 value 281618028 (max 14): K1=11 99063 nodes refuted (value >= 12); K1=12 roots 42/46 unfinished 37 min; the K1=11 file alone took 15 min and 11 GB. Released out_of_time 01:36Z.
+- 2026-12-02 L-meta-124683 one-NOT 6x6 value: value >= 13 (7M-node search); released out_of_time
+- 2026-12-02 L-meta-9248 PHP(5,4) RUP run <= 12 (open): SAT searches unfinished; PHP(4,3) needs exactly 5; released missing_lemma
