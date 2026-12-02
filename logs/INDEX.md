@@ -196,3 +196,9 @@
 - 2026-12-02 L-meta-124607: one-NOT 6x6 value 281618028 (max 14): K1=11 99063 nodes refuted (value >= 12); K1=12 roots 42/46 unfinished 37 min; the K1=11 file alone took 15 min and 11 GB. Released out_of_time 01:36Z.
 - 2026-12-02 L-meta-124683 one-NOT 6x6 value: value >= 13 (7M-node search); released out_of_time
 - 2026-12-02 L-meta-9248 PHP(5,4) RUP run <= 12 (open): SAT searches unfinished; PHP(4,3) needs exactly 5; released missing_lemma
+- 2026-12-02 L-meta-124624 one-NOT 6x6 value 1232380697: value >= 12 (K1=11 30910 nodes); K1=11 file needs 8.8 GB; released out_of_time
+- 2026-12-02 L-lib-6627 <= 16 subcubes: least cover > 16; released statement_seems_false
+- 2026-12-02 L-meta-2029 refute of girth-5 linear-size conjecture: research; released missing_lemma
+- 2026-12-02 L-meta-18948 PG(2,3) >= 63 step: research; released missing_lemma
+- 2026-12-02 L-meta-42697 vertex cover + parities > 15 (refute): lower bound; released missing_lemma
+- 2026-12-02 L-meta-124782 one-NOT 6x6 value 5551942363: value >= 13 (K1=12 3.7M nodes); released out_of_time

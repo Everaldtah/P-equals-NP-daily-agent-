@@ -1,0 +1,7 @@
+UNIT       L-meta-42697 - Eight-input vertex cover and two marked parity outputs exceed 15 gates for mask 258987200 and marks 0,4,1
+FILE       lean/PEqualNP/Outside/L_meta_42697.lean (skeleton written; replace `sorry`, change nothing in the statement)
+WHY        Tests whether two witness parities can share gates with the decision for the same graph when a triangle is opened into a path.
+SKETCH     Assume the positive statement L-meta-42696 and derive False. If it asserts that some bound works at every size, take an arbitrary proposed bound and prove that it fails at some size. The size may depend on the bound.
+TERMS      solid refute, 52 points
+LEASE      aedc261d-2e8e-4a46-a3aa-743020238138 until 2026-12-02T02:27:44.055Z | renew every 5 minutes: tools/pnp.sh beat L-meta-42697
+RULE       Never change a file that is already on main. Every proof is a NEW file; a recorded proof is final.

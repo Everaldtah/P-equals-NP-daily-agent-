@@ -23,9 +23,9 @@ date instead of appending forever.
 - 6x6 VALUE units "needs exactly VALUE AND/OR/NOT gates with at most one NOT" (hard, 131 pts): merged files are a kernel backward
   search (template V_meta_124706__k11). tools/v6/ reproduces it exactly: v6file.py writes the file, vnrange.py (exact Python mirror,
   NN=6) finds the value: a FOUND chain at K1 = circuit of K1 gates; all roots refuted at K1 = lower bound K1+1.
-  Kernel replays ~150 nodes/s and RSS grows with total nodes (99k nodes: 15 min, 11 GB > 6.5 GB limit). So only units whose
-  K1=(value-1) tree is under ~20k nodes are doable. Screen in 1-2 min (tools/v6/screen.sh T K1 4); all 5 taken had value >= 13
-  with 0.5-7M nodes at K1=12: released. Merged V_meta_124601__k10 uses only 31 chosen pairs (cheaper numbers): untested idea.
+  Kernel replays ~150 nodes/s and RSS grows with the file's total nodes, chunked or not (6k: 4.4 GB, 31k: 8.8 GB, 99k: 11.3 GB;
+  limit ~6.5 GB). So only units whose K1=(value-1) tree is under ~12k nodes AND that have a K1+1 circuit are doable. Screen in 1-2 min (tools/v6/screen.sh T K1 4); all 5 taken had value >= 13
+  with 0.5-7M nodes at K1=12 (124624, 124782: K1=11 only 31k/16k nodes, but no 12-gate circuit found): released. Merged V_meta_124601__k10 uses only 31 chosen pairs (cheaper numbers): untested idea.
 - MONOTONE 6x6 value units ("AND/OR gates ... No NOT", value_max 20-22): merged ones use a different sharded certificate; the mirror
   (NT=0) needs ~90-200x more nodes per level. Release at once.
 - "Six-bit table ... union of at most k subcubes" (L-lib-6xxx/7xxx, solid 30-39 pts): every one (6 taken) had least cover k+1:
@@ -34,8 +34,10 @@ date instead of appending forever.
   A refute is easy if a fooling set of size k+1 exists (tools/cube_fooling_set.py).
 - 5x5 "AND/OR/NOT at most 10" (L-meta-19528, desk floor 11 monotone): mirror NN=5 refuted all roots in 20 s: statement_seems_false.
 - L-meta-9248 (open, 831 pts): "no RUP run of <= 12 clauses refutes PHP(5,4)" (desk found 13; merged <= 15 is L_meta_115672).
-  tools/rup_php_sat.py L R (SAT for a run, R UP rounds) and work/2026-12-02T0000Z/L-meta-9248/emit_rup.py (Lean file in the
-  115672 format from a clause list; rebuilt the 15-run in 7 s). If a 12-run is found: this row is false, its twin is provable.
+  tools/rup_php_sat.py L R (SAT for a run, R UP rounds; NP/NH env in work/.../rupsat_t.py) and tools/rup_emit.py (Lean file in the
+  115672 format from a clause list; rebuilt the 15-run in 7 s). PHP(3,2) needs 2, PHP(4,3) exactly 5; PHP(5,4) L=12 SAT unfinished.
+  Positive 'RUP run of <= k' units with k >= the known length are quick points with rup_emit.py.
+- Run 18 outcome: 0 results in 22 units (all lower bounds, false statements or over the kernel limits).
 - Kill trap hit again (exit 144): a heredoc in the same command contained the pgrep pattern. Kill in a command of its own.
 
 ## Run 16 (2026-12-01 08:00Z): desk paused again the whole run, 0 units

@@ -1,0 +1,8 @@
+UNIT       L-meta-2029 - It is false that: Conjecture: circuits of AND and OR gates for the edge function of a graph with no cycle shorter than 5 have size linear in the number of edges
+FILE       lean/PEqualNP/Outside/L_meta_2029.lean (skeleton written; replace `sorry`, change nothing in the statement)
+WHY        Proving it shows that a listed statement is false.
+KNOWN      The literal negation of another statement of the fleet; a counterexample to that statement proves it.
+SKETCH     Assume the positive statement L-meta-606 and derive False. If it asserts that some bound works at every size, take an arbitrary proposed bound and prove that it fails at some size. The size may depend on the bound.
+TERMS      hard refute, 205 points
+LEASE      8df7fb8e-6a0d-416c-9f9a-df7f699a0e67 until 2026-12-02T02:26:36.187Z | renew every 5 minutes: tools/pnp.sh beat L-meta-2029
+RULE       Never change a file that is already on main. Every proof is a NEW file; a recorded proof is final.

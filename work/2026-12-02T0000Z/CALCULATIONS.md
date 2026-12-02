@@ -105,3 +105,20 @@ Table rows: 110000 / 111000 / 110101 / 000111 / 110110 / 100100.
 - Mirror: K1=9: 0 roots. K1=10: 1 root, 145 nodes. K1=11: 38 roots, 30910 nodes, all refuted => value >= 12.
 - K1=12 (3 processes): 34 of 49 roots refuted (587693 nodes) by 02:00Z, none live.
 - Test build of the K1=11 lower-bound file (plan budget 1500, 48 decls, dummy witness) started 01:56Z: gen/t624.lean.
+- K1=12 at 02:05Z: 40 of 49 roots refuted, 5,453,527 nodes, none live (killed).
+- gen/t624.lean (K1=11, 30910 nodes, 48 decls): 7:08 wall, max RSS 8.78 GB: over the ~6.5 GB limit even if the value were 12.
+  Memory model from 3 builds: ~4.4 GB at 6k nodes, 8.8 GB at 31k, 11.3 GB at 99k (decls are checked in parallel, so chunking
+  does not help). Released out_of_time 02:06Z.
+- L-lib-6627 (low 2681727384 high 3173577427, <= 16): K=16 UNSAT; released statement_seems_false 02:06Z.
+
+## L-meta-2029 (hard refute, 205 pts): negation of "edge functions of girth>=5 graphs need monotone size linear in |E|"
+- Needs, for every c, a girth-5 graph whose edge function has monotone circuits smaller than |E|/c: research. Released missing_lemma 02:07Z.
+
+## L-meta-18948 (solid prove, 59 pts): PG(2,3) monotone circuits true on incidences, false on maximal non-incident pairs need >= 63 gates
+- A lower bound over all monotone circuits (PG(2,3) family, research). Released missing_lemma 02:07Z.
+
+## L-meta-42697 (solid refute, 52 pts): vertex cover + two parity outputs need > 15 gates (mask 258987200)
+- Lower bound twin of L-meta-42696 (run 13: hand circuit 16, 15 not found by SAT in 40 min); merged refutes of this family are ~250 KB certificates. Released missing_lemma 02:08Z.
+
+## L-meta-124782 (hard value, 131 pts): one-NOT 6x6 table 5551942363, value_max 20
+- Mirror: K1=11: 44 roots, 16349 nodes, refuted (value >= 12). K1=12: 56 roots, 3735941 nodes, all refuted => value >= 13. Released out_of_time 02:20Z.

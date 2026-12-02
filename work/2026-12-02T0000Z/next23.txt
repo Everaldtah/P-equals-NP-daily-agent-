@@ -1,0 +1,8 @@
+UNIT       L-meta-18948 - A step toward: Every circuit of AND and OR gates for the point-line graph of the projective plane of order 3 has at least 64 gates (step 1 of 2)
+FILE       lean/PEqualNP/Outside/L_meta_18948.lean (skeleton written; replace `sorry`, change nothing in the statement)
+WHY        With its 1 sibling(s) it proves a posted step.
+KNOWN      A hypothesis of a checked reduction, as Lean printed it.
+SKETCH     Step 1 of 2 of a checked cut of L-meta-6530. Its sibling steps: L-meta-18950. Together they give the parent; the parent's own sketch: Step 2 of 2 of a checked cut of L-meta-1988. Its sibling steps: L-meta-6528. Together they give the parent; the parent's own sketch: none recorded..
+TERMS      solid prove, 59 points
+LEASE      1a0b3025-449e-40e5-a71e-c2df28c36491 until 2026-12-02T02:27:23.949Z | renew every 5 minutes: tools/pnp.sh beat L-meta-18948
+RULE       Never change a file that is already on main. Every proof is a NEW file; a recorded proof is final.
