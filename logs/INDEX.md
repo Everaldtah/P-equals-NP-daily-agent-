@@ -253,3 +253,9 @@
 - 2026-12-02 L-meta-125287 any-NOT 6x6 value 3552076457: value >= 13; released out_of_time
 - 2026-12-02 L-meta-129842 6-input exact size (desk 12): value >= 11, certifiable 10; released out_of_time
 - 2026-12-02 L-meta-125313 any-NOT 6x6 value 5087861853: value >= 13; released out_of_time
+- 2026-12-02 L-meta-124827 one-NOT 6x6 value 7036029572: value >= 13; released out_of_time
+- 2026-12-02 L-meta-125479 any-NOT 6x6 value 18037008739: value >= 13; released out_of_time
+- 2026-12-02 L-meta-125350 any-NOT 6x6 value 7590416618: value >= 13; released out_of_time
+- 2026-12-02 L-meta-124878 one-NOT 6x6 value 5087861853 (= 125313's table): value >= 13; released out_of_time
+- 2026-12-02 L-meta-124997 one-NOT 6x6 value 12109555877: value >= 13; released out_of_time
+- 2026-12-02 L-meta-124399 monotone 6x6 value: released out_of_time at once

@@ -69,3 +69,17 @@
 
 ## L-meta-125313: 6x6 any-NOT value, table 5087861853 (value_max 16)
 - vscreen.sh: K1=11 37 roots / 1,161 nodes. vnrange.py 5087861853 12 {0..3} 4: 49 roots, 528730 nodes, no FOUND. Value >= 13. Released out_of_time.
+
+## L-meta-124827: 6x6 one-NOT value, table 7036029572 (value_max 16)
+- vscreen.sh: K1=11 37 roots / 2,108 nodes. vnrange.py 7036029572 12 {0..3} 4: 49 roots, 715584 nodes, no FOUND. Value >= 13. Released out_of_time.
+
+## L-meta-125479: 6x6 any-NOT value, table 18037008739 (value_max 16)
+- fullscreen.sh: K1=11 37 roots / 1,401 nodes; K1=12 49 roots / 629,233 nodes, no FOUND (1.5 min). Value >= 13. Released out_of_time.
+
+## L-meta-125350: 6x6 any-NOT value, table 7590416618 (value_max 15)
+- fullscreen.sh: K1=11 37 roots / 1,603 nodes; K1=12 49 roots / 629,572 nodes, no FOUND. Value >= 13. Released out_of_time.
+
+## L-meta-124878: 6x6 one-NOT value, table 5087861853: same table as 125313 (no 12-gate circuit with any NOTs). Value >= 13. Released out_of_time.
+
+## L-meta-124997: 6x6 one-NOT value, table 12109555877 (value_max 16)
+- fullscreen.sh: K1=11 37 roots / 1,621 nodes; K1=12 49 roots / 566,956 nodes, no FOUND. Value >= 13. Released out_of_time.
