@@ -30,11 +30,19 @@ date instead of appending forever.
     (join.txt: +4 min check time per Outside import). Few 4-input ones above 7.
   * `python3 tools/ge/auto.py NUM T DIR`: bound b (cap 7) -> FAN1 synth at S=b (1-3 min) -> file if SAT. FAN1 = sound
     constraint: if f|x_i=c needs >= S-1 gates, x_i feeds exactly one gate (AND if c=1, OR if c=0). Makes S=10 UNSAT
-    proofs take 30 s - 3 min instead of > 30 min. 4 units tried (127472, 127837, 129842 + run 19's): value always > bound
-    (11-12 vs certifiable 9-10). Merged V_meta_125689__k10 has an importable 4-input leaf `L0` (>= 8) and lemmas
+    proofs take 30 s - 3 min instead of > 30 min. 6 units tried (127472, 127837, 129842, 127819, 127676, 129902): value
+    always > certifiable bound (value >= 11-12 vs certifiable 9-10); auto.py now stops at once if the exact-leaf bound is higher. Merged V_meta_125689__k10 has an importable 4-input leaf `L0` (>= 8) and lemmas
     gate_elim / PermInputs.relabel_size / mono: the merged k10 files use a hashed exhaustive search (namespace PB,
-    prove_base) for 4-input leaves of value 8; no generator for it here.
-- 6x6 value units (one-NOT and any-NOT): 4 more screened, all value >= 13 (K1=12 trees 450-611k nodes). Release them.
+    prove_base) for 4-input leaves of value 8; no generator for it here. NEXT STEP that would open this family: a generator
+    for PB.prove_base leaves (copy the PB section of V_meta_125689__k10 and reproduce its tables) so leaves of value 8-9
+    become certifiable; then the exact-leaf bound (often 11-12) may meet the value.
+- 6x6 value units (one-NOT and any-NOT): 14 more screened this run, ALL value >= 13 (K1=12 trees 0.4-3.5M nodes, far over
+  the kernel budget). tools/v6/fullscreen.sh T DIR does K1=9..12 in 2-5 min (heavy roots can take 10+ min: rerun a stuck
+  lane's remaining roots one per process with `vnrange.py T 12 <root> 1000`). Same table in one-NOT and any-NOT units:
+  any-NOT >= 13 implies one-NOT >= 13. After ~35 tables with no value 12, consider releasing these at once.
+- 5x5 any-NOT value (L-meta-123864): NN=5 mirror, K1=10 tree 346k nodes, value >= 11: infeasible.
+- Run 20 outcome: 0 results; ~25 units taken, all released (value units above the certifiable bounds, lower bounds,
+  one L-clb-254 with imports missing on main -> does_not_elaborate). Desk said no prove/refute/search units were free.
 - Kill trap (exit 144) hit twice again: `pkill -f PATTERN` kills the tool's own shell because PATTERN is in its command line.
   Use `kill <pid>` from `ps aux | grep "[x]yz"` instead.
 

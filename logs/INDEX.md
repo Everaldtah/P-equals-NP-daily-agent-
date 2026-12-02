@@ -265,3 +265,6 @@
 - 2026-12-02 L-meta-127676 6-input exact size: value >= 11 (FAN1 synth), certifiable 10; released out_of_time
 - 2026-12-02 L-meta-129902 6-input exact size (desk 13): value >= 11 (gate elimination), certifiable 10; released out_of_time
 - 2026-12-02 L-meta-42691 VC + two parities refute (= lower bound 'no circuit <= 15'): released missing_lemma
+- 2026-12-02 L-meta-125400 any-NOT 6x6 value 11566281994: value >= 13 (K1=11 15.5k nodes, K1=12 no circuit); released out_of_time
+- 2026-12-02 L-clb-254 clique lower bound combination: imports L115547 / L3476 missing on main; released does_not_elaborate
+- 2026-12-02 L-meta-125323 any-NOT 6x6 value 5907931557: value >= 13; released out_of_time

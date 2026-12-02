@@ -102,3 +102,18 @@
 
 ## L-meta-42691: no circuit <= 15 for 8-input vertex cover (mask 200266944) + taps xor(x0,x4), xor(x4,x5) on covers
 - 16 edges listed in the log. tt_multi.py 8 E,x0|x4,x4|x5 S (MONO=1 MINMAX=1) for S=12,13,14: unfinished after 6 min (killed). Released missing_lemma.
+
+## L-meta-125400: 6x6 any-NOT value, table 11566281994 (value_max 15)
+- vscreen.sh: K1=10 6 roots / 42 nodes, K1=11 44 roots / 15,524 nodes. vnrange.py 11566281994 12: 56 roots, about 3622705 nodes (root 40 alone 626,495), no FOUND. Value >= 13. Released out_of_time.
+
+## L-clb-254: combination proof; imported modules PEqualNP.MetaComplexity.L115547 and PEqualNP.Library.L3476 are not on main (API 404). Released does_not_elaborate.
+
+## L-meta-125323: 6x6 any-NOT value, table 5907931557 (value_max 15)
+- vscreen.sh: K1=11 37 roots / 1,773 nodes. vnrange.py 5907931557 12 {0..3} 4: 49 roots, 885,556 nodes, no FOUND. Value >= 13. Released out_of_time.
+
+## Summary of the run
+- 0 results. Units taken and released: 127472, 125406, 125302, 20580, 59560, 124219, 125148, 124964, 125459, 127837, 124819,
+  125351, 124793, 125287, 129842, 125313, 124827, 125479, 125350, 124878, 124997, 124399, 124763, 123864, 127819, 127676,
+  129902, 42691, 125400, L-clb-254, 125323, 124953.
+- New tools: tools/ge/ (gate elimination + LRAT leaves file writer, symmetry-broken synthesis with FAN1 constraints,
+  merged-theorem databases), tools/v6/fullscreen.sh.

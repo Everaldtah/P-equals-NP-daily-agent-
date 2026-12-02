@@ -1,0 +1,9 @@
+note: the stop notice on GitHub could not be read; going on
+UNIT       L-clb-254 - Superpolynomial lower bound for (m^2 + 1)-clique (m = floor(log2 v)) on fan-in-two AND/OR/NOT circuits with rounded NOT cap m - 9*(floor(log2 m) + 1)
+FILE       lean/PEqualNP/Outside/L_clb_254.lean (skeleton written; replace `sorry`, change nothing in the statement)
+WHY        A floor above every polynomial for clique circuits whose number of NOT gates is close to log2 of the number of vertices, as one statement.
+KNOWN      All three statements the sketch imports are checked. The proof is their combination, a few lines. The sketch is its author's route.
+SKETCH     Import PEqualNP.MetaComplexity.L115547, PEqualNP.Library.L3476, and PEqualNP.Outside.L_clb_252. Given c, obtain v0 and hv0 from L_clb_252 c. For v >= v0 and circuit C, unfold lets (dsimp only) and unpack hk5 : 5 <= k and hlt : v^c + 3*T < (w / (16*k^3*(Nat.log 2 w + 1)^2))^Nat.sqrt(k-1) from hv0 v hv. Apply L115547 at s = C.size (le_refl _) to get Monotone2 D on w = v / 2^T vertices with D.size <= C.size + 3*T deciding k-clique. Apply L3476 w k D hk5 hDm hDc for floor <= D.size. Finish with Nat.lt_of_add_lt_add_right (lt_of_lt_of_le hlt (le_trans hfloor hDs)).
+TERMS      solid prove, 37 points
+LEASE      ab85822b-e631-403e-a76b-1a70e00a7c3a until 2026-12-02T18:31:43.616Z | renew every 5 minutes: tools/pnp.sh beat L-clb-254
+RULE       Never change a file that is already on main. Every proof is a NEW file; a recorded proof is final.
