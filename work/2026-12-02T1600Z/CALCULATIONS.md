@@ -53,3 +53,19 @@
 ## L-meta-125351: 6x6 any-NOT value, table 7654356890 (value_max 15)
 - vscreen.sh: K1=10 1 root / 136 nodes, K1=11 38 roots / 19,070 nodes, no FOUND.
 - vnrange.py 7654356890 12 {0..3} 4: 49 roots, 3426342 nodes, no FOUND (4.5 min). Value >= 13. Released out_of_time.
+
+## L-meta-124793: 6x6 one-NOT value, table 6075089166 (value_max 16)
+- vscreen.sh: K1=10 1 root / 350 nodes, K1=11 38 roots / 62,576 nodes, no FOUND.
+- vnrange.py 6075089166 12 {0..3} 4: 49 roots, 11116829 nodes, no FOUND (11 min). Value >= 13. Released out_of_time.
+
+## L-meta-125287: 6x6 any-NOT value, table 3552076457 (value_max 15)
+- vscreen.sh: K1=11 37 roots / 1,457 nodes, no FOUND. vnrange.py 3552076457 12 {0,1} 2: 49 roots, 557234 nodes, no FOUND. Value >= 13. Released out_of_time.
+
+## L-meta-129842: six-input table 17940368378628201932 (0xf8f8fdfcfbc8ddcc), exact size; desk 12
+- B(f|x_i=c) (c=0,1): x0 6,6; x1 8,3; x2 9,5; x3 6,9; x4 5,7; x5 9,7. B(f) = 10 (exact 4-input leaves), 9 (cap 7).
+- Leaf 0x8dbd (exact 8) = input permutation (3,1,0,2) of merged V_meta_125689__k10.L0 (4-input table 53711, >= 8).
+- synth.py S=9 with FAN1 1:or,2:or,3:and,5:or: UNSAT (11 s). S=10 with FAN1 2:or,3:and,5:or: UNSAT (186 s). Value >= 11.
+- Released out_of_time.
+
+## L-meta-125313: 6x6 any-NOT value, table 5087861853 (value_max 16)
+- vscreen.sh: K1=11 37 roots / 1,161 nodes. vnrange.py 5087861853 12 {0..3} 4: 49 roots, 528730 nodes, no FOUND. Value >= 13. Released out_of_time.

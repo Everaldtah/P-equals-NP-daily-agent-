@@ -249,3 +249,7 @@
 - 2026-12-02 L-meta-127472 6-input exact size: value >= 11 (synth+FAN1), certifiable bound 10; released out_of_time
 - 2026-12-02 L-meta-124819 one-NOT 6x6 value 6900478741: value >= 13 (K1=12 no circuit); released out_of_time
 - 2026-12-02 L-meta-125351 any-NOT 6x6 value 7654356890: value >= 13; released out_of_time
+- 2026-12-02 L-meta-124793 one-NOT 6x6 value 6075089166: value >= 13; released out_of_time
+- 2026-12-02 L-meta-125287 any-NOT 6x6 value 3552076457: value >= 13; released out_of_time
+- 2026-12-02 L-meta-129842 6-input exact size (desk 12): value >= 11, certifiable 10; released out_of_time
+- 2026-12-02 L-meta-125313 any-NOT 6x6 value 5087861853: value >= 13; released out_of_time

@@ -28,6 +28,12 @@ date instead of appending forever.
     case: builds in 13 s. A unit is doable iff its least size k equals the capped bound.
   * tools/ge/leafdb.json / vdb.txt: merged lower-bound theorems (n,T)->(K,module,theorem); a merged module can be imported
     (join.txt: +4 min check time per Outside import). Few 4-input ones above 7.
+  * `python3 tools/ge/auto.py NUM T DIR`: bound b (cap 7) -> FAN1 synth at S=b (1-3 min) -> file if SAT. FAN1 = sound
+    constraint: if f|x_i=c needs >= S-1 gates, x_i feeds exactly one gate (AND if c=1, OR if c=0). Makes S=10 UNSAT
+    proofs take 30 s - 3 min instead of > 30 min. 4 units tried (127472, 127837, 129842 + run 19's): value always > bound
+    (11-12 vs certifiable 9-10). Merged V_meta_125689__k10 has an importable 4-input leaf `L0` (>= 8) and lemmas
+    gate_elim / PermInputs.relabel_size / mono: the merged k10 files use a hashed exhaustive search (namespace PB,
+    prove_base) for 4-input leaves of value 8; no generator for it here.
 - 6x6 value units (one-NOT and any-NOT): 4 more screened, all value >= 13 (K1=12 trees 450-611k nodes). Release them.
 - Kill trap (exit 144) hit twice again: `pkill -f PATTERN` kills the tool's own shell because PATTERN is in its command line.
   Use `kill <pid>` from `ps aux | grep "[x]yz"` instead.

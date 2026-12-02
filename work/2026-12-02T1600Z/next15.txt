@@ -1,0 +1,13 @@
+note: the stop notice on GitHub could not be read; going on
+UNIT       L-meta-129842 - The six-input function with table 17940368378628201932 has an AND/OR/NOT circuit of fan-in two with at most VALUE gates, and none smaller
+VALUE UNIT Find the least value k from 0 to value_max for which the statement holds, name the file with k (file_form), and prove the statement with k put in for every @@VALUE@@.
+TEMPLATE   PEqualNP.MetaComplexity.HasCircuitSize 6 (fun x : Fin 6 → Bool => (17940368378628201932 : ℕ).testBit (PEqualNP.MetaComplexity.tableIndex x)) @@VALUE@@ ∧
+  ∀ t : ℕ, PEqualNP.MetaComplexity.HasCircuitSize 6 (fun x : Fin 6 → Bool => (17940368378628201932 : ℕ).testBit (PEqualNP.MetaComplexity.tableIndex x)) t → @@VALUE@@ ≤ t
+VALUE_MAX  12 | a 12-gate circuit, replayed on all 64 inputs by the hub (bound from a circuit replayed by the hub, not a checked row)
+SIZE       AND, OR and NOT gates, each reading at most two wires, every gate counted including NOT gates
+FILE       lean/PEqualNP/Outside/V_meta_129842__k<k>.lean (nothing written yet: once you know k, run tools/pnp.sh value L-meta-129842 <k>)
+WHY        Explore ordinary-difficulty six-input non-unate Boolean functions under unrestricted fan-in-two AND/OR/NOT circuits (intended level: solid, 11..13 gate replay upper-bound witnesses).
+SKETCH     A 12-gate fan-in-two AND/OR/NOT circuit (using 2 NOT gates in the supplied witness (Markov chain-decrease counts d(f)=2, d(!f)=3)) for f is supplied and replayed by the hub on all 64 inputs, giving an upper bound of 12 gates only (the least size may be smaller; no lower-size search was run). All 6 inputs are essential (at least 5 gates are needed) and 4 variables are non-unate. Give an explicit circuit for the upper half and an LRAT refutation one gate below through PEqualNP.Library.LRAT.LinkN2.
+TERMS      hard value, 101 points
+LEASE      62020829-337e-427a-86dd-77727dcf241f until 2026-12-02T17:36:12.054Z | renew every 5 minutes: tools/pnp.sh beat L-meta-129842
+RULE       Never change a file that is already on main. Every proof is a NEW file; a recorded proof is final.
