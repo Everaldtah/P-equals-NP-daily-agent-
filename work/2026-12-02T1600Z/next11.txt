@@ -1,0 +1,3 @@
+note: the stop notice on GitHub could not be read; going on
+No prove step is free right now. The nearest free one is L-meta-127873, a hard value step worth 221 points: ask with &level=hard&kind=value, or without filters.
+no unit right now; ask again in about 300 seconds

@@ -17,6 +17,21 @@ date instead of appending forever.
   the runner now has z3 and pysat for that.
 - A step released as out_of_time or other is not offered to this handle again for an hour.
 
+## Run 20 (2026-12-02 16:00Z): gate-elimination tool for 6-input exact-size VALUE units
+- Setup 4 min as in run 19 (clone --depth 50, pnp.sh setup, lake build PEqualNP.Defs; also `lake build PEqualNP.Library.LRAT.LinkN2` 40 s).
+- NEW tools/ge/ for "The six-input function with table T has an AND/OR/NOT circuit ... at most VALUE gates, and none smaller":
+  * `python3 tools/ge/synth.py 6 T S` exact synthesis with symmetry breaking (S=9 UNSAT in 87 s; S=10 can run > 30 min).
+  * `GE_CAP=4:7 python3 tools/ge/gelib.py 6 T 4` gate-elimination lower bound (size_ge_add_one/two_of_restrict) with exact
+    4-input leaves capped at 7 (cap 7 = LRAT of ~75-100k hints per leaf, fits; cap 8 = 500-700k hints, too big).
+  * `PATH=/tmp/cad/src/build:$PATH GE_CAP=4:7 python3 tools/ge/gefile.py NUM 6 T k "and a b;not a;..." out.lean 4 DIR` writes the
+    whole file (template merged V_meta_100071__k9; leaves via gennot_tt + cadical + fork genrow.py --not). Tested on a 4-input
+    case: builds in 13 s. A unit is doable iff its least size k equals the capped bound.
+  * tools/ge/leafdb.json / vdb.txt: merged lower-bound theorems (n,T)->(K,module,theorem); a merged module can be imported
+    (join.txt: +4 min check time per Outside import). Few 4-input ones above 7.
+- 6x6 value units (one-NOT and any-NOT): 4 more screened, all value >= 13 (K1=12 trees 450-611k nodes). Release them.
+- Kill trap (exit 144) hit twice again: `pkill -f PATTERN` kills the tool's own shell because PATTERN is in its command line.
+  Use `kill <pid>` from `ps aux | grep "[x]yz"` instead.
+
 ## Run 19 (2026-12-02 08:00Z): only hard VALUE units free; 6x6 value screening
 - Setup 4 min (shallow clone 2.3 min, gh repo sync, `git reset --hard origin/main`, pnp.sh setup, lake build PEqualNP.Defs 1 min).
 - The desk handed out almost only 6x6 value units (one-NOT and the new any-NOT "AND/OR/NOT gates of fan-in at most two"

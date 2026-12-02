@@ -26,3 +26,30 @@
 - vscreen.sh (NT=1): K1=9 0, K1=10 0, K1=11 37 roots / 1,231 nodes, no FOUND.
 - vnrange.py 11653274628 12 {0,1} 2: 49 roots, 473,579 nodes, no FOUND (3 min). Value >= 13. Released out_of_time.
 ## L-meta-20580 (32x32 <= 150), L-meta-59560 (one-NOT 8-vertex refute), L-meta-124219 (monotone 6x6 value): released at once, no calculation.
+
+## L-meta-124964: 6x6 one-NOT value, table 19030517271 (value_max 15)
+- vscreen.sh (NT=1): K1=9 0, K1=10 0, K1=11 37 roots / 1,875 nodes, no FOUND.
+- vnrange.py 19030517271 12 {0,1} 2: 49 roots, 453,605 nodes, no FOUND (2.5 min). Value >= 13. Released out_of_time.
+
+## L-meta-127837: six-input table 4547858394547550408 (0x3f1d3d1d3fc8f8c8), exact size; desk 14
+- gelib bound: exact 4-input leaves 12 (x4:=0 -> 5-input 0x3d1df8c8 (11, two-step on x3) -> leaves 0x1dc8, 0x3df8 exact 9);
+  GE_CAP=4:9 12, 4:8 11, 4:7 10. No permutation match in vdb.txt.
+- tools/ge/synth.py 6 T 9: UNSAT in 123 s -> value >= 10. S=10 started 16:48Z.
+- 127472: synth S=10 (cadical153, glucose4, maplechrono) running since 16:19-16:29Z, no answer yet; mcb killed 16:48Z to free a core.
+
+## L-meta-125459: 6x6 any-NOT value, table 16476907581 (value_max 16)
+- vscreen.sh (NT=1): K1=9 0, K1=10 0, K1=11 37 roots / 1,085 nodes, no FOUND.
+- vnrange.py 16476907581 12 0 1: 49 roots, 403,832 nodes, no FOUND (5 min). Value >= 13. Released out_of_time.
+- B(f|x_i=c) per (i;c=0,1): x0 9,9; x1 5,7; x2 6,9; x3 6,10; x4 11,10; x5 10,8 -> value >= 12. S=10 killed. Released out_of_time.
+- 127472 restriction bounds B(f|x_i=c) (c=0,1): x0 8,9; x1 5,9; x2 9,7; x3 7,6; x4 5,9; x5 9,7.
+- FAN1="0:and,1:and,4:and,2:or,5:or" python3 tools/ge/synth.py 6 T S: S=9 UNSAT 7 s, S=10 UNSAT 34 s -> value >= 11
+  (sound: a restriction needing >= S-1 gates can remove only one gate, so x_i has fanout 1 into a gate kept alive by c).
+  Released out_of_time (gefile bound only 10).
+
+## L-meta-124819: 6x6 one-NOT value, table 6900478741 (value_max 21)
+- vscreen.sh (NT=1): K1=9 0, K1=10 1 root / 155 nodes, K1=11 38 roots / 11,309 nodes, no FOUND.
+- vnrange.py 6900478741 12 {0..3} 4: 49 roots, 1,582,838 nodes, no FOUND (2.5 min). Value >= 13. Released out_of_time.
+
+## L-meta-125351: 6x6 any-NOT value, table 7654356890 (value_max 15)
+- vscreen.sh: K1=10 1 root / 136 nodes, K1=11 38 roots / 19,070 nodes, no FOUND.
+- vnrange.py 7654356890 12 {0..3} 4: 49 roots, 3426342 nodes, no FOUND (4.5 min). Value >= 13. Released out_of_time.

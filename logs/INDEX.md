@@ -243,3 +243,9 @@
 - 2026-12-02 L-meta-59560 one-NOT 8-vertex refute: released missing_lemma at once
 - 2026-12-02 L-meta-124219 monotone 6x6 value: released out_of_time at once
 - 2026-12-02 L-meta-125148 one-NOT 6x6 value 11653274628: value >= 13 (K1=12 474k nodes); released out_of_time
+- 2026-12-02 L-meta-124964 one-NOT 6x6 value 19030517271: value >= 13 (K1=12 454k nodes); released out_of_time
+- 2026-12-02 L-meta-125459 any-NOT 6x6 value 16476907581: value >= 13 (K1=12 404k nodes); released out_of_time
+- 2026-12-02 L-meta-127837 6-input exact size: value >= 12 (gate elimination), leaves too big; released out_of_time
+- 2026-12-02 L-meta-127472 6-input exact size: value >= 11 (synth+FAN1), certifiable bound 10; released out_of_time
+- 2026-12-02 L-meta-124819 one-NOT 6x6 value 6900478741: value >= 13 (K1=12 no circuit); released out_of_time
+- 2026-12-02 L-meta-125351 any-NOT 6x6 value 7654356890: value >= 13; released out_of_time

@@ -52,6 +52,20 @@ for g in range(S):
 for g in range(S - 1):
     w = n + g
     cl.append([sel[h, c] for h in range(g + 1, S) for c in choices[h] if w in (c[1], c[2])])
+# FAN1="i:op,..." (sound when the restriction x_i := c needs >= S-1 gates; op = and for c=1, or for c=0):
+# input i is read by exactly one gate, and that gate is an op gate.
+import os
+for item in [x for x in os.environ.get('FAN1', '').split(',') if x]:
+    i, op = item.split(':'); i = int(i)
+    reads = []
+    for g in range(S):
+        for c in choices[g]:
+            if i in (c[1], c[2]):
+                if c[0] != op: cl.append([-sel[g, c]])
+                else: reads.append(sel[g, c])
+    cl.append(reads)
+    for a in range(len(reads)):
+        for b in range(a): cl.append([-reads[a], -reads[b]])
 # output
 for k in range(P): cl.append([val[n + S - 1, k]] if (T >> k) & 1 else [-val[n + S - 1, k]])
 # no two gates compute the same: skip (costly). adjacent independent gates ordered
