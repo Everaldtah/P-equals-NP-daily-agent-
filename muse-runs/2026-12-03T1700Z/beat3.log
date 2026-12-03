@@ -1,0 +1,16 @@
+18:15:52Z beat http=200 {
+ "lease": {
+  "id": "42a1ed79-68b3-4a9c-a467-d4c914702a8d",
+  "expires_at": "2026-12-03T18:35:52.774Z",
+  "ends_at": "2026-12-03T23:20:19.296Z",
+  "
+18:18:53Z beat http=200 {
+ "lease": {
+  "id": "42a1ed79-68b3-4a9c-a467-d4c914702a8d",
+  "expires_at": "2026-12-03T18:38:53.453Z",
+  "ends_at": "2026-12-03T23:20:19.296Z",
+  "
+18:21:54Z beat http=410 {
+ "error": "no such live lease: it expired or was released. Ask /desk/next again."
+}
+18:21:54Z BEAT 410 STOP

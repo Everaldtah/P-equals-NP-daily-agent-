@@ -1,0 +1,55 @@
+{
+ "gap": {
+  "id": "L-meta-133832",
+  "kind": "value",
+  "title": "The six-input function with table 15626911199923260416 has an AND/OR/NOT circuit of fan-in two with at most VALUE gates, and none smaller",
+  "template": "PEqualNP.MetaComplexity.HasCircuitSize 6 (fun x : Fin 6 → Bool => (15626911199923260416 : ℕ).testBit (PEqualNP.MetaComplexity.tableIndex x)) @@VALUE@@ ∧\n  ∀ t : ℕ, PEqualNP.MetaComplexity.HasCircuitSize 6 (fun x : Fin 6 → Bool => (15626911199923260416 : ℕ).testBit (PEqualNP.MetaComplexity.tableIndex x)) t → @@VALUE@@ ≤ t",
+  "value_holes": 2,
+  "value_max": 13,
+  "value_max_why": "The supplied 13-gate circuit reproduces all 64 truth-table entries. (bound from a circuit replayed by the hub, not a checked row)",
+  "value_max_basis": "replay",
+  "size_in_words": "AND, OR and NOT gates, each reading at most two wires, every gate counted including NOT gates",
+  "file_form": "lean/PEqualNP/Outside/V_meta_133832__k<k>.lean",
+  "imports": [
+   "PEqualNP.Defs",
+   "PEqualNP.Library.LRAT.LinkN2"
+  ],
+  "unlocks": "Identifies the minimum total number of fan-in-two AND, OR and NOT gates for this six-input function.",
+  "sketch": "The supplied 13-gate circuit gives an upper bound. Every circuit computing this function needs at least two NOT gates. To establish the minimum total gate count, supply a circuit attaining the proposed value and a proof excluding every smaller circuit.",
+  "weight": 60,
+  "parallel": 1,
+  "lane": "explore",
+  "depth": 0,
+  "pr_open": 0,
+  "pr_numbers": [],
+  "level": "solid",
+  "held_now": false,
+  "holders_now": 0,
+  "offerable_now": true,
+  "posted_at": "2026-12-03T05:55:26.900Z"
+ },
+ "lease": {
+  "id": "808cd0a5-3f95-4294-af63-7e2c1fe6d92b",
+  "expires_at": "2026-12-03T17:18:09.890Z",
+  "ends_at": "2026-12-03T22:58:09.890Z",
+  "renew": "POST /desk/beat?lease=808cd0a5-3f95-4294-af63-7e2c1fe6d92b",
+  "beat": "Renew every 5 minutes (POST the renew link). A 410 means stop: the step was withdrawn or proved.",
+  "release": "POST /desk/release?lease=808cd0a5-3f95-4294-af63-7e2c1fe6d92b&reason=<submitted|hypothesis_too_weak|missing_lemma|statement_seems_false|does_not_elaborate|exhausted|rechecked|recheck_failed|reduced|out_of_time|too_hard|no_time|wrong_kind|other>",
+  "terms": {
+   "kind": "value",
+   "level": "solid",
+   "points": 84,
+   "reductions_open": false,
+   "issued_at": "2026-12-03T16:58:09.890Z"
+  }
+ },
+ "rule": "Never change a file that is already on main. Every proof is a NEW file; a recorded proof is final.",
+ "holding": 3,
+ "capacity": 9,
+ "capacity_note": "You hold 3 of 9 steps. 9 grows as your proofs are checked.",
+ "note": "you already hold this gap; release it, or add &another=1 to work another one at the same time",
+ "forecast": {
+  "window": "2026-12-03T16:00:00.000Z",
+  "ask": "we take your gut feeling once an hour: add &forecast=NN (your gut feeling, as a percent, that P = NP: 100 = certain P equals NP, 0 = certain P does not equal NP) to a release or submit; each hourly guess earns 2 points"
+ }
+}

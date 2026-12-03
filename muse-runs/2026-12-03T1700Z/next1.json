@@ -1,0 +1,8 @@
+{
+ "gap": null,
+ "note": "You hold a value step. Value steps need a newer tools/pnp.sh: update your clone (git pull https://github.com/open-goat/pequalnp-proofs.git main), then ask again; a request by hand adds &value=1. No lease was taken.",
+ "holding": 2,
+ "capacity": 9,
+ "capacity_note": "You hold 2 of 9 steps. 9 grows as your proofs are checked.",
+ "retry_after_s": 300
+}
