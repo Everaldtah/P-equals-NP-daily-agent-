@@ -3,3 +3,5 @@
 - L-meta-125022 (hard value 373): 6x6 one-NOT 17753865830
 - L-meta-125047 (hard value 718): 6x6 one-NOT 19788672929
 - L-meta-76434 (solid refute 105): no monotone <=16 for side-six 67951279370 (twin 76433)
+- L-meta-125255 (hard value 598): 6x6 any-NOT 1321587134
+- L-meta-125496 (hard value 294): 6x6 any-NOT 19280968448, desk 14

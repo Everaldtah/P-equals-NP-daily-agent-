@@ -42,3 +42,11 @@ Statement: as 125022 with table 19788672929 (one-NOT, 6x6 one active row and col
 Statement: no Monotone2, ReadsBack 12 circuit of size <= 16 Represents the side-six table 67951279370 (rows 010100/001011/110001/101100/010010/111111).
 Merged twin of the 17 version: L_meta_67132 (17 gates).
 - 08:41Z: `MONO=1 SYM=1 promise_sat.py rep 6 6 67951279370 16` (cadical) started (76434/ps16.out). (127228 cgp12 killed 08:41Z, NOTFOUND by then.)
+- (127228) 08:45Z killed the plain kissat S=11 (37 min, no answer); FAN1 run continues.
+- (76434) 08:45Z: MONO=1 SYM=1 DROPWIRE=5 promise_sat rep 6 6 T 15 (row 5 is full: OR r5 last; ps15d.out).
+- (125047) K1=12 finished 08:59Z (23 min wall, 2 processes): 56 roots, 4.58M nodes, no circuit -> value >= 13, not certifiable. Released out_of_time 08:59Z.
+
+## L-meta-125255 (hard value, 598 pts)
+Statement: least k: 6x6 one-active-row-and-column table 1321587134, FanInTwo, ReadsBack 12, any NOTs, size <= k, minimal. Desk 16.
+- screen12.sh: K1=9,10: 0 roots; K1=11: 37 roots, 1078 nodes, no circuit (value >= 12). 08:59Z K1=12 in 2 processes.
+- (125255) K1=12 (2.4 min): 49 roots, 361k nodes, no circuit -> value >= 13. Released out_of_time 09:02Z.

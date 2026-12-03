@@ -292,3 +292,5 @@
 - 2026-12-03 L-meta-19703 5x5 rep AND/OR/NOT <= 10 (mask 7865809): SAT at 10 unfinished 14 min; released out_of_time (pause)
 - 2026-12-03 L-meta-125278 any-NOT 6x6 value 2901559154: K1=11 1167 nodes but K1=12 no circuit (487k nodes): value >= 13; released out_of_time
 - 2026-12-03 L-meta-125022 one-NOT 6x6 value 17753865830: K1=12 no circuit (675k nodes): value >= 13; released out_of_time
+- 2026-12-03 L-meta-125047 one-NOT 6x6 value 19788672929: K1=12 no circuit (4.6M nodes): value >= 13; released out_of_time
+- 2026-12-03 L-meta-125255 any-NOT 6x6 value 1321587134: K1=12 no circuit (361k nodes): value >= 13; released out_of_time
