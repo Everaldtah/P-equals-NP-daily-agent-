@@ -1,0 +1,2 @@
+- L-meta-127228 (hard value 235): 6-input T=220416132559865838 exact size, desk 14
+- L-meta-125278 (hard value 173): 6x6 any-NOT table 2901559154, desk 16
