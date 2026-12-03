@@ -73,7 +73,13 @@ def hx(m, t): return str(t) if m == n else hex(t)
 def ptlit(m, v): return f'(fun k : Fin {m} => ({v} : ℕ).testBit k.val)'
 
 o = []
-o.append('import PEqualNP.Defs\nimport PEqualNP.Library.LRAT.LinkN2\n')
+USE_PB = os.environ.get('GE_PB', '') == '1'
+if USE_PB:
+    import pbgen
+    o.append(pbgen.HEADER)
+    o.append(pbgen.generic(NS) + '\n')
+else:
+    o.append('import PEqualNP.Defs\nimport PEqualNP.Library.LRAT.LinkN2\n')
 o.append(f'namespace {NS}')
 o.append('open PEqualNP.CircuitLowerBounds PEqualNP.MetaComplexity PEqualNP.Library.LRAT PEqualNP.Library.LRAT.LinkN\n')
 for j, (m, t) in enumerate(order):
@@ -82,6 +88,7 @@ gl = []
 for g in gates:
     if g[0] == 'not': gl.append(f'⟨.not, [{g[1]}]⟩')
     else: gl.append(f'⟨.{g[0]}, [{g[1]}, {g[2]}]⟩')
+if USE_PB: o.append('def fw (c : List Nat) : Nat := List.foldl (fun a x => Nat.lor (Nat.shiftLeft a 64) x) 0 c')
 o.append(f'\ndef witness : Circuit := ⟨[{", ".join(gl)}], {n + len(gates) - 1}⟩')
 o.append(generic)
 o.append(f'theorem upper : HasCircuitSize {n} f_0 {k} :=\n  ⟨witness, witnessFit, by decide, by decide +kernel⟩\n')
@@ -94,6 +101,9 @@ o.append('')
 def leafcert(j, m, t, val):
     if val == 0:
         return f'theorem lower_{j} : ∀ t : ℕ, HasCircuitSize {m} f_{j} t → 0 ≤ t := fun t _ => Nat.zero_le t\n'
+    ess = all(restrict(m, t, i, 0) != restrict(m, t, i, 1) for i in range(m))
+    if USE_PB and ess:
+        return pbgen.leaf(m, t, val, f'Lf{j}') + f'\ntheorem lower_{j} : ∀ t : ℕ, HasCircuitSize {m} f_{j} t → {val} ≤ t := PB.Lf{j}.lower\n'
     s = val - 1
     base = os.path.join(WD, f'leaf_{m}_{t:x}_{s}')
     if not os.path.exists(base + '.lean'):

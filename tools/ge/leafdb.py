@@ -5,7 +5,10 @@ defs = {}; thms = []
 for l in open(sys.argv[1], encoding='utf-8'):
     f, rest = l.split(':', 1)
     m = re.match(r'(?:noncomputable )?def (\S+) \(x : Fin (\d) → Bool\) : Bool := \((\S+) : ℕ\)', rest)
-    if m: defs[(f, m.group(1))] = (int(m.group(2)), int(m.group(3), 0)); continue
+    if m:
+        try: defs[(f, m.group(1))] = (int(m.group(2)), int(m.group(3), 0))
+        except ValueError: pass
+        continue
     m = re.match(r'theorem (\S+) : ∀ t : ℕ, (?:PEqualNP\.MetaComplexity\.)?HasCircuitSize (\d) (\S+) t → (\d+) ≤ t', rest)
     if m: thms.append((f, m.group(1), int(m.group(2)), m.group(3), int(m.group(4))))
 db = {}

@@ -1,0 +1,2 @@
+No solid prove step is free right now. The nearest free one is L-meta-18683, a hard prove step worth 184 points: ask with &level=hard&kind=prove, or without filters.
+no unit right now; ask again in about 300 seconds
