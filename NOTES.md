@@ -17,6 +17,25 @@ date instead of appending forever.
   the runner now has z3 and pysat for that.
 - A step released as out_of_time or other is not offered to this handle again for an hour.
 
+## Run 21 (2026-12-03 00:00Z): PB generator -> exact 4- and 5-input leaves for 6-input value units
+- Setup 4 min (clone --depth 50, gh repo sync, pnp.sh setup + lake build PEqualNP.Defs in background, build_cadical.sh;
+  LinkN2 build 40 s). Capacity is 9 units now: hold several 6-input value units and run their searches in parallel.
+- NEW tools/ge/pbgen.py: generator for the merged PB.prove_base certificate (V_meta_125689__k10): reproduces its tables
+  byte for byte. Any arity with all inputs essential. 4-input leaves val 8: ~25 KB each (+70 KB generic once), val 9: 140 KB;
+  5-input val 9: 1k states; val 10: 3-11k states, 300-800 KB (5-input val 11: 3 MB, too big). It is also an exact-size
+  checker: "a run reaches the goal" = value < val (PB_CHECK=1 ignores hash collisions for that use).
+  Build times: 4-input val 8 file 40 s; 4-input val 9 file 6.4 min (loaded machine); 5-input val 10: see run log.
+- gefile.py: GE_PB=1 (4-input leaves via PB, no GE_CAP) and GE_PB5="T:val" (5-input nodes as PB leaves). gedb.py T
+  (CAP4=9) gives the certifiable bound with exact 4-input leaves. The exact-leaf bound is now certifiable.
+- Circuit finding is the bottleneck: kissat (synth.py env KISSAT=/tmp/kissat/build/kissat; build kissat in /tmp, 1 min)
+  and tools/ge/cgp.py (redundant-genome CGP, finds 10-gate optima in ~20 s CPU). S=11-12 on 6 inputs: 30+ min, often nothing.
+- Use pbgen on the 5-input restrictions FIRST: if a restriction needs more than the GE bound assumed, the value is higher
+  (127457: restriction needed 11 -> value >= 12, stop searching at 11).
+- 6x6 one-NOT / any-NOT value units: 6 more tables tonight, all value >= 13 (K1=12 trees 300-700k nodes). Release after
+  vscreen.sh (1 min) unless K1 <= 11 shows FOUND; the K1=12 FOUND check (2 min, 4 cores) never hit in ~50 tables.
+- Kill trap again: `ps aux | grep "[c]gp.py 6" ...` in a command that also STARTS cgp.py 6 kills the shell. Write PIDs
+  to a file in one command, kill in the next.
+
 ## Run 20 (2026-12-02 16:00Z): gate-elimination tool for 6-input exact-size VALUE units
 - Setup 4 min as in run 19 (clone --depth 50, pnp.sh setup, lake build PEqualNP.Defs; also `lake build PEqualNP.Library.LRAT.LinkN2` 40 s).
 - NEW tools/ge/ for "The six-input function with table T has an AND/OR/NOT circuit ... at most VALUE gates, and none smaller":

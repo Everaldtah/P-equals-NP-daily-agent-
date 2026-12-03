@@ -80,3 +80,10 @@ K1=11: 45 roots 94873 nodes, no FOUND. Over the kernel budget; K1=12 stopped. Re
 - 4131806926 (127300) val 11 ok (3.2 MB, 38 s); 4149698527 (127300) val 10 ok (806 KB), val 11 "a run reaches the goal"
   (exact 10). So 127300's bound stays 2 + min(11, 10) = 12; a 12-gate circuit would make the value 12.
 - pbgen.py: PB_CHECK=1 skips the hash-collision error (check-only), PB_CHUNK (default now 48) = states per decide theorem.
+
+## FAN1 from PB-exact restrictions (01:29Z, work/.../fanchk.py T V: PB search of each 5-input restriction at V)
+- 127826 (V=10): only x3=0 (896868448) needs >= 10 (val 11: a run reaches the goal -> exact 10); others less or inessential.
+  -> FAN1 3:or sound at S=11. kissat S=11 FAN1 3:or started 01:32Z (the run without FAN1, 00:51-01:32Z, stopped).
+- 127462 (V=10): x1=0 (320020226) and x2=0 (2475925386) need >= 10 -> FAN1 1:or,2:or at S=11; kissat restarted 01:32Z.
+- 127300: x0=1 (4131806926) needs 11 = S-1 -> FAN1 0:and at S=12; kissat started 01:28Z (the run without FAN1 stopped 01:32Z).
+- 01:43Z: cgp2 runs for 127300 (S=12) and 127826 (S=11) stopped after ~23 min CPU each, no circuit (load 9 on 4 cores).

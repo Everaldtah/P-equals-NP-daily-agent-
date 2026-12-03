@@ -18,6 +18,16 @@ unit, n, T, k = sys.argv[1], int(sys.argv[2]), int(sys.argv[3], 0), int(sys.argv
 gates = [g.split() for g in sys.argv[5].split(';') if g.strip()]
 out = sys.argv[6]; LEAF = int(sys.argv[7]); WD = sys.argv[8] if len(sys.argv) > 8 else os.path.dirname(os.path.abspath(out))
 set_leaf(LEAF)
+# GE_PB5="T:val,...": 5-input nodes certified directly by a PB leaf (val checked by pbgen's search when the file is written)
+PB5 = {int(a, 0): int(b) for a, b in (x.split(':') for x in os.environ.get('GE_PB5', '').split(',') if x)}
+if PB5:
+    import gelib
+    _orig = gelib.B.__wrapped__
+    @functools.lru_cache(None)
+    def B(n_, T_):
+        if n_ == 5 and T_ in PB5: return (PB5[T_], ('leaf',))
+        return _orig(n_, T_)
+    gelib.B = B
 NS = f'PEqualNP.Outside.V_meta_{unit}__k{k}'
 
 # check the witness
