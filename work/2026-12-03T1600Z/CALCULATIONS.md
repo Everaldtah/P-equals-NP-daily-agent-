@@ -70,3 +70,7 @@ Graph edges (16): 04 14 05 25 45 06 16 26 36 46 07 17 27 37 47 67.
   promise_sat). Checked: {r0,r1}x{c2,c3,c4}: S=3 UNSAT, S=4 SAT (or 0 1;or 8 10;or 9 13;and 12 14). For 125445 even S=16 and
   S=18 did not finish in 100 s (loaded machine): exact synthesis at 13+ gates on 12 inputs is slow.
 - 17:30Z: killed 125002 kissat (pair encoding, 33 min). Started rep_sat 125445 S=13 SEED=1 kissat.
+- L-meta-133832: synth 5 2865561504 10 (x0=1 restriction): SAT "and 1 4;not 3;not 4;or 0 7;and 2 7;and 0 9;or 3 10;and 5 6;and 8 11;or 12 13"
+  -> restriction exactly 10, value in {11,12,13}. synth 6 T 11 FAN1="0:and" (kissat) unfinished at its 40 min timeout;
+  cgp 11 (20 min) nothing. Released too_hard 17:53Z.
+- L-meta-125002 released out_of_time 18:03Z (13 certifiable via v6b plans; no 13-gate one-NOT circuit found in ~60 min of SAT).

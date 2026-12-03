@@ -308,3 +308,5 @@
 - 2026-12-03 L-meta-124838 (6x6 one-NOT value): value >= 13; released too_hard
 - 2026-12-03 L-meta-42691 (VC + parities > 15, refute): SAT 15 unfinished; released missing_lemma
 - 2026-12-03 L-meta-3492 (warmup refute, C4-free two-level |E|+cover bound): research; released missing_lemma
+- 2026-12-03 L-meta-133832 (6-input value, 84 pts): value >= 11 (certifiable 11), no 11-gate circuit in 40 min; released too_hard
+- 2026-12-03 L-meta-125002 (6x6 one-NOT value): 13 certifiable (tools/v6b), no 13-gate circuit found; released out_of_time
