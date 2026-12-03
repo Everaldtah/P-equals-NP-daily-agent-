@@ -47,3 +47,19 @@ K1=11: 45 roots 94873 nodes, no FOUND. Over the kernel budget; K1=12 stopped. Re
 ## L-meta-125039 (one-NOT 6x6 table 15088035712): vscreen.sh K1=9 1 root 63 nodes; K1=10 3 roots 6101; K1=11 39 roots 706925 nodes, no FOUND. Released.
 
 ## L-meta-125284 (any-NOT 6x6 table 3469223224): vscreen K1=9 0, K1=10 0, K1=11 37 roots 1693 nodes; K1=12 (vnrange 4 lanes) 49 roots 628892 nodes, no FOUND: value >= 13. Released.
+
+## L-meta-125379 (any-NOT 6x6 table 9580529057): vscreen K1=9 0, K1=10 0, K1=11 37 roots 1417 nodes; K1=12 49 roots 509348 nodes, no FOUND: value >= 13. Released.
+
+## L-meta-125476 (any-NOT 6x6 table 17753865830): vscreen K1=9 0, K1=10 0, K1=11 37 roots 1710 nodes; K1=12 49 roots 675369 nodes, no FOUND: value >= 13. Released.
+
+## L-meta-127826 (hard value, 140 pts), table 1528258993311474272, desk upper bound 14
+- CAP4=9 gedb.py: bound 11: two on x2 -> 5-input 1433751584 (>= 9: one x1=0 -> 4-input 23880, exact 8) and 326570598 (>= 9: one x2=1 -> 4-input 5910, exact 8).
+- KISSAT autox.py (synth at 11): started 00:51Z.
+
+## Circuit-finding runs (00:41Z-)
+- Built kissat (/tmp/kissat); synth.py env KISSAT runs it on the DIMACS. Test: synth.py 4 53711 8 SAT, 7 UNSAT (seconds).
+- cadical synth runs stopped without result: 127457 S=11 (00:19-00:53Z, 34 min), 127300 S=12 (00:29-00:53Z, 24 min).
+- kissat runs restarted 00:54Z (127457 S=11 FAN1 3:and; 127300 S=12), 127826 S=11 kissat from 00:51Z.
+- New tools/ge/cgp.py (1+4 CGP): finds 53711 in 8 gates in 3 s, the 5-input test in 9 gates in 10 s.
+  Running from 00:54Z: 127300 S=12 seed 11, 127457 S=11 seed 12, 127826 S=11 seed 13 (3000 s each).
+- cgp.py rewritten (redundant genome 3S, fitness (errors, active gates)): finds the merged 10-gate circuit of 17433716740393598975 in 16 s CPU. Old CGP runs (no result) replaced at 01:01Z by the new one (seeds 21/22/23).

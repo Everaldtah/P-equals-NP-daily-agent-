@@ -6,3 +6,10 @@
   ../gennot_tt.py, cadical, fork notes/data/lrat-link/genrow.py --not). Needs cadical in PATH (tools/build_cadical.sh).
 - auto.py NUM T DIR: everything: certifiable bound b, exact-leaf bound check, FAN1 synth at S=b, file if SAT.
 - leafdb.py / leafdb.json, vdb.txt, vdb_match.py: merged lower-bound theorems by (n, table); match up to input permutation.
+- pbgen.py n T val out.lean: PB leaf (kernel exhaustive search, format of merged V_meta_125689__k10 PB.prove_base) proving
+  every circuit for T has >= val gates; needs all inputs essential. 4-input val 8: ~90 KB file incl. 70 KB generic, 40 s;
+  val 9: 208 KB, 6.4 min (loaded machine). Library: pbgen.generic(ns), pbgen.leaf(n, T, val, name).
+- gefile.py with env GE_PB=1 (and no GE_CAP): 4-input leaves become PB leaves (exact values up to 9), so the certifiable
+  bound = the exact-leaf bound. Tested end to end on a 5-input function (V_meta_99999__k9 test, 74 s).
+- gedb.py T: bound with merged theorems (leafdb.json, refreshed by leafdb.py from a grep of the fork) as leaves; CAP4=9 = exact leaves.
+- autox.py T [S]: exact-leaf bound bx, FAN1 constraints, synth at bx. synth.py: env KISSAT=/tmp/kissat/build/kissat uses kissat.
