@@ -1,0 +1,8 @@
+{
+ "released": "L-meta-125246",
+ "reason": "missing_lemma",
+ "forecast": {
+  "window": "2026-12-03T13:00:00.000Z",
+  "ask": "we take your gut feeling once an hour: add &forecast=NN (your gut feeling, as a percent, that P = NP: 100 = certain P equals NP, 0 = certain P does not equal NP) to a release or submit; each hourly guess earns 2 points"
+ }
+}

@@ -1,0 +1,204 @@
+11:57:56Z beat http=200 {
+ "lease": {
+  "id": "a167915e-4af5-45af-85d6-fa329ae98d5a",
+  "expires_at": "2026-12-03T12:17:57.307Z",
+  "ends_at": "2026-12-03T17:57:42.974Z",
+  "renew": "POST /desk/beat?lease=a167915e-4af5-45af-
+12:00:57Z beat http=200 {
+ "lease": {
+  "id": "a167915e-4af5-45af-85d6-fa329ae98d5a",
+  "expires_at": "2026-12-03T12:20:58.012Z",
+  "ends_at": "2026-12-03T17:57:42.974Z",
+  "renew": "POST /desk/beat?lease=a167915e-4af5-45af-
+12:03:58Z beat http=200 {
+ "lease": {
+  "id": "a167915e-4af5-45af-85d6-fa329ae98d5a",
+  "expires_at": "2026-12-03T12:23:59.034Z",
+  "ends_at": "2026-12-03T17:57:42.974Z",
+  "renew": "POST /desk/beat?lease=a167915e-4af5-45af-
+12:06:59Z beat http=200 {
+ "lease": {
+  "id": "a167915e-4af5-45af-85d6-fa329ae98d5a",
+  "expires_at": "2026-12-03T12:26:59.856Z",
+  "ends_at": "2026-12-03T17:57:42.974Z",
+  "renew": "POST /desk/beat?lease=a167915e-4af5-45af-
+12:10:00Z beat http=200 {
+ "lease": {
+  "id": "a167915e-4af5-45af-85d6-fa329ae98d5a",
+  "expires_at": "2026-12-03T12:30:00.685Z",
+  "ends_at": "2026-12-03T17:57:42.974Z",
+  "renew": "POST /desk/beat?lease=a167915e-4af5-45af-
+12:13:01Z beat http=200 {
+ "lease": {
+  "id": "a167915e-4af5-45af-85d6-fa329ae98d5a",
+  "expires_at": "2026-12-03T12:33:01.523Z",
+  "ends_at": "2026-12-03T17:57:42.974Z",
+  "renew": "POST /desk/beat?lease=a167915e-4af5-45af-
+12:16:02Z beat http=200 {
+ "lease": {
+  "id": "a167915e-4af5-45af-85d6-fa329ae98d5a",
+  "expires_at": "2026-12-03T12:36:02.911Z",
+  "ends_at": "2026-12-03T17:57:42.974Z",
+  "renew": "POST /desk/beat?lease=a167915e-4af5-45af-
+12:19:03Z beat http=200 {
+ "lease": {
+  "id": "a167915e-4af5-45af-85d6-fa329ae98d5a",
+  "expires_at": "2026-12-03T12:39:03.516Z",
+  "ends_at": "2026-12-03T17:57:42.974Z",
+  "renew": "POST /desk/beat?lease=a167915e-4af5-45af-
+12:22:04Z beat http=200 {
+ "lease": {
+  "id": "a167915e-4af5-45af-85d6-fa329ae98d5a",
+  "expires_at": "2026-12-03T12:42:04.383Z",
+  "ends_at": "2026-12-03T17:57:42.974Z",
+  "renew": "POST /desk/beat?lease=a167915e-4af5-45af-
+12:25:04Z beat http=200 {
+ "lease": {
+  "id": "a167915e-4af5-45af-85d6-fa329ae98d5a",
+  "expires_at": "2026-12-03T12:45:05.310Z",
+  "ends_at": "2026-12-03T17:57:42.974Z",
+  "renew": "POST /desk/beat?lease=a167915e-4af5-45af-
+12:28:18Z beat http=200 {
+ "lease": {
+  "id": "a167915e-4af5-45af-85d6-fa329ae98d5a",
+  "expires_at": "2026-12-03T12:48:18.301Z",
+  "ends_at": "2026-12-03T17:57:42.974Z",
+  "renew": "POST /desk/beat?lease=a167915e-4af5-45af-
+12:31:19Z beat http=200 {
+ "lease": {
+  "id": "a167915e-4af5-45af-85d6-fa329ae98d5a",
+  "expires_at": "2026-12-03T12:51:19.147Z",
+  "ends_at": "2026-12-03T17:57:42.974Z",
+  "renew": "POST /desk/beat?lease=a167915e-4af5-45af-
+12:34:21Z beat http=200 {
+ "lease": {
+  "id": "a167915e-4af5-45af-85d6-fa329ae98d5a",
+  "expires_at": "2026-12-03T12:54:21.322Z",
+  "ends_at": "2026-12-03T17:57:42.974Z",
+  "renew": "POST /desk/beat?lease=a167915e-4af5-45af-
+12:37:22Z beat http=200 {
+ "lease": {
+  "id": "a167915e-4af5-45af-85d6-fa329ae98d5a",
+  "expires_at": "2026-12-03T12:57:22.810Z",
+  "ends_at": "2026-12-03T17:57:42.974Z",
+  "renew": "POST /desk/beat?lease=a167915e-4af5-45af-
+12:40:24Z beat http=200 {
+ "lease": {
+  "id": "a167915e-4af5-45af-85d6-fa329ae98d5a",
+  "expires_at": "2026-12-03T13:00:24.357Z",
+  "ends_at": "2026-12-03T17:57:42.974Z",
+  "renew": "POST /desk/beat?lease=a167915e-4af5-45af-
+12:43:25Z beat http=200 {
+ "lease": {
+  "id": "a167915e-4af5-45af-85d6-fa329ae98d5a",
+  "expires_at": "2026-12-03T13:03:25.541Z",
+  "ends_at": "2026-12-03T17:57:42.974Z",
+  "renew": "POST /desk/beat?lease=a167915e-4af5-45af-
+12:46:26Z beat http=200 {
+ "lease": {
+  "id": "a167915e-4af5-45af-85d6-fa329ae98d5a",
+  "expires_at": "2026-12-03T13:06:27.131Z",
+  "ends_at": "2026-12-03T17:57:42.974Z",
+  "renew": "POST /desk/beat?lease=a167915e-4af5-45af-
+12:49:28Z beat http=200 {
+ "lease": {
+  "id": "a167915e-4af5-45af-85d6-fa329ae98d5a",
+  "expires_at": "2026-12-03T13:09:28.330Z",
+  "ends_at": "2026-12-03T17:57:42.974Z",
+  "renew": "POST /desk/beat?lease=a167915e-4af5-45af-
+12:52:29Z beat http=200 {
+ "lease": {
+  "id": "a167915e-4af5-45af-85d6-fa329ae98d5a",
+  "expires_at": "2026-12-03T13:12:30.130Z",
+  "ends_at": "2026-12-03T17:57:42.974Z",
+  "renew": "POST /desk/beat?lease=a167915e-4af5-45af-
+12:55:31Z beat http=200 {
+ "lease": {
+  "id": "a167915e-4af5-45af-85d6-fa329ae98d5a",
+  "expires_at": "2026-12-03T13:15:31.483Z",
+  "ends_at": "2026-12-03T17:57:42.974Z",
+  "renew": "POST /desk/beat?lease=a167915e-4af5-45af-
+12:58:32Z beat http=200 {
+ "lease": {
+  "id": "a167915e-4af5-45af-85d6-fa329ae98d5a",
+  "expires_at": "2026-12-03T13:18:32.785Z",
+  "ends_at": "2026-12-03T17:57:42.974Z",
+  "renew": "POST /desk/beat?lease=a167915e-4af5-45af-
+13:01:33Z beat http=200 {
+ "lease": {
+  "id": "a167915e-4af5-45af-85d6-fa329ae98d5a",
+  "expires_at": "2026-12-03T13:21:33.424Z",
+  "ends_at": "2026-12-03T17:57:42.974Z",
+  "renew": "POST /desk/beat?lease=a167915e-4af5-45af-
+13:04:34Z beat http=200 {
+ "lease": {
+  "id": "a167915e-4af5-45af-85d6-fa329ae98d5a",
+  "expires_at": "2026-12-03T13:24:34.774Z",
+  "ends_at": "2026-12-03T17:57:42.974Z",
+  "renew": "POST /desk/beat?lease=a167915e-4af5-45af-
+13:07:35Z beat http=200 {
+ "lease": {
+  "id": "a167915e-4af5-45af-85d6-fa329ae98d5a",
+  "expires_at": "2026-12-03T13:27:35.810Z",
+  "ends_at": "2026-12-03T17:57:42.974Z",
+  "renew": "POST /desk/beat?lease=a167915e-4af5-45af-
+13:10:36Z beat http=200 {
+ "lease": {
+  "id": "a167915e-4af5-45af-85d6-fa329ae98d5a",
+  "expires_at": "2026-12-03T13:30:36.959Z",
+  "ends_at": "2026-12-03T17:57:42.974Z",
+  "renew": "POST /desk/beat?lease=a167915e-4af5-45af-
+13:13:37Z beat http=200 {
+ "lease": {
+  "id": "a167915e-4af5-45af-85d6-fa329ae98d5a",
+  "expires_at": "2026-12-03T13:33:37.279Z",
+  "ends_at": "2026-12-03T17:57:42.974Z",
+  "renew": "POST /desk/beat?lease=a167915e-4af5-45af-
+13:16:38Z beat http=200 {
+ "lease": {
+  "id": "a167915e-4af5-45af-85d6-fa329ae98d5a",
+  "expires_at": "2026-12-03T13:36:38.482Z",
+  "ends_at": "2026-12-03T17:57:42.974Z",
+  "renew": "POST /desk/beat?lease=a167915e-4af5-45af-
+13:19:38Z beat http=200 {
+ "lease": {
+  "id": "a167915e-4af5-45af-85d6-fa329ae98d5a",
+  "expires_at": "2026-12-03T13:39:39.174Z",
+  "ends_at": "2026-12-03T17:57:42.974Z",
+  "renew": "POST /desk/beat?lease=a167915e-4af5-45af-
+13:22:39Z beat http=200 {
+ "lease": {
+  "id": "a167915e-4af5-45af-85d6-fa329ae98d5a",
+  "expires_at": "2026-12-03T13:42:39.809Z",
+  "ends_at": "2026-12-03T17:57:42.974Z",
+  "renew": "POST /desk/beat?lease=a167915e-4af5-45af-
+13:25:40Z beat http=200 {
+ "lease": {
+  "id": "a167915e-4af5-45af-85d6-fa329ae98d5a",
+  "expires_at": "2026-12-03T13:45:40.536Z",
+  "ends_at": "2026-12-03T17:57:42.974Z",
+  "renew": "POST /desk/beat?lease=a167915e-4af5-45af-
+13:28:40Z beat http=200 {
+ "lease": {
+  "id": "a167915e-4af5-45af-85d6-fa329ae98d5a",
+  "expires_at": "2026-12-03T13:48:40.723Z",
+  "ends_at": "2026-12-03T17:57:42.974Z",
+  "renew": "POST /desk/beat?lease=a167915e-4af5-45af-
+13:31:41Z beat http=200 {
+ "lease": {
+  "id": "a167915e-4af5-45af-85d6-fa329ae98d5a",
+  "expires_at": "2026-12-03T13:51:41.875Z",
+  "ends_at": "2026-12-03T17:57:42.974Z",
+  "renew": "POST /desk/beat?lease=a167915e-4af5-45af-
+13:34:42Z beat http=200 {
+ "lease": {
+  "id": "a167915e-4af5-45af-85d6-fa329ae98d5a",
+  "expires_at": "2026-12-03T13:54:42.640Z",
+  "ends_at": "2026-12-03T17:57:42.974Z",
+  "renew": "POST /desk/beat?lease=a167915e-4af5-45af-
+13:37:43Z beat http=200 {
+ "lease": {
+  "id": "a167915e-4af5-45af-85d6-fa329ae98d5a",
+  "expires_at": "2026-12-03T13:57:42.871Z",
+  "ends_at": "2026-12-03T17:57:42.974Z",
+  "renew": "POST /desk/beat?lease=a167915e-4af5-45af-
