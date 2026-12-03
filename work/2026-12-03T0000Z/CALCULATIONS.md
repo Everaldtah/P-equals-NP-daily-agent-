@@ -63,3 +63,20 @@ K1=11: 45 roots 94873 nodes, no FOUND. Over the kernel budget; K1=12 stopped. Re
 - New tools/ge/cgp.py (1+4 CGP): finds 53711 in 8 gates in 3 s, the 5-input test in 9 gates in 10 s.
   Running from 00:54Z: 127300 S=12 seed 11, 127457 S=11 seed 12, 127826 S=11 seed 13 (3000 s each).
 - cgp.py rewritten (redundant genome 3S, fitness (errors, active gates)): finds the merged 10-gate circuit of 17433716740393598975 in 16 s CPU. Old CGP runs (no result) replaced at 01:01Z by the new one (seeds 21/22/23).
+
+## L-meta-127462 (hard value, 166 pts), table 9872885456419391626, desk upper bound 14
+- CAP4=9 gedb.py: bound 10: one x2=0 -> 5-input 2475925386 (>= 9: one x3=0 -> 4-input 37770, exact 8).
+- KISSAT autox.py: synth at 10 with FAN1 2:or,4:or, started 01:09Z.
+- synth at 10 (kissat, FAN1 2:or,4:or): UNSAT at 01:13Z (4 min). Value >= 11 > certifiable 10 (= exact-leaf bound).
+- PB on 5-input leaves: `pbgen.py 5 2475925386 9`: levels 38/532/380/14/1 states (0.3 s); val 10: 38/1187/5847/2977/168/8/2
+  states, 416 KB file (3.6 s); val 11: "a run reaches the goal" (34 s) -> exact size of 2475925386 is 10 (certifiable).
+  So 127462 is certifiable at 11 = 1 + 10 if an 11-gate circuit exists. FAN1 2:or sound at S=11 (restriction x2=0 needs 10).
+- 01:17Z: kissat synth S=11 FAN1 2:or and cgp.py S=11 seed 31 started.
+
+## PB on 5-input restrictions (01:17Z)
+- 1952513448 (127457): val 10 ok (308 KB, 4 s), val 11 ok (2.5 MB, 30 s) -> needs >= 11, so 127457 value >= 12. Released.
+- 1433751584 and 326570598 (127826): val 10 "a run reaches the goal" -> exact 9; bound of 127826 stays 11.
+- 4131806926 (127300): val 10 ok (373 KB, 3 s); val 11 running.
+- 4131806926 (127300) val 11 ok (3.2 MB, 38 s); 4149698527 (127300) val 10 ok (806 KB), val 11 "a run reaches the goal"
+  (exact 10). So 127300's bound stays 2 + min(11, 10) = 12; a 12-gate circuit would make the value 12.
+- pbgen.py: PB_CHECK=1 skips the hash-collision error (check-only), PB_CHUNK (default now 48) = states per decide theorem.

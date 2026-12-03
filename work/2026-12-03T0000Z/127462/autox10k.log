@@ -1,0 +1,3 @@
+exact-leaf bound 10 synth at 10
+FAN1 ['2:or', '4:or']
+UNSAT 

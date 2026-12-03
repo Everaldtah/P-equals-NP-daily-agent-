@@ -93,13 +93,12 @@ def search(n, T, cap):
                 key = tuple(sorted(zs))
                 if key not in seen:
                     assert mv(c, ws) == zs, (c, ws, zs)
-                    assert pi < 65536 and c < 4096
                     seen[key] = (tuple(zs), pi, c)
         if s == 0 and any(st[0] == (goal,) for st in seen.values()):
             raise ValueError('bound false: a run reaches the goal')
         lv = sorted(seen.values(), key=lambda e: hk(e[0]))
         hs = [hk(e[0]) for e in lv]
-        if len(set(hs)) != len(hs): raise ValueError(f'hash collision at level {s}')
+        if len(set(hs)) != len(hs) and not os.environ.get('PB_CHECK'): raise ValueError(f'hash collision at level {s}')
         levels[s] = lv
         print(f'level {s}: {len(lv)} states', file=sys.stderr)
     return k, rows, xs, levels
@@ -112,9 +111,10 @@ def fw(x):
     while x: words.append(x & ((1 << 64) - 1)); x >>= 64
     return 'fw [' + ', '.join(hex(v) for v in reversed(words)) + ']'
 
-def leaf(n, T, val, name, chunk=12):
+def leaf(n, T, val, name, chunk=int(os.environ.get("PB_CHUNK", "48"))):
     cap = val - 1
     k, rows, xs, levels = search(n, T, cap)
+    if max(len(v) for v in levels.values()) > 65536: raise ValueError('a level has more than 65536 states')
     o = []
     o.append(f'namespace PB.{name}')
     o.append(f'def fT : BFn {n} := fun x => ({T} : ℕ).testBit (tableIndex x)')

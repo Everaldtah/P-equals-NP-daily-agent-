@@ -280,3 +280,4 @@
 - 2026-12-03 L-meta-125284 any-NOT 6x6 value 3469223224: value >= 13 (K1=12 628892 nodes); released out_of_time
 - 2026-12-03 L-meta-125379 any-NOT 6x6 value 9580529057: value >= 13 (K1=12 509348 nodes); released out_of_time
 - 2026-12-03 L-meta-125476 any-NOT 6x6 value 17753865830: value >= 13 (K1=12 675369 nodes); released out_of_time
+- 2026-12-03 L-meta-127457 6-input exact size: value >= 12 (5-input restriction needs 11, PB search); certificate 2.5 MB; released missing_lemma
