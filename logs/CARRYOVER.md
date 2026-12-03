@@ -13,11 +13,3 @@ Units a run paused on, for the next run to continue (AGENT.md, Continuing in the
   `cd $WORK && KISSAT=/tmp/kissat/build/kissat FAN1=0:and python3 -u tools/ge/synth.py 6 18392193170969391870 12`
   for 1-2 h (plus cgp.py seeds). If SAT: `tools/ge/finish.sh L-meta-127300 18392193170969391870 12 "<gates>" $WORK/127300f`.
   If UNSAT: value >= 13, not certifiable (needs 5-input leaves of 11 = 3 MB): drop.
-
-## L-meta-127826 (hard value, 140 pts) — paused by run 2026-12-03T0000Z
-- Statement: as above with table 1528258993311474272 (desk upper bound 14).
-- Done: 11 is certifiable (two on x2 -> 5-input restrictions >= 9 via 4-input leaves 23880, 5910 of exact 8). FAN1 3:or
-  sound at S=11 (x3=0 restriction needs exactly 10). No other restriction needs 10, so 12 would NOT be certifiable.
-- Missing: an 11-gate circuit. kissat no FAN1 (41 min), kissat FAN1 3:or (01:32-02:25Z), CGP (50 min): none.
-- Next step: `KISSAT=/tmp/kissat/build/kissat FAN1=3:or python3 -u tools/ge/synth.py 6 1528258993311474272 11`;
-  SAT -> finish.sh L-meta-127826 1528258993311474272 11 "<gates>" $WORK/127826f; UNSAT -> drop.

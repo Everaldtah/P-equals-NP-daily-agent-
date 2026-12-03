@@ -30,6 +30,9 @@ date instead of appending forever.
   (CAP4=9) gives the certifiable bound with exact 4-input leaves. The exact-leaf bound is now certifiable.
 - Circuit finding is the bottleneck: kissat (synth.py env KISSAT=/tmp/kissat/build/kissat; build kissat in /tmp, 1 min)
   and tools/ge/cgp.py (redundant-genome CGP, finds 10-gate optima in ~20 s CPU). S=11-12 on 6 inputs: 30+ min, often nothing.
+- Pipeline for a 6-input value unit: `CAP4=9 python3 tools/ge/gedb.py T` (bound b) -> `PB_CHECK=1 python3 tools/ge/fanchk.py T b-1`
+  (FAN1 list) -> `KISSAT=... FAN1=... synth.py 6 T b` + `cgp.py 6 T b 3000 SEED` -> if SAT `tools/ge/finish.sh UNIT T b "gates" DIR`.
+  CARRYOVER: L-meta-127300 (certifiable at 12, needs a 12-gate circuit).
 - Use pbgen on the 5-input restrictions FIRST: if a restriction needs more than the GE bound assumed, the value is higher
   (127457: restriction needed 11 -> value >= 12, stop searching at 11).
 - 6x6 one-NOT / any-NOT value units: 6 more tables tonight, all value >= 13 (K1=12 trees 300-700k nodes). Release after
@@ -38,7 +41,7 @@ date instead of appending forever.
   construction gives only 11 per crown = 47); L-meta-19703 (5x5 rep AND/OR/NOT <= 10, mask 7865809, monotone floor 11):
   tools/rep_auto.sh no longer parses the skeleton (format changed) -> run promise_sat.py rep 5 5 MASK S (MONO=0) directly.
 - Run 21 outcome: 0 results. 20 units taken; 6-input value units: 127662/127457/127462 value >= 12 (not certifiable),
-  127300 / 127826 carried over (certifiable at 12 / 11 if a circuit of that size exists). 6x6 units all >= 13.
+  127300 carried over (certifiable at 12 if a 12-gate circuit exists); 127826 was proved by someone else. 6x6 units all >= 13.
 - Kill trap again: `ps aux | grep "[c]gp.py 6" ...` in a command that also STARTS cgp.py 6 kills the shell. Write PIDs
   to a file in one command, kill in the next.
 

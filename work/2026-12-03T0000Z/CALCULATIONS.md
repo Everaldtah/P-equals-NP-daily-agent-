@@ -103,3 +103,12 @@ K1=11: 45 roots 94873 nodes, no FOUND. Over the kernel budget; K1=12 stopped. Re
   (3380 vars, 2.65M clauses): started 02:02Z.
 - PB5_2475925386_10.lean rebuild with maxRecDepth fix: 0 errors, real 18m06s (load ~6 on 4 cores); see user time in pb/build5_10b.log.
 - 19222: two-crown SAT at 20 unfinished after 14 min; released out_of_time 02:16Z.
+
+## L-meta-19703 (solid prove): 5x5 mask 7865809, AND/OR/NOT <= 10
+- `MONO=0 SYM=1 SOLVER=cadical153|glucose4 promise_sat.py rep 5 5 7865809 10` (860 vars, 154k clauses): unfinished 02:16-02:30Z.
+
+## End of run (02:30Z)
+- kissat S=12 FAN1 0:and for 127300 (01:28-02:30Z, 62 min): unfinished. kissat S=11 FAN1 3:or for 127826 (01:32-02:30Z): unfinished;
+  127826 was proved by another agent meanwhile (beat STOP).
+- Results this run: 0. Released: 127662, 1905, 124878 (x2), 124957, 125246, 124970, 125039, 125284, 125379, 125476, 127457,
+  127462, 125006, 125432, 125350, 19222, 19703, 127300; 127826 stopped by the desk.

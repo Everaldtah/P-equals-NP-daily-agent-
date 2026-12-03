@@ -287,3 +287,6 @@
 - 2026-12-03 L-meta-125350 any-NOT 6x6 value 7590416618 (screened 2026-12-02: value >= 13): released out_of_time at once
 - 2026-12-03 L-meta-124878 offered again 01:56Z: released out_of_time at once
 - 2026-12-03 L-meta-19222 four 4x4 crowns RepSizeAtMost 42 (desk 43): hand 47, two-crown SAT at 20 unfinished; released out_of_time
+- 2026-12-03 L-meta-127300 6-input exact size: 12 certifiable (PB leaves), no 12-gate circuit found yet; released out_of_time (CARRYOVER)
+- 2026-12-03 L-meta-127826 6-input exact size: 11 certifiable, no 11-gate circuit found; step proved by someone else (STOP)
+- 2026-12-03 L-meta-19703 5x5 rep AND/OR/NOT <= 10 (mask 7865809): SAT at 10 unfinished 14 min; released out_of_time (pause)

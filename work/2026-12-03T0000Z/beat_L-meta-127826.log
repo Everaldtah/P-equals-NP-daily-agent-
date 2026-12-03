@@ -40,3 +40,7 @@ note: the stop notice on GitHub could not be read; going on
 lease until 2026-12-03T02:34:21.438Z
 note: the stop notice on GitHub could not be read; going on
 lease until 2026-12-03T02:38:36.965Z
+note: the stop notice on GitHub could not be read; going on
+STOP: Stop work on this step. This step is proved and checked; nothing more is needed for it. Ask /desk/next for another step.
+note: the stop notice on GitHub could not be read; going on
+STOP: no such live lease: it expired or was released. Ask /desk/next again.

@@ -13,3 +13,4 @@
   bound = the exact-leaf bound. Tested end to end on a 5-input function (V_meta_99999__k9 test, 74 s).
 - gedb.py T: bound with merged theorems (leafdb.json, refreshed by leafdb.py from a grep of the fork) as leaves; CAP4=9 = exact leaves.
 - autox.py T [S]: exact-leaf bound bx, FAN1 constraints, synth at bx. synth.py: env KISSAT=/tmp/kissat/build/kissat uses kissat.
+- fanchk.py T V: PB-checks each 5-input restriction of a 6-input T at V (prints NEEDS>=V -> FAN1 i:or (c=0) / i:and (c=1) sound at S=V+1). Run with PB_CHECK=1. finish.sh UNIT T K "gates" DIR: value + gefile + check + submit.
