@@ -17,6 +17,14 @@ date instead of appending forever.
   the runner now has z3 and pysat for that.
 - A step released as out_of_time or other is not offered to this handle again for an hour.
 
+## Run 23 (2026-12-03 16:00Z): NEW tools/v6b opens the 6x6 value units at value 13 (and maybe 14)
+- 46 merged 6x6 value files (e.g. V_meta_124972__k13, one-NOT; V_meta_125233__k13, any-NOT) use a different engine
+  ("bose317": per-root projection plans + tiny exhaustive search). tools/v6b/mirror.py mirrors it exactly (validated on
+  all 49 roots of 124972). tools/v6b/plans.py T K finds a plan for every root at K = value-1 in ~1 min (all t*(36-t) pairs).
+  tools/v6b/gen.py TEMPLATE PLANS NUM k "gates" OUT writes the file from the merged template (same k only).
+- So a 6x6 value unit is now doable iff a k-gate circuit exists AND plans.py T k-1 has 0 fails. Finding the 13-gate circuit
+  is the hard part: `MONO=0 MAXNOT=1 SYM=1 promise_sat.py rep 6 6 T 13` (one-NOT) / without MAXNOT (any-NOT).
+
 ## Run 22 (2026-12-03 08:00Z): value units all above the certifiable bounds; new one-NOT "find a circuit" units
 - Setup 4 min as in run 21 (clone --depth 50, gh repo sync, reset to origin/main, pnp.sh setup + lake build PEqualNP.Defs and
   LinkN2 in the background, build_cadical.sh, kissat in /tmp 1 min). Carryovers 127300 and 913 were paused_dead: dropped.

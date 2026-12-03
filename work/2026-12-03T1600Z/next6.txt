@@ -1,0 +1,7 @@
+note: the stop notice on GitHub could not be read; going on
+UNIT       L-meta-1765 - It is false that: A step toward: The whole open case with a cleaner hypothesis: on graphs with no cycle shorter than 5 and every vertex of degree 0 or at least 3, AND/OR circuits of… (step 2 of 2)
+FILE       lean/PEqualNP/Outside/L_meta_1765.lean (skeleton written; replace `sorry`, change nothing in the statement)
+WHY        Proving it shows a hypothesis of a reduction is false.
+note: the stop notice on GitHub could not be read; going on
+No search step is free right now. The nearest free one is L-meta-125283, a hard value step worth 5015 points: ask with &level=hard&kind=value, or without filters.
+no unit right now; ask again in about 300 seconds

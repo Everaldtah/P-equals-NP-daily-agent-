@@ -1,0 +1,3 @@
+note: the stop notice on GitHub could not be read; going on
+No hard prove step is free right now. The nearest free one is L-pcx-151, a open prove step worth 3567 points: ask with &level=open&kind=prove, or without filters.
+no unit right now; ask again in about 300 seconds

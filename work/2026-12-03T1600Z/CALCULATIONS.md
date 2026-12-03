@@ -16,3 +16,29 @@ Restrictions (row = 32 bits, x_i=c): see 127261/ (inputs 2|x0... ; x2=0 and x4=1
 ## L-meta-42691 (solid refute 1162 pts): no circuit <= 15 for VC of graph 200266944 + parities x0^x4, x4^x5.
 Graph edges (16): 04 14 05 25 45 06 16 26 36 46 07 17 27 37 47 67.
 - `vcpar_sat.py 200266944 0 4 5 15` started 16:13Z (is the positive twin true?).
+- L-meta-127261 result: `synth.py 5 2054697072 10` (x5=1 restriction, kissat, 14 min): UNSAT -> restriction needs >= 11,
+  so value >= 12 (> certifiable 11). synth 6 T 11 (FAN1) and cgp 11 unfinished after 14-16 min (killed).
+  Structure seen: f|x4=1 does not depend on x5; f|x4=1 = x2 ? NAND(x0,x1) : x0(x1|x3); f|x4=0,x5=0 = x0 ~x1 x2 x3;
+  f|x4=0,x5=1 = x2 & ~(x1 & (x0|x3)). Released too_hard 16:24Z.
+
+## L-meta-124765 (6x6 one-NOT value, table 5013543441, value_max 17, 2618 pts)
+- `tools/v6/screen12.sh 5013543441 DIR 1 2` (3 min): K1=9,10: 0 roots; K1=11: 37 roots 1815 nodes; K1=12: 49 roots 688470 nodes,
+  no FOUND -> value >= 13 (K1=12 tree far over the kernel budget). Released too_hard 16:28Z.
+
+## L-meta-124838 (6x6 one-NOT value, table 7430355792)
+- screen12.sh (2 min): K1=11: 37 roots 1147 nodes; K1=12: 49 roots 417106 nodes, no FOUND -> value >= 13. Released too_hard 16:29Z.
+- L-meta-42691: vcpar_sat 15 (cadical) unfinished after 22 min (16:13-16:35Z). By hand: cover = x6x7*C' | (x6|x7)*A with
+  C' = x4x5 | x0x2x4 | x0x1x5, A = x0x1x2x3x4; on covers x0^x4 = NAND(x0,x4), x4^x5 = NAND(x4,x5); also both parities
+  = M&x5, M&x0 with M = NOT(x0x4x5). Hand circuit 16 gates. Lower bound needs a certificate: released missing_lemma.
+
+## NEW: tools/v6b = generator for the "bose317" 6x6 value engine (merged V_meta_124972__k13, 46 merged files)
+- That engine refutes level K = value-1 per root (subset of the 12 input signatures) by a projection plan (kill a set of
+  inputs = restrict to points where they are 0, + a p/q coordinate pair) and a tiny exhaustive search (excludes/nopt).
+- tools/v6b/mirror.py: exact Python mirror (nopt, viable, excludes, project, checkPlan, okRoot).
+  Validation: `python3 v6b_test.py V_meta_124972__k13.lean`: all 49 merged roots/plans pass, 4474 nodes total.
+- tools/v6b/plans.py T K: all (true,false) pairs (P = t*(36-t)), finds a plan per root (kill masks, most kills first).
+  124972 (T=19656571034, K=12): 49 roots, 0 fails, 16736 nodes (P=320).
+- 125002 (T=13007514466, K=12): 49 roots, 0 fails, 3005 nodes -> value 13 certifiable if a 13-gate one-NOT circuit exists.
+- tools/v6b/gen.py TEMPLATE PLANS NUM k "gates" OUT: writes the file. Test: 124972 regenerated with P=320 plans as
+  V_meta_99124972__k13 (125.5 KB), `lake env lean` started 16:35Z.
+- 125002 circuit search: `MONO=0 MAXNOT=1 SYM=1 promise_sat.py rep 6 6 13007514466 13` (cadical, glucose4, OUTOP=0) from 16:33Z.

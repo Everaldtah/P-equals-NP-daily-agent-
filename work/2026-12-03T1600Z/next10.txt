@@ -1,0 +1,3 @@
+note: the stop notice on GitHub could not be read; going on
+No open prove step is free right now. The nearest free one is L-meta-135924, a solid prove step worth 115 points: ask with &level=solid&kind=prove, or without filters.
+no unit right now; ask again in about 300 seconds

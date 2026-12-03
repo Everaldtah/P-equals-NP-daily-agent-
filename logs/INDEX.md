@@ -301,3 +301,9 @@
 - 2026-12-03 L-meta-125496 any-NOT 6x6 value 19280968448 (desk 14): K1=12 no circuit (15M nodes): value >= 13; released out_of_time
 - 2026-12-03 L-meta-134170 one-NOT <= 14 for 6x6 7677270100 (monotone 16): MAXNOT=1 SAT 14 and NOTIN sweeps unfinished; released out_of_time
 - 2026-12-03 L-meta-133912 one-NOT <= 14 for 6x6 2845780865 (monotone 16): MAXNOT=1 SAT 14 and NOTIN sweeps unfinished; released out_of_time
+- 2026-12-03 L-meta-127261 (6-input value, 3317 pts): value >= 12 > certifiable 11; released too_hard
+- 2026-12-03 L-meta-17625 (C4-free TopForm step): released missing_lemma
+- 2026-12-03 L-meta-124765 (6x6 one-NOT value): value >= 13; released too_hard
+- 2026-12-03 L-meta-1765 (warmup refute, exists-c girth-5 ownership bound): released other
+- 2026-12-03 L-meta-124838 (6x6 one-NOT value): value >= 13; released too_hard
+- 2026-12-03 L-meta-42691 (VC + parities > 15, refute): SAT 15 unfinished; released missing_lemma
