@@ -66,3 +66,7 @@ Graph edges (16): 04 14 05 25 45 06 16 26 36 46 07 17 27 37 47 67.
 - plans.py T 12: 0 fails, 3079 nodes (13 certifiable).
 - SAT 13 any-NOT kissat (plain, and OUTOP=1) from 17:20Z.
 - killed 125002 cadical runs (39-47 min, no answer) to give 125445 CPU; 125002 kissat continues.
+- tools/v6b/rep_sat.py T S: compact encoding (per-gate operand values a_p, b_p; 35k clauses at S=13 vs 457k in
+  promise_sat). Checked: {r0,r1}x{c2,c3,c4}: S=3 UNSAT, S=4 SAT (or 0 1;or 8 10;or 9 13;and 12 14). For 125445 even S=16 and
+  S=18 did not finish in 100 s (loaded machine): exact synthesis at 13+ gates on 12 inputs is slow.
+- 17:30Z: killed 125002 kissat (pair encoding, 33 min). Started rep_sat 125445 S=13 SEED=1 kissat.
