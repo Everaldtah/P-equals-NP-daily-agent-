@@ -281,3 +281,8 @@
 - 2026-12-03 L-meta-125379 any-NOT 6x6 value 9580529057: value >= 13 (K1=12 509348 nodes); released out_of_time
 - 2026-12-03 L-meta-125476 any-NOT 6x6 value 17753865830: value >= 13 (K1=12 675369 nodes); released out_of_time
 - 2026-12-03 L-meta-127457 6-input exact size: value >= 12 (5-input restriction needs 11, PB search); certificate 2.5 MB; released missing_lemma
+- 2026-12-03 L-meta-127462 6-input exact size: value >= 12 (S=11 UNSAT with FAN1 from PB-exact restrictions); released missing_lemma
+- 2026-12-03 L-meta-125006 one-NOT 6x6 value 13667211733: K1=11 1071 nodes, value >= 12 (profile of the value >= 13 tables); released out_of_time
+- 2026-12-03 L-meta-125432 any-NOT 6x6 value 14348256266: K1=11 92k nodes; released out_of_time
+- 2026-12-03 L-meta-125350 any-NOT 6x6 value 7590416618 (screened 2026-12-02: value >= 13): released out_of_time at once
+- 2026-12-03 L-meta-124878 offered again 01:56Z: released out_of_time at once

@@ -50,4 +50,23 @@ Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
 Hint: Omit it from the simp argument list.
   [apply] simp [encL]
 
-Note: This linter can be disabled with `set_option linter.
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/runner/work/P-equals-NP-daily-agent-/P-equals-NP-daily-agent-/work/2026-12-03T0000Z/pb/PB5_2475925386_10.lean:1286:16: warning: Unused tactic linter: `exact Bool.or_le_or ha hb` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/home/runner/work/P-equals-NP-daily-agent-/P-equals-NP-daily-agent-/work/2026-12-03T0000Z/pb/PB5_2475925386_10.lean:1286:44: warning: Unused tactic linter: `exact Bool.and_le_and ha hb` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/home/runner/work/P-equals-NP-daily-agent-/P-equals-NP-daily-agent-/work/2026-12-03T0000Z/pb/PB5_2475925386_10.lean:1611:4: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+/home/runner/work/P-equals-NP-daily-agent-/P-equals-NP-daily-agent-/work/2026-12-03T0000Z/pb/PB5_2475925386_10.lean:1632:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'HTl6', which is 'noncomputable'
+/home/runner/work/P-equals-NP-daily-agent-/P-equals-NP-daily-agent-/work/2026-12-03T0000Z/pb/PB5_2475925386_10.lean:1646:4: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+/home/runner/work/P-equals-NP-daily-agent-/P-equals-NP-daily-agent-/work/2026-12-03T0000Z/pb/PB5_2475925386_10.lean:1649:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'PTl6', which is 'noncomputable'
+/home/runner/work/P-equals-NP-daily-agent-/P-equals-NP-daily-agent-/work/2026-12-03T0000Z/pb/PB5_2475925386_10.lean:1659:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'PT', which is 'noncomputable'
+
+real	29m1.320s
+user	17m25.380s
+sys	0m20.973s

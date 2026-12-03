@@ -130,6 +130,7 @@ def leaf(n, T, val, name, chunk=int(os.environ.get("PB_CHUNK", "48"))):
     for s in lv:
         hs = [hk(e[0]) for e in levels[s]]
         blocks = [hs[i:i + 64] for i in range(0, len(hs), 64)]
+        o.append('set_option maxRecDepth 100000 in')
         o.append(f'def HTl{s} : List ℕ := [{", ".join(fw(pack(b + [0xffffffff] * (64 - len(b)), 32)) for b in blocks)}]')
     o.append('def NB : ℕ → ℕ')
     for s in lv: o.append(f'  | {s} => {(NN[s] + 63) // 64}')
@@ -145,6 +146,7 @@ def leaf(n, T, val, name, chunk=int(os.environ.get("PB_CHUNK", "48"))):
     for s in lv:
         es = [e[1] * 4096 + e[2] for e in levels[s]]
         blocks = [es[i:i + 64] for i in range(0, len(es), 64)]
+        o.append('set_option maxRecDepth 100000 in')
         o.append(f'def PTl{s} : List ℕ := [{", ".join(fw(pack(b, 28)) for b in blocks)}]')
     o.append('def PT (s b : ℕ) : ℕ :=\n  match s with')
     for s in lv: o.append(f'  | {s} => PTl{s}.getD b 0')

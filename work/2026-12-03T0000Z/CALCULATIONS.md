@@ -87,3 +87,11 @@ K1=11: 45 roots 94873 nodes, no FOUND. Over the kernel budget; K1=12 stopped. Re
 - 127462 (V=10): x1=0 (320020226) and x2=0 (2475925386) need >= 10 -> FAN1 1:or,2:or at S=11; kissat restarted 01:32Z.
 - 127300: x0=1 (4131806926) needs 11 = S-1 -> FAN1 0:and at S=12; kissat started 01:28Z (the run without FAN1 stopped 01:32Z).
 - 01:43Z: cgp2 runs for 127300 (S=12) and 127826 (S=11) stopped after ~23 min CPU each, no circuit (load 9 on 4 cores).
+- PB5_2475925386_10.lean (5-input val 10, 308 KB, chunk 48) build 1: 29 min wall (load 9, ~17+ min CPU), FAILED:
+  "maximum recursion depth has been reached" on the long HTl/PTl list literals (level 6: 92 blocks), then noncomputable
+  follow-ups. Fix: `set_option maxRecDepth 100000 in` before each HTl/PTl def (pbgen.py). Rebuild started 01:54Z.
+- 127462: kissat S=11 FAN1 1:or,2:or UNSAT at 01:54Z (22 min) -> value >= 12. Released missing_lemma.
+
+## L-meta-125006 (one-NOT 6x6 table 13667211733): vscreen K1=9 0, K1=10 0, K1=11 37 roots 1071 nodes, no FOUND. Released.
+
+## L-meta-125432 (any-NOT 6x6 table 14348256266): vscreen K1=9 0, K1=10 7 roots 656 nodes, K1=11 45 roots 91880 nodes, no FOUND. Released.
