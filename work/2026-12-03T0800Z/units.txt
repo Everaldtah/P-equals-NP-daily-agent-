@@ -7,3 +7,4 @@
 - L-meta-125496 (hard value 294): 6x6 any-NOT 19280968448, desk 14
 - L-meta-124778 (hard value 544): 6x6 one-NOT 5405181370, desk 18
 - L-meta-125343 (hard value 634): 6x6 any-NOT 7036029572, desk 15
+- L-meta-134170 (hard prove 280): <=14 gates one-NOT 6x6 7677270100

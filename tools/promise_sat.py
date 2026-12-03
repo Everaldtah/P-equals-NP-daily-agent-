@@ -77,6 +77,9 @@ out=N+S-1
 import os
 if os.environ.get('MONO','0') not in ('','0'):
     for g in range(S): cl.append([-OP[g][2]])
+# MAXNOT=k: at most k NOT gates (one-NOT units: MAXNOT=1 with MONO=0).
+if os.environ.get('MAXNOT','')!='':
+    enc=CardEnc.atmost(lits=[OP[g][2] for g in range(S)],bound=int(os.environ['MAXNOT']),top_id=cnt[0]); cnt[0]=max(cnt[0],enc.nv); cl+=enc.clauses
 # NOCONST=1 (rep mode only): no AND of two rows or two columns (constant 0 on the promise points).
 if os.environ.get('NOCONST') and mode=='rep':
     for g in range(S):

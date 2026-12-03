@@ -64,3 +64,13 @@ Statement: least k: 6x6 one-active-row-and-column table 5405181370, one NOT, Fan
 ## L-meta-125343 (hard value, 634 pts)
 Statement: least k: 6x6 one-active-row-and-column table 7036029572, any NOTs, FanInTwo, ReadsBack 12, size <= k, minimal. Desk 15.
 - screen12.sh: K1=9,10: 0 roots; K1=11: 37 roots 2108 nodes, no circuit (value >= 12). K1=12 from 09:22Z.
+- (125343) K1=12 (4 min): 49 roots 716k nodes, no circuit -> value >= 13. Released out_of_time 09:27Z.
+- (125496) 09:28Z killed ps12 SAT (unfinished 15 min).
+
+## L-meta-134170 (hard prove, 280 pts)
+Statement: ∃ C, FanInTwo C ∧ ReadsBack 12 C ∧ notCount C ≤ 1 ∧ C.size ≤ 14 ∧ Represents (6x6 table 7677270100) C. Known route 16.
+Table rows 001010/100001/101110/011001/100100/111000.
+- mirror NT=1 K1=11: 37 roots 1583 nodes, no circuit (so >= 12).
+- 09:27Z: vnrange K1=13 (2 processes), K1=14 (1 process) looking for FOUND; promise_sat MONO=0 MAXNOT=1 SYM=1 rep 6 6 T 14 (new MAXNOT env).
+- (134170) 09:39Z: killed mirror K1=13/14 (no root finished in 11 min); started promise_sat S=14 MAXNOT=1 with maplechrono and glucose4.
+- (134170) tools/v6/emit_onenot.py tested on the merged 16-gate monotone circuit (skeleton copy with bound 16): builds in 12 s.
