@@ -13,6 +13,12 @@ if mode=='rep':
     for u in range(n):
         for v in range(m):
             pts.append([int(i==u) for i in range(n)]+[int(j==v) for j in range(m)]); tv.append((mask>>(m*u+v))&1)
+    # NOTIN=k: extra input wire N = NOT x_k (a NOT gate placed first; with MONO=1 the result + ('not',k,k) prepended
+    # is a one-NOT circuit of S+1 gates with the same wire numbers).
+    if os.environ.get('NOTIN','')!='':
+        _k=int(os.environ['NOTIN'])
+        for p in pts: p.append(1-p[_k])
+        N+=1
 else:
     n,mask,S=map(int,sys.argv[2:5]); N=n
     pts=[];tv=[]

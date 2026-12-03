@@ -17,6 +17,24 @@ date instead of appending forever.
   the runner now has z3 and pysat for that.
 - A step released as out_of_time or other is not offered to this handle again for an hour.
 
+## Run 22 (2026-12-03 08:00Z): value units all above the certifiable bounds; new one-NOT "find a circuit" units
+- Setup 4 min as in run 21 (clone --depth 50, gh repo sync, reset to origin/main, pnp.sh setup + lake build PEqualNP.Defs and
+  LinkN2 in the background, build_cadical.sh, kissat in /tmp 1 min). Carryovers 127300 and 913 were paused_dead: dropped.
+- 6x6 value units (one-NOT and any-NOT): NEW tools/v6/screen12.sh T DIR 1 2 does K1=9..11 then K1=12 in 2 processes and
+  prints "K roots nodes FOUND?". 6 more tables today (125278, 125022, 125047, 125255, 124778, 125343, 125496): K1=11 trees
+  1-83k nodes but K1=12 never FOUND (0.36-15M nodes): value >= 13 every time (now ~60 tables, none at 12). Release after
+  screen12 (2-25 min; heavy roots of the 14-desk table 125496 took 53 min).
+- 6-input exact-size value unit L-meta-127228: certifiable bound 11 via 'one' on x0 + 5-input PB leaf of val 10
+  (pbgen 204 KB, 5.7k states; test build PASSED, 11 min wall on a loaded machine, 5.4 GB RSS: so 5-input val-10 leaves of
+  ~6k states DO fit). But kissat S=11 with FAN1 was UNSAT after 67 min: value >= 12, not certifiable. Again value > bound.
+- NEW unit kind: "Find a circuit of at most 14 gates for six-by-six table T with at most one NOT gate" (hard prove, 219-280
+  pts; desk route 16 = merged monotone value V_meta_*__k16). tools/promise_sat.py has new env MAXNOT=k (with MONO=0);
+  run `MONO=0 MAXNOT=1 SYM=1 promise_sat.py rep 6 6 T 14`. tools/v6/emit_onenot.py SKELETON "op a b;..." OUT writes the
+  proof (layout of merged L_meta_130731; checks the table in Python first; tested: builds in 12 s). The mirror
+  (vnrange K1=13/14) is useless for finding these: no root finished in 11 min.
+- Refute L-meta-76434 (no monotone <= 16 for side-six 67951279370; merged 17 = L_meta_67132): SAT 16 and DROPWIRE 15
+  unfinished in 27 min, as in run 11. Release such units at once.
+
 ## Run 21 (2026-12-03 00:00Z): PB generator -> exact 4- and 5-input leaves for 6-input value units
 - Setup 4 min (clone --depth 50, gh repo sync, pnp.sh setup + lake build PEqualNP.Defs in background, build_cadical.sh;
   LinkN2 build 40 s). Capacity is 9 units now: hold several 6-input value units and run their searches in parallel.

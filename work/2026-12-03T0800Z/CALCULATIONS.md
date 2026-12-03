@@ -74,3 +74,10 @@ Table rows 001010/100001/101110/011001/100100/111000.
 - 09:27Z: vnrange K1=13 (2 processes), K1=14 (1 process) looking for FOUND; promise_sat MONO=0 MAXNOT=1 SYM=1 rep 6 6 T 14 (new MAXNOT env).
 - (134170) 09:39Z: killed mirror K1=13/14 (no root finished in 11 min); started promise_sat S=14 MAXNOT=1 with maplechrono and glucose4.
 - (134170) tools/v6/emit_onenot.py tested on the merged 16-gate monotone circuit (skeleton copy with bound 16): builds in 12 s.
+- (125496) K1=12 finished 09:55Z (53 min, 2 processes): 56 roots, 15.0M nodes, no circuit -> value >= 13. Released out_of_time 09:55Z.
+
+## L-meta-133912 (hard prove, 219 pts)
+Statement: ∃ C, FanInTwo, ReadsBack 12, notCount <= 1, size <= 14, Represents 6x6 table 2845780865 (rows 100000/011101/010011/111001/100101/010000). Known route 16.
+- 09:56Z: promise_sat MONO=0 MAXNOT=1 SYM=1 rep 6 6 T 14 (cadical, maplechrono).
+- (134170) 09:57Z killed glucose4 S=14 run (19 min, no answer) to free a core.
+- 10:02Z: killed maplechrono S=14 runs of 134170 (24 min) and 133912 (6 min); started tools/v6/notin_sweep.sh T 13 120 (NOT on one input k=0..11, monotone S=13; new promise_sat env NOTIN=k) for both tables.

@@ -298,3 +298,4 @@
 - 2026-12-03 L-meta-127228 6-input exact size 220416132559865838: certifiable 11 (PB 5-input leaf), but S=11 UNSAT (kissat FAN1, 67 min): value >= 12; released out_of_time
 - 2026-12-03 L-meta-124778 one-NOT 6x6 value 5405181370: K1=12 no circuit (608k nodes): value >= 13; released out_of_time
 - 2026-12-03 L-meta-125343 any-NOT 6x6 value 7036029572: K1=12 no circuit (716k nodes): value >= 13; released out_of_time
+- 2026-12-03 L-meta-125496 any-NOT 6x6 value 19280968448 (desk 14): K1=12 no circuit (15M nodes): value >= 13; released out_of_time
