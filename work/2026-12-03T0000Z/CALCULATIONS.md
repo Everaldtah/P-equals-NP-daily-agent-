@@ -22,3 +22,28 @@ Statement: least k with HasCircuitSize 6 f k ∧ ∀ t, HasCircuitSize 6 f t →
 
 ## L-meta-124957 (hard value, one-NOT 6x6 table 18609705132, value_max 15)
 - tools/v6/fullscreen.sh: K1=9: 0 roots; K1=10: 6 roots 59 nodes; K1=11: 44 roots 22423 nodes, no FOUND (value >= 12); K1=12 running.
+- K1=12 (4 lanes, 900 s each): 55 roots finished, 4,845,452 nodes, no FOUND. Released out_of_time.
+
+## L-meta-1905 (hard refute): no calculation beyond reading the definitions; released missing_lemma (see log).
+## L-meta-124878: same table as run 2026-12-02 (value >= 13); released out_of_time at once.
+
+## L-meta-127300 (hard value, 223 pts), table 18392193170969391870, desk upper bound 14
+- CAP4=9 gedb.py: bound 12: two on x0 -> 5-input 4131806926 and 4149698527 (both >= 10 by one on x0=1 -> 4-input 53563, exact 9).
+- autox.py (synth.py 6 T 12, FAN1 none): started 00:29Z.
+
+## L-meta-125246 (hard value, any-NOT 6x6 table 440455019): fullscreen.sh K1=9: 0; K1=10: 7 roots 454 nodes;
+K1=11: 45 roots 94873 nodes, no FOUND. Over the kernel budget; K1=12 stopped. Released out_of_time.
+
+## gefile.py + PB leaves (GE_PB=1), end-to-end test
+- Test function: 5-input T=3520004096 = x4 AND g(x0..x3), g = 53711. `synth.py 4 53711 8` SAT in seconds:
+  "or 2 3;not 3;or 1 5;or 0 6;and 1 2;and 4 7;not 9;or 8 10"; 5-input witness = that + "and 4 12" (9 gates).
+- `GE_PB=1 gefile.py 99999 5 3520004096 9 ... pb/V_meta_99999__k9.lean 4`: 137 KB, 2 nodes; `lake env lean`: 0 errors, 1m14s.
+- PB_34101_9.lean (value-9 leaf, 208 KB): 0 errors, 6m24s (machine loaded with 5 other processes).
+
+## L-meta-124970 (hard value, one-NOT 6x6 table 19526889332)
+- vscreen.sh: K1=9 0 roots, K1=10 0 roots, K1=11 37 roots 1098 nodes, no FOUND.
+- `NN=6 NT=1 vnrange.py 19526889332 12 st 4` st=0..3: 49 roots, 373480 nodes, no FOUND (about 2 min): value >= 13. Released.
+
+## L-meta-125039 (one-NOT 6x6 table 15088035712): vscreen.sh K1=9 1 root 63 nodes; K1=10 3 roots 6101; K1=11 39 roots 706925 nodes, no FOUND. Released.
+
+## L-meta-125284 (any-NOT 6x6 table 3469223224): vscreen K1=9 0, K1=10 0, K1=11 37 roots 1693 nodes; K1=12 (vnrange 4 lanes) 49 roots 628892 nodes, no FOUND: value >= 13. Released.

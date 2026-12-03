@@ -270,3 +270,11 @@
 - 2026-12-02 L-meta-125323 any-NOT 6x6 value 5907931557: value >= 13; released out_of_time
 - 2026-12-02 L-meta-124953 one-NOT 6x6 value 18086292963: K1=11 34k nodes, K1=12 12 roots no circuit (stopped); released out_of_time
 - 2026-12-02 L-meta-124935 one-NOT 6x6 value 16380445745: K1=11 29k nodes, K1=12 46 roots no circuit; released out_of_time (pause)
+- 2026-12-03 L-meta-127662 6-input exact size: value >= 12 (synth 11 UNSAT), gate-elimination bound only 11; released missing_lemma
+- 2026-12-03 L-meta-124878 one-NOT 6x6 value (screened 2026-12-02: value >= 13): released out_of_time at once
+- 2026-12-03 L-meta-1905 C4-free 'AND gates own a star' refute: needs a lower bound over all least circuits; released missing_lemma
+- 2026-12-03 L-meta-124957 one-NOT 6x6 value 18609705132: K1=11 22k nodes, K1=12 55 roots no circuit; released out_of_time
+- 2026-12-03 L-meta-125246 any-NOT 6x6 value 440455019: K1=11 95k nodes (over budget); released out_of_time
+- 2026-12-03 L-meta-124970 one-NOT 6x6 value 19526889332: value >= 13 (K1=12 all roots, 373480 nodes); released out_of_time
+- 2026-12-03 L-meta-125039 one-NOT 6x6 value 15088035712: K1=11 707k nodes; released out_of_time
+- 2026-12-03 L-meta-125284 any-NOT 6x6 value 3469223224: value >= 13 (K1=12 628892 nodes); released out_of_time

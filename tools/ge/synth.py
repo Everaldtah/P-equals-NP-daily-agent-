@@ -76,6 +76,25 @@ for g in range(S - 1):
         i2 = idx[c2]
         for c in choices[g][i2 + 1:]:
             cl.append([-sel[g, c], -sel[g + 1, c2]])
+KIS = os.environ.get('KISSAT')  # path of a kissat binary: solve the DIMACS with it instead of pysat
+if KIS:
+    import subprocess, tempfile
+    fn = os.path.abspath(f'synth_{n}_{T}_{S}_{os.getpid()}.cnf')
+    with open(fn, 'w') as f:
+        f.write(f'p cnf {cnt[0]} {len(cl)}\n')
+        for c in cl: f.write(' '.join(map(str, c)) + ' 0\n')
+    r = subprocess.run([KIS, '-q', fn] + os.environ.get('KISSAT_OPTS', '').split(), capture_output=True, text=True)
+    os.remove(fn)
+    if r.returncode == 10:
+        m = set(int(x) for l in r.stdout.split('\n') if l.startswith('v') for x in l.split()[1:] if int(x) > 0)
+        res = []
+        for g in range(S):
+            c = next(c for c in choices[g] if sel[g, c] in m)
+            res.append(f'not {c[1]}' if c[0] == 'not' else f'{c[0]} {c[1]} {c[2]}')
+        print('SAT ' + ';'.join(res))
+    elif r.returncode == 20: print('UNSAT')
+    else: print('UNKNOWN', r.returncode)
+    sys.exit(0)
 with Solver(name=SOLV, bootstrap_with=cl) as sv:
     if sv.solve():
         m = set(l for l in sv.get_model() if l > 0)
