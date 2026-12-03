@@ -74,3 +74,13 @@ Graph edges (16): 04 14 05 25 45 06 16 26 36 46 07 17 27 37 47 67.
   -> restriction exactly 10, value in {11,12,13}. synth 6 T 11 FAN1="0:and" (kissat) unfinished at its 40 min timeout;
   cgp 11 (20 min) nothing. Released too_hard 17:53Z.
 - L-meta-125002 released out_of_time 18:03Z (13 certifiable via v6b plans; no 13-gate one-NOT circuit found in ~60 min of SAT).
+- 125258: promise_sat kissat S=13 any-NOT ended at its 4000 s timeout (18:03Z) unfinished; rep_sat S=13 SEED=3 started 18:05Z.
+
+## Pause 18:21Z
+- 125445: promise_sat any-NOT kissat S=13 (17:20-18:21Z, 61 min), rep_sat S=13 SEED=1 (17:30-18:21Z, 51 min), rep_sat
+  OUTOP=0 SEED=2 (17:53-18:21Z), topo_sat 114 shapes plain: NOTFOUND (1 min); FREE=3 (17:41-18:21Z) and HS=12 FREE=1
+  (NOTFOUND, 54 shapes) / HS=12 FREE=2 (17:44-18:21Z): unfinished. All killed at the pause; no 13-gate circuit.
+- 125258: topo_sat plain NOTFOUND (114 shapes); rep_sat S=13 SEED=3 18:05-18:21Z unfinished.
+- 125002: topo_sat MAXNOT=1 NOTFOUND (109 shapes).
+- Released L-meta-125445 and L-meta-125258 out_of_time 18:21Z; 125445 in logs/CARRYOVER.md.
+- RESULTS: 0 results this run (RESULTS.md has no lines).

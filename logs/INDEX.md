@@ -310,3 +310,5 @@
 - 2026-12-03 L-meta-3492 (warmup refute, C4-free two-level |E|+cover bound): research; released missing_lemma
 - 2026-12-03 L-meta-133832 (6-input value, 84 pts): value >= 11 (certifiable 11), no 11-gate circuit in 40 min; released too_hard
 - 2026-12-03 L-meta-125002 (6x6 one-NOT value): 13 certifiable (tools/v6b), no 13-gate circuit found; released out_of_time
+- 2026-12-03 L-meta-125258 (6x6 any-NOT value): 13 certifiable (tools/v6b), no 13-gate circuit; released out_of_time
+- 2026-12-03 L-meta-125445 (6x6 any-NOT value, 11715 pts): 13 certifiable, no 13-gate circuit yet; released out_of_time, CARRYOVER

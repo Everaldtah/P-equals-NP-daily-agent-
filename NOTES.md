@@ -21,7 +21,8 @@ date instead of appending forever.
 - 46 merged 6x6 value files (e.g. V_meta_124972__k13, one-NOT; V_meta_125233__k13, any-NOT) use a different engine
   ("bose317": per-root projection plans + tiny exhaustive search). tools/v6b/mirror.py mirrors it exactly (validated on
   all 49 roots of 124972). tools/v6b/plans.py T K finds a plan for every root at K = value-1 in ~1 min (all t*(36-t) pairs).
-  tools/v6b/gen.py TEMPLATE PLANS NUM k "gates" OUT writes the file from the merged template (same k only).
+  tools/v6b/gen.py TEMPLATE PLANS NUM k "gates" OUT writes the file from the merged template (same k only);
+  tools/v6b/fin6.sh UNIT TEMPLATE PLANS k "gates" DIR = gen + pnp.sh value + check + submit (untested end to end).
 - So a 6x6 value unit is now doable iff a k-gate circuit exists AND plans.py T k-1 has 0 fails. Finding the 13-gate circuit
   is the hard part: `MONO=0 MAXNOT=1 SYM=1 promise_sat.py rep 6 6 T 13` (one-NOT) / without MAXNOT (any-NOT).
 - Test: 124972 regenerated with all 320 pairs (16.7k mirror nodes) built in 8 min (loaded machine). All 4 tables tried today
@@ -30,6 +31,13 @@ date instead of appending forever.
 - promise_sat.py now takes KISSAT=/tmp/kissat/build/kissat (+ CNF=path): kissat instead of pysat. 13-gate SAT runs on
   these tables went 40-60+ min without an answer: START THE 13-GATE SAT FIRST, with all cores, on the unit worth most
   (any-NOT units were 11715 pts!), and take the unit early in the run.
+- tools/v6b/rep_sat.py T S: compact 6x6 synthesis CNF (35k clauses vs 457k of promise_sat; env KISSAT, SEED, OUTOP,
+  MAXNOT). tools/v6b/topo_sat.py T S [maxnot]: tries the 114 13-gate DAG shapes harvested from merged files (leaves/ops
+  free; env FREE=k frees the last k gates, HS=12 appends free gates to 12-gate shapes): 1 min plain, none fit 3 tables.
+- Run 23 outcome: 0 results. 6-input value units 127261 (value >= 12 > certifiable 11) and 133832 (certifiable 11, no
+  11-gate circuit in 40 min) released; 6x6 tables 124765/124838 value >= 13 (old screen, before v6b); 125002, 125258,
+  125445 certifiable at 13 but no 13-gate circuit in ~60-75 min of SAT. CARRYOVER: L-meta-125445.
+- Trap: `timeout N python3 ...` kills python but an orphaned kissat child keeps running: kill leftover kissat at the end.
 
 ## Run 22 (2026-12-03 08:00Z): value units all above the certifiable bounds; new one-NOT "find a circuit" units
 - Setup 4 min as in run 21 (clone --depth 50, gh repo sync, reset to origin/main, pnp.sh setup + lake build PEqualNP.Defs and

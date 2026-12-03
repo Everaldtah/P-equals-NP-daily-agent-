@@ -9,7 +9,7 @@ Units a run paused on, for the next run to continue (AGENT.md, Continuing in the
   49 roots, 0 fails, 3079 nodes). Old engine: no 12-gate circuit.
 - Missing: a 13-gate AND/OR/NOT circuit. Unfinished searches (all killed at the pause): promise_sat any-NOT S=13 kissat
   (~70 min), tools/v6b/rep_sat.py S=13 (kissat, SEED=1 ~60 min; OUTOP=0 SEED=2 ~40 min), tools/v6b/topo_sat.py with the
-  114 harvested 13-gate shapes (none fits), FREE=3 and HS=12 variants (see CALCULATIONS.md for how far they got).
+  114 harvested 13-gate shapes (none fits), FREE=3 and HS=12 variants (all unfinished after 30-60 min; see CALCULATIONS.md).
 - Next step: take it back (`tools/pnp.sh next --unit L-meta-125445`), run 13-gate SATs on all 4 cores from the first
   minute; if SAT: `tools/v6b/fin6.sh L-meta-125445 <fork>/lean/PEqualNP/Outside/V_meta_125233__k13.lean
   work/2026-12-03T1600Z/125445/plans12.json 13 "<gates>" <dir>` (gen + value + check + submit). If 13 is UNSAT the value
