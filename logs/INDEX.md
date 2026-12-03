@@ -294,3 +294,6 @@
 - 2026-12-03 L-meta-125022 one-NOT 6x6 value 17753865830: K1=12 no circuit (675k nodes): value >= 13; released out_of_time
 - 2026-12-03 L-meta-125047 one-NOT 6x6 value 19788672929: K1=12 no circuit (4.6M nodes): value >= 13; released out_of_time
 - 2026-12-03 L-meta-125255 any-NOT 6x6 value 1321587134: K1=12 no circuit (361k nodes): value >= 13; released out_of_time
+- 2026-12-03 L-meta-76434 refute no monotone <=16 side-six 67951279370: SAT 16 / DROPWIRE 15 unfinished 27 min; released out_of_time
+- 2026-12-03 L-meta-127228 6-input exact size 220416132559865838: certifiable 11 (PB 5-input leaf), but S=11 UNSAT (kissat FAN1, 67 min): value >= 12; released out_of_time
+- 2026-12-03 L-meta-124778 one-NOT 6x6 value 5405181370: K1=12 no circuit (608k nodes): value >= 13; released out_of_time

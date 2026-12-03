@@ -50,3 +50,17 @@ Merged twin of the 17 version: L_meta_67132 (17 gates).
 Statement: least k: 6x6 one-active-row-and-column table 1321587134, FanInTwo, ReadsBack 12, any NOTs, size <= k, minimal. Desk 16.
 - screen12.sh: K1=9,10: 0 roots; K1=11: 37 roots, 1078 nodes, no circuit (value >= 12). 08:59Z K1=12 in 2 processes.
 - (125255) K1=12 (2.4 min): 49 roots, 361k nodes, no circuit -> value >= 13. Released out_of_time 09:02Z.
+- (125496) screen12: K1=9: 0; K1=10: 7 roots 568 nodes; K1=11: 45 roots 83074 nodes, no circuit (value >= 12). K1=12 running from 09:04Z.
+- (76434) S=16 (full) and DROPWIRE=5 S=15: both unfinished after 27 / 24 min (cadical). Released out_of_time 09:09Z (a refute needs a certified monotone lower bound 17; no generator).
+- (127228) 09:09Z: synth.py S=11 FAN1=0:or,4:or with cadical153 (s11c.out) and maplechrono (s11m.out).
+- (125496) 09:13Z: MONO=0 SYM=1 promise_sat rep 6 6 19280968448 12 (ps12.out) alongside the mirror.
+- (127228) synth.py 6 T 11 kissat FAN1=0:or,4:or: UNSAT after 67 min (08:11-09:18Z) -> value >= 12. Certifying 12 needs 'one' on x0 with a 5-input PB leaf of val 11 (~3 MB): not possible. Released out_of_time 09:18Z.
+
+## L-meta-124778 (hard value, 544 pts)
+Statement: least k: 6x6 one-active-row-and-column table 5405181370, one NOT, FanInTwo, ReadsBack 12, size <= k, minimal. Desk 18.
+- screen12.sh: K1=9,10: 0 roots; K1=11: 37 roots 1567 nodes, no circuit (value >= 12). K1=12 from 09:18Z.
+- (124778) K1=12 (3.7 min): 49 roots 608k nodes, no circuit -> value >= 13. Released out_of_time 09:22Z.
+
+## L-meta-125343 (hard value, 634 pts)
+Statement: least k: 6x6 one-active-row-and-column table 7036029572, any NOTs, FanInTwo, ReadsBack 12, size <= k, minimal. Desk 15.
+- screen12.sh: K1=9,10: 0 roots; K1=11: 37 roots 2108 nodes, no circuit (value >= 12). K1=12 from 09:22Z.
