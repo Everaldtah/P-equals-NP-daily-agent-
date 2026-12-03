@@ -36,7 +36,7 @@ date instead of appending forever.
   free; env FREE=k frees the last k gates, HS=12 appends free gates to 12-gate shapes): 1 min plain, none fit 3 tables.
 - Run 23 outcome: 0 results. 6-input value units 127261 (value >= 12 > certifiable 11) and 133832 (certifiable 11, no
   11-gate circuit in 40 min) released; 6x6 tables 124765/124838 value >= 13 (old screen, before v6b); 125002, 125258,
-  125445 certifiable at 13 but no 13-gate circuit in ~60-75 min of SAT. CARRYOVER: L-meta-125445.
+  125445, 125394 certifiable at 13 but no 13-gate circuit found. CARRYOVER: L-meta-125445, L-meta-125394.
 - Trap: `timeout N python3 ...` kills python but an orphaned kissat child keeps running: kill leftover kissat at the end.
 
 ## Run 22 (2026-12-03 08:00Z): value units all above the certifiable bounds; new one-NOT "find a circuit" units

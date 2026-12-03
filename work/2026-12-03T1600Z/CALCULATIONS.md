@@ -84,3 +84,11 @@ Graph edges (16): 04 14 05 25 45 06 16 26 36 46 07 17 27 37 47 67.
 - 125002: topo_sat MAXNOT=1 NOTFOUND (109 shapes).
 - Released L-meta-125445 and L-meta-125258 out_of_time 18:21Z; 125445 in logs/CARRYOVER.md.
 - RESULTS: 0 results this run (RESULTS.md has no lines).
+
+## L-meta-125394 (6x6 any-NOT value, T=11026188092, value_max 16, 10515 pts), taken 18:22Z
+- plans.py T 12: 49 roots, 0 fails, 3179 nodes (13 certifiable); work/2026-12-03T1600Z/125394/plans12.json.
+- topo_sat.py T 13: NOTFOUND (114 shapes). rep_sat S=13 and S=12 (kissat) 18:22-18:30Z unfinished.
+- Released out_of_time 18:30Z (pause); added to logs/CARRYOVER.md.
+
+## L-meta-42697 (solid refute: VC of graph 258987200 + parities marks 0,4,1 need > 15 gates), taken 18:30Z
+- Lower bound with no certificate generator (as 42691); no calculation run; released out_of_time 18:31Z at the pause.

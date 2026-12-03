@@ -312,3 +312,5 @@
 - 2026-12-03 L-meta-125002 (6x6 one-NOT value): 13 certifiable (tools/v6b), no 13-gate circuit found; released out_of_time
 - 2026-12-03 L-meta-125258 (6x6 any-NOT value): 13 certifiable (tools/v6b), no 13-gate circuit; released out_of_time
 - 2026-12-03 L-meta-125445 (6x6 any-NOT value, 11715 pts): 13 certifiable, no 13-gate circuit yet; released out_of_time, CARRYOVER
+- 2026-12-03 L-meta-125394 (6x6 any-NOT value, 10515 pts): 13 certifiable, no circuit yet; released out_of_time, CARRYOVER
+- 2026-12-03 L-meta-42697 (VC + parities > 15, refute, 7837 pts): taken at the pause; released out_of_time
