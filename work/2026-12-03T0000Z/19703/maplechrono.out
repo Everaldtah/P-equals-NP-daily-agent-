@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/home/runner/work/P-equals-NP-daily-agent-/P-equals-NP-daily-agent-/tools/promise_sat.py", line 11, in <module>
+    n,m,mask,S=map(int,sys.argv[2:6]); N=n+m
+    ^^^^^^^^^^
+ValueError: not enough values to unpack (expected 4, got 0)

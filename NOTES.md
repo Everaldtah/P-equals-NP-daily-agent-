@@ -24,7 +24,8 @@ date instead of appending forever.
   byte for byte. Any arity with all inputs essential. 4-input leaves val 8: ~25 KB each (+70 KB generic once), val 9: 140 KB;
   5-input val 9: 1k states; val 10: 3-11k states, 300-800 KB (5-input val 11: 3 MB, too big). It is also an exact-size
   checker: "a run reaches the goal" = value < val (PB_CHECK=1 ignores hash collisions for that use).
-  Build times: 4-input val 8 file 40 s; 4-input val 9 file 6.4 min (loaded machine); 5-input val 10: see run log.
+  Build times: 4-input val 8 file 40 s; 4-input val 9 file 6.4 min (loaded); 5-input val 10 (10.6k states) 17 min CPU:
+  too slow for the 20-min check. Long tables need `set_option maxRecDepth 100000 in` (pbgen adds it).
 - gefile.py: GE_PB=1 (4-input leaves via PB, no GE_CAP) and GE_PB5="T:val" (5-input nodes as PB leaves). gedb.py T
   (CAP4=9) gives the certifiable bound with exact 4-input leaves. The exact-leaf bound is now certifiable.
 - Circuit finding is the bottleneck: kissat (synth.py env KISSAT=/tmp/kissat/build/kissat; build kissat in /tmp, 1 min)
@@ -33,6 +34,11 @@ date instead of appending forever.
   (127457: restriction needed 11 -> value >= 12, stop searching at 11).
 - 6x6 one-NOT / any-NOT value units: 6 more tables tonight, all value >= 13 (K1=12 trees 300-700k nodes). Release after
   vscreen.sh (1 min) unless K1 <= 11 shows FOUND; the K1=12 FOUND check (2 min, 4 cores) never hit in ~50 tables.
+- New kinds seen: L-meta-19222 (solid, RepSizeAtMost 16x16 four 4x4 crowns <= 42, desk 43; hand TH2(u_i = r_i|c_i)
+  construction gives only 11 per crown = 47); L-meta-19703 (5x5 rep AND/OR/NOT <= 10, mask 7865809, monotone floor 11):
+  tools/rep_auto.sh no longer parses the skeleton (format changed) -> run promise_sat.py rep 5 5 MASK S (MONO=0) directly.
+- Run 21 outcome: 0 results. 20 units taken; 6-input value units: 127662/127457/127462 value >= 12 (not certifiable),
+  127300 / 127826 carried over (certifiable at 12 / 11 if a circuit of that size exists). 6x6 units all >= 13.
 - Kill trap again: `ps aux | grep "[c]gp.py 6" ...` in a command that also STARTS cgp.py 6 kills the shell. Write PIDs
   to a file in one command, kill in the next.
 

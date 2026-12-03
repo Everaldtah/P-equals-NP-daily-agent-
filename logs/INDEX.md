@@ -286,3 +286,4 @@
 - 2026-12-03 L-meta-125432 any-NOT 6x6 value 14348256266: K1=11 92k nodes; released out_of_time
 - 2026-12-03 L-meta-125350 any-NOT 6x6 value 7590416618 (screened 2026-12-02: value >= 13): released out_of_time at once
 - 2026-12-03 L-meta-124878 offered again 01:56Z: released out_of_time at once
+- 2026-12-03 L-meta-19222 four 4x4 crowns RepSizeAtMost 42 (desk 43): hand 47, two-crown SAT at 20 unfinished; released out_of_time

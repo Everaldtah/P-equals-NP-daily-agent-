@@ -1,0 +1,19 @@
+Traceback (most recent call last):
+  File "<stdin>", line 5, in <module>
+AttributeError: 'NoneType' object has no attribute 'group'
+n= m= mask= S= mono=
+NO CIRCUIT FOUND
+==> /home/runner/work/P-equals-NP-daily-agent-/P-equals-NP-daily-agent-/work/2026-12-03T0000Z/19703/cadical153.out <==
+    n,m,mask,S=map(int,sys.argv[2:6]); N=n+m
+    ^^^^^^^^^^
+ValueError: not enough values to unpack (expected 4, got 0)
+
+==> /home/runner/work/P-equals-NP-daily-agent-/P-equals-NP-daily-agent-/work/2026-12-03T0000Z/19703/glucose4.out <==
+    n,m,mask,S=map(int,sys.argv[2:6]); N=n+m
+    ^^^^^^^^^^
+ValueError: not enough values to unpack (expected 4, got 0)
+
+==> /home/runner/work/P-equals-NP-daily-agent-/P-equals-NP-daily-agent-/work/2026-12-03T0000Z/19703/maplechrono.out <==
+    n,m,mask,S=map(int,sys.argv[2:6]); N=n+m
+    ^^^^^^^^^^
+ValueError: not enough values to unpack (expected 4, got 0)

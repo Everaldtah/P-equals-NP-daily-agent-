@@ -50,4 +50,14 @@ Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
 Hint: Omit it from the simp argument list.
   [apply] simp [encL]
 
-Note: This linter can be disabled with `set_option linter.
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/runner/work/P-equals-NP-daily-agent-/P-equals-NP-daily-agent-/work/2026-12-03T0000Z/pb/PB5_2475925386_10.lean:1286:16: warning: Unused tactic linter: `exact Bool.or_le_or ha hb` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/home/runner/work/P-equals-NP-daily-agent-/P-equals-NP-daily-agent-/work/2026-12-03T0000Z/pb/PB5_2475925386_10.lean:1286:44: warning: Unused tactic linter: `exact Bool.and_le_and ha hb` does not change the goal.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+
+real	18m5.835s
+user	17m1.760s
+sys	0m18.923s

@@ -95,3 +95,11 @@ K1=11: 45 roots 94873 nodes, no FOUND. Over the kernel budget; K1=12 stopped. Re
 ## L-meta-125006 (one-NOT 6x6 table 13667211733): vscreen K1=9 0, K1=10 0, K1=11 37 roots 1071 nodes, no FOUND. Released.
 
 ## L-meta-125432 (any-NOT 6x6 table 14348256266): vscreen K1=9 0, K1=10 7 roots 656 nodes, K1=11 45 roots 91880 nodes, no FOUND. Released.
+
+## L-meta-19222 (solid prove, 55 pts): RepSizeAtMost (four disjoint 4x4 crowns, 16x16) 42; desk circuit 43
+- Masks (bit 16u+v style m*u+v): one crown 4x4 = 31710; two crowns 8x8 = 8120219788758420750.
+- Hand construction: TH2(u_0..u_3) per block with u_i = r_i | c_i: 11 gates per crown, 47 total (worse than the desk's 43).
+- `MONO=1 SYM=1 promise_sat.py rep 4 4 31710 9`: unfinished in 100 s (load 7+). `... rep 8 8 8120219788758420750 20`
+  (3380 vars, 2.65M clauses): started 02:02Z.
+- PB5_2475925386_10.lean rebuild with maxRecDepth fix: 0 errors, real 18m06s (load ~6 on 4 cores); see user time in pb/build5_10b.log.
+- 19222: two-crown SAT at 20 unfinished after 14 min; released out_of_time 02:16Z.
