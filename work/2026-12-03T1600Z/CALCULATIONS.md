@@ -61,3 +61,8 @@ Graph edges (16): 04 14 05 25 45 06 16 26 36 46 07 17 27 37 47 67.
 - fanchk 9: x0=1, x1=0, x2=0, x3=1 restrictions need >= 9. synth 6 T 10 FAN1="0:and,1:or,2:or,3:and" (kissat): UNSAT in 1 min.
 - fanchk 10: x0=1 restriction 2865561504 NEEDS >= 10 -> value >= 11, and 11 certifiable via 'one' on x0 + PB 5-input leaf 10.
 - synth 6 T 11 FAN1="0:and" (kissat) + cgp 11 started 17:02Z.
+
+## L-meta-125445 (6x6 any-NOT value, T=15462172515, value_max 16, 11715 pts)
+- plans.py T 12: 0 fails, 3079 nodes (13 certifiable).
+- SAT 13 any-NOT kissat (plain, and OUTOP=1) from 17:20Z.
+- killed 125002 cadical runs (39-47 min, no answer) to give 125445 CPU; 125002 kissat continues.

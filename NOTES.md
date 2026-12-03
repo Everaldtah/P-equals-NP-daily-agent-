@@ -24,6 +24,12 @@ date instead of appending forever.
   tools/v6b/gen.py TEMPLATE PLANS NUM k "gates" OUT writes the file from the merged template (same k only).
 - So a 6x6 value unit is now doable iff a k-gate circuit exists AND plans.py T k-1 has 0 fails. Finding the 13-gate circuit
   is the hard part: `MONO=0 MAXNOT=1 SYM=1 promise_sat.py rep 6 6 T 13` (one-NOT) / without MAXNOT (any-NOT).
+- Test: 124972 regenerated with all 320 pairs (16.7k mirror nodes) built in 8 min (loaded machine). All 4 tables tried today
+  (125002, 125258, 125445, 124972) had 0 plan fails at K=12 (~3k nodes). K=13 plans: 0 fails but ~280k nodes, one root
+  (all 12 inputs) is 200k: needs a cheaper plan (tools/v6b/optroot.py, slow) before value-14 files are practical.
+- promise_sat.py now takes KISSAT=/tmp/kissat/build/kissat (+ CNF=path): kissat instead of pysat. 13-gate SAT runs on
+  these tables went 40-60+ min without an answer: START THE 13-GATE SAT FIRST, with all cores, on the unit worth most
+  (any-NOT units were 11715 pts!), and take the unit early in the run.
 
 ## Run 22 (2026-12-03 08:00Z): value units all above the certifiable bounds; new one-NOT "find a circuit" units
 - Setup 4 min as in run 21 (clone --depth 50, gh repo sync, reset to origin/main, pnp.sh setup + lake build PEqualNP.Defs and

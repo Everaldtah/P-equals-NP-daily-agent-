@@ -104,6 +104,7 @@ class Eng:
 
     def stepF(self, k1, nxt, ws):
         self.nodes += 1
+        if getattr(self, 'cap', 0) and self.nodes > self.cap: raise OverflowError
         sz = len(ws); cap = k1 + 2
         tight = (sz == cap) if self.NT else True
         if self.isGoal(ws): return True

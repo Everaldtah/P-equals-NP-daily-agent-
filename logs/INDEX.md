@@ -307,3 +307,4 @@
 - 2026-12-03 L-meta-1765 (warmup refute, exists-c girth-5 ownership bound): released other
 - 2026-12-03 L-meta-124838 (6x6 one-NOT value): value >= 13; released too_hard
 - 2026-12-03 L-meta-42691 (VC + parities > 15, refute): SAT 15 unfinished; released missing_lemma
+- 2026-12-03 L-meta-3492 (warmup refute, C4-free two-level |E|+cover bound): research; released missing_lemma
