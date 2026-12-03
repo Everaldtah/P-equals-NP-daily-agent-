@@ -299,3 +299,5 @@
 - 2026-12-03 L-meta-124778 one-NOT 6x6 value 5405181370: K1=12 no circuit (608k nodes): value >= 13; released out_of_time
 - 2026-12-03 L-meta-125343 any-NOT 6x6 value 7036029572: K1=12 no circuit (716k nodes): value >= 13; released out_of_time
 - 2026-12-03 L-meta-125496 any-NOT 6x6 value 19280968448 (desk 14): K1=12 no circuit (15M nodes): value >= 13; released out_of_time
+- 2026-12-03 L-meta-134170 one-NOT <= 14 for 6x6 7677270100 (monotone 16): MAXNOT=1 SAT 14 and NOTIN sweeps unfinished; released out_of_time
+- 2026-12-03 L-meta-133912 one-NOT <= 14 for 6x6 2845780865 (monotone 16): MAXNOT=1 SAT 14 and NOTIN sweeps unfinished; released out_of_time

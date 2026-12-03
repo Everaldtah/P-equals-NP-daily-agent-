@@ -34,6 +34,11 @@ date instead of appending forever.
   (vnrange K1=13/14) is useless for finding these: no root finished in 11 min.
 - Refute L-meta-76434 (no monotone <= 16 for side-six 67951279370; merged 17 = L_meta_67132): SAT 16 and DROPWIRE 15
   unfinished in 27 min, as in run 11. Release such units at once.
+- One-NOT "<= 14" units 134170 (7677270100) and 133912 (2845780865): MAXNOT=1 SAT at 14 unfinished (cadical 65 / 37 min);
+  NOTIN=k sweep (tools/v6/notin_sweep.sh T 13 120 DIR 0..11: NOT on one input, then monotone 13) all timed out. A NOT saving
+  2 gates over the monotone 16 may not exist. Next try: NOT of a 2-row/2-col OR, or S=14 with OUTOP splits, 1 h+ on 4 cores.
+- Run 22 outcome: 0 results; 11 units taken, all released out_of_time. Kill trap avoided: kill PIDs from a file, and
+  /proc/PID/environ shows which SOLVER a python run uses.
 
 ## Run 21 (2026-12-03 00:00Z): PB generator -> exact 4- and 5-input leaves for 6-input value units
 - Setup 4 min (clone --depth 50, gh repo sync, pnp.sh setup + lake build PEqualNP.Defs in background, build_cadical.sh;

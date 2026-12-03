@@ -81,3 +81,9 @@ Statement: ∃ C, FanInTwo, ReadsBack 12, notCount <= 1, size <= 14, Represents 
 - 09:56Z: promise_sat MONO=0 MAXNOT=1 SYM=1 rep 6 6 T 14 (cadical, maplechrono).
 - (134170) 09:57Z killed glucose4 S=14 run (19 min, no answer) to free a core.
 - 10:02Z: killed maplechrono S=14 runs of 134170 (24 min) and 133912 (6 min); started tools/v6/notin_sweep.sh T 13 120 (NOT on one input k=0..11, monotone S=13; new promise_sat env NOTIN=k) for both tables.
+- (134170, 133912) notin_sweep.sh T 13 120 for k=0..11: all 24 runs timed out at 120 s (10:01-10:25Z), no SAT.
+- (134170) promise_sat MAXNOT=1 S=14 cadical: 09:28-10:31Z, unfinished. Released out_of_time 10:31Z.
+- (133912) promise_sat MAXNOT=1 S=14 cadical: 09:56-10:31Z, unfinished. Released out_of_time 10:31Z.
+
+## Summary
+0 results. 11 units taken, all released out_of_time; carryovers 127300 and 913 were paused_dead.
