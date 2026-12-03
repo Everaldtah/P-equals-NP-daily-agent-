@@ -22,3 +22,23 @@ Represents, size <= k, and every such circuit has size >= k. Desk bound 16 (mono
 - `bash tools/v6/vscreen.sh 2901559154 125278 1` (1.6 s): K1=9: 0 roots, K1=10: 0 roots, K1=11: 37 roots 1167 nodes, no FOUND -> value >= 12.
 - 08:19Z: K1=12 search `NN=6 NT=1 vnrange.py 2901559154 12 s 2` for s=0,1 (m12_s.log).
 - (127228) Test build `lake env lean leaf_x0.lean` (PB 5-input 324673338 val 10, 204 KB): PASS, 11:03 wall, 575 s user, max RSS 5.39 GB (machine loaded with 5 other processes).
+- (127228) g1 = f|x0=1 does not depend on x4; as a 4-input function (table 4895) its exact size is 5 (gelib.exact).
+- (125278) by 08:27Z K1=12: 49 roots done, 487k nodes, no FOUND (so if value were 13 the K1=12 tree is far over the kernel budget).
+- (125278) K1=12 finished 08:31Z: all 49 roots refuted, 487k nodes, no FOUND -> value >= 13; K1=12 tree far over the ~60k-node kernel budget. Released out_of_time 08:31Z.
+
+## L-meta-125022 (hard value, 373 pts)
+Statement: least k: 6x6 one-active-row-and-column table 17753865830, FanInTwo, ReadsBack 12, notCount <= 1, size <= k
+and minimal. Desk bound 16 (monotone minimum).
+- vscreen.sh 17753865830 (1 s): K1=9,10: 0 roots; K1=11: 37 roots, 1710 nodes, no circuit -> value >= 12.
+- 08:32Z: K1=12 search in 2 processes (125022/m12_s.log).
+- (125022) K1=12 (2 processes, 4 min): 49 roots, 675k nodes, no circuit -> value >= 13, tree far over the kernel budget. Released out_of_time 08:36Z.
+
+## L-meta-125047 (hard value, 718 pts)
+Statement: as 125022 with table 19788672929 (one-NOT, 6x6 one active row and column). Desk 16.
+- screen12.sh (new tools/v6/screen12.sh): K1=9: 0 roots; K1=10: 6 roots, 49 nodes; K1=11: 44 roots, 18249 nodes, no circuit -> value >= 12.
+- 08:38Z K1=12 in 2 processes.
+
+## L-meta-76434 (solid refute, 105 pts)
+Statement: no Monotone2, ReadsBack 12 circuit of size <= 16 Represents the side-six table 67951279370 (rows 010100/001011/110001/101100/010010/111111).
+Merged twin of the 17 version: L_meta_67132 (17 gates).
+- 08:41Z: `MONO=1 SYM=1 promise_sat.py rep 6 6 67951279370 16` (cadical) started (76434/ps16.out). (127228 cgp12 killed 08:41Z, NOTFOUND by then.)

@@ -1,2 +1,5 @@
 - L-meta-127228 (hard value 235): 6-input T=220416132559865838 exact size, desk 14
 - L-meta-125278 (hard value 173): 6x6 any-NOT table 2901559154, desk 16
+- L-meta-125022 (hard value 373): 6x6 one-NOT 17753865830
+- L-meta-125047 (hard value 718): 6x6 one-NOT 19788672929
+- L-meta-76434 (solid refute 105): no monotone <=16 for side-six 67951279370 (twin 76433)
