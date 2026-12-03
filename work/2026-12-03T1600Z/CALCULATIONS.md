@@ -42,3 +42,22 @@ Graph edges (16): 04 14 05 25 45 06 16 26 36 46 07 17 27 37 47 67.
 - tools/v6b/gen.py TEMPLATE PLANS NUM k "gates" OUT: writes the file. Test: 124972 regenerated with P=320 plans as
   V_meta_99124972__k13 (125.5 KB), `lake env lean` started 16:35Z.
 - 125002 circuit search: `MONO=0 MAXNOT=1 SYM=1 promise_sat.py rep 6 6 13007514466 13` (cadical, glucose4, OUTOP=0) from 16:33Z.
+- test build V_meta_99124972__k13 (regenerated 124972, P=320): PASS, 8m17s wall, 6m29s CPU (loaded machine).
+
+## L-meta-125002 (6x6 one-NOT value, T=13007514466, value_max 17)
+- screen12.sh: K1=11 37 roots 1545 nodes; K1=12 49 roots 472413 nodes, no FOUND (old engine: value >= 13).
+- plans.py T 12: 0 fails, 3005 nodes (lower bound 13 certifiable). plans.py T 13: killed (root 4095 slow, others 4.5-6.3k nodes).
+- SAT 13 (MAXNOT=1): cadical + OUTOP=0 cadical from 16:33Z, glucose 16:33-16:56Z (killed), kissat (new KISSAT env) from 16:56Z.
+- tools/v6b/cgp_rep.py (CGP on 36-point signatures): too weak (could not find 15 for 125258 in 90 s). Not useful.
+
+## L-meta-125258 (6x6 any-NOT value, T=1547314153, value_max 16)
+- screen12.sh: K1=11 37 roots 1369 nodes; K1=12 49 roots 495750 nodes, no FOUND.
+- plans.py T 12: 0 fails, 3036 nodes. plans.py T 13: 0 fails, 279747 nodes (likely too slow for the kernel).
+- SAT 13 any-NOT: cadical from 16:37Z, kissat from 16:56Z. kissat S=16 test: unfinished in 110 s.
+
+## L-meta-133832 (solid value 84 pts): six-input T=15626911199923260416, value_max 13
+- f: x5x4=00: x1x3; 01: 1; 10: x2; 11: (x3 & ~x2) ? x0x1 : (x1 | ~x0).
+- gedb CAP4=9: bound 10 ('one',0,1) -> 5-input 2865561504 b=9 -> 4-input 44282 leaf 8.
+- fanchk 9: x0=1, x1=0, x2=0, x3=1 restrictions need >= 9. synth 6 T 10 FAN1="0:and,1:or,2:or,3:and" (kissat): UNSAT in 1 min.
+- fanchk 10: x0=1 restriction 2865561504 NEEDS >= 10 -> value >= 11, and 11 certifiable via 'one' on x0 + PB 5-input leaf 10.
+- synth 6 T 11 FAN1="0:and" (kissat) + cgp 11 started 17:02Z.

@@ -1,0 +1,7 @@
+PEqualNP/Outside/V_meta_99124972__k13.lean:2277:8: warning: The declaration 'PEqualNP.Outside.V_meta_99124972__k13' contains '__', which does not follow the mathlib naming conventions. Consider using single underscores instead.
+
+Note: This linter can be disabled with `set_option linter.style.nameCheck false`
+
+real	8m17.030s
+user	6m28.600s
+sys	0m8.685s

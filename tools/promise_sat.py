@@ -120,7 +120,23 @@ if os.environ.get('SYM'):
             for j in range(i):
                 cl.append([-A[g][i],-A[g+1][j],A[g+1][w],B[g+1][w]])
 print('vars',cnt[0],'clauses',len(cl),flush=True)
-s=Solver(name=os.environ.get('SOLVER','cadical153'),bootstrap_with=cl)
+_ks=os.environ.get('KISSAT','')
+if _ks:
+    import subprocess
+    _fn=os.environ.get('CNF','/tmp/ps_%d.cnf'%os.getpid())
+    with open(_fn,'w') as _f:
+        _f.write('p cnf %d %d\n'%(cnt[0],len(cl)))
+        for c in cl: _f.write(' '.join(map(str,c))+' 0\n')
+    _o=subprocess.run([_ks,'-q',_fn],capture_output=True,text=True).stdout
+    _sat=any(l.startswith('s SATISFIABLE') for l in _o.splitlines())
+    _M=set(int(t) for l in _o.splitlines() if l.startswith('v') for t in l.split()[1:] if int(t)>0)
+    os.remove(_fn)
+    class _S:
+        def solve(self): return _sat
+        def get_model(self): return sorted(_M)
+    s=_S()
+else:
+    s=Solver(name=os.environ.get('SOLVER','cadical153'),bootstrap_with=cl)
 if s.solve():
     M=set(x for x in s.get_model() if x>0)
     res=[]
