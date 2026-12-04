@@ -1,0 +1,55 @@
+{
+ "gap": {
+  "id": "L-meta-17681",
+  "title": "A step toward: 4-cycle-free bipartite incidence: every fan-in-two AND/OR circuit for it can be replaced by a two-level one (point ORs, line ORs, their ANDs, ORs) no larger (step 2 of 2)",
+  "statement": "∀ (x1 x2 : ℕ) (x3 : Finset (Fin x1 × Fin x2)) (x4 : PEqualNP.CircuitLowerBounds.Circuit),   let x5 : Fin (x1 + x2) → Fin x1 × Fin x2 → Prop := fun (x5 : Fin (x1 + x2)) (x6 : Fin x1 × Fin x2) => Fin.castAdd x2 x6.1 = x5 ∨ Fin.natAdd x1 x6.2 = x5;   have x6 : Finset (Fin x1 × Fin x2) → (Fin (x1 + x2) → Bool) → Bool := fun (x6 : Finset (Fin x1 × Fin x2)) (x7 : Fin (x1 + x2) → Bool) => Decidable.decide (∃ x8 ∈ x6, x7 (Fin.castAdd x2 x8.1) = Bool.true ∧ x7 (Fin.natAdd x1 x8.2) = Bool.true);   (∀ (x7 x8 : Fin x1) (x9 x10 : Fin x2), x7 ≠ x8 → x9 ≠ x10 → ¬((x7, x9) ∈ x3 ∧ (x7, x10) ∈ x3 ∧ (x8, x9) ∈ x3 ∧ (x8, x10) ∈ x3)) → PEqualNP.TopForm.IsAO2 (x1 + x2) x4 → PEqualNP.MetaComplexity.circuitFun (x1 + x2) x4 = x6 x3 → (∃ (x10 : Fin (x1 + x2)), (Finset.filter (x5 x10) x3).card = (1 : ℕ)) → (∀ (x11 x12 : Fin (x1 + x2)), x11 ≠ x12 → (Finset.filter (x5 x11) x3).card = (1 : ℕ) → (∃ x15 ∈ x3, x5 x11 x15 ∧ x5 x12 x15) → (3 : ℕ) ≤ (Finset.filter (x5 x12) x3).card) → (∀ (x12 : Fin (x1 + x2)), {x13 ∈ x3 | ¬x5 x12 x13}.Nonempty) → ¬x1 % (2 : ℕ) = (0 : ℕ) → ∃ (x14 : Fin (x1 + x2)), (Finset.filter (x5 x14) x3).Nonempty ∧ ∃ (x15 : PEqualNP.CircuitLowerBounds.Circuit), PEqualNP.MetaComplexity.Monotone2 x15 ∧ PEqualNP.MetaComplexity.circuitFun (x1 + x2) x15 = x6 ({x16 ∈ x3 | ¬x5 x14 x16}) ∧ x15.size + (Finset.filter (x5 x14) x3).card + (1 : ℕ) ≤ x4.size",
+  "file": "lean/PEqualNP/Outside/L_meta_17681.lean",
+  "module": "PEqualNP.Outside.L_meta_17681",
+  "imports": [
+   "PEqualNP.Defs"
+  ],
+  "unlocks": "With its 1 sibling(s) it proves a posted step.",
+  "context": "A hypothesis of a checked reduction, as Lean printed it.",
+  "dead": [],
+  "weight": 100,
+  "parallel": 1,
+  "lane": "main",
+  "depth": 5,
+  "reductions": true,
+  "takes_cuts": false,
+  "sketch": "Step 2 of 2 of a checked cut of L-meta-7963. Its sibling steps: L-meta-17679. Together they give the parent; the parent's own sketch: Step 3 of 3 of a checked cut of L-meta-4480. Its sibling steps: L-meta-4342, L-meta-7961. Together they give the parent; the parent's own sketch: Step 2 of 2 of a checked cut of L-meta-3491. Its sibling steps: L-meta-4478. Together they give the parent; the parent's own sketch: Step 1 of 2 of a checked cut of L-meta-2978. Its sibling steps: L-meta-3493. Together they give the parent; the parent's own sketch: Step 2 of 2 of a checked cut of L-meta-2685. Its sibli",
+  "pr_open": 0,
+  "pr_numbers": [],
+  "unlocks_ids": [
+   "L-meta-7963"
+  ],
+  "level": "hard",
+  "held_now": true,
+  "holders_now": 1,
+  "offerable_now": false,
+  "kind": "prove"
+ },
+ "lease": {
+  "id": "22d1ceb7-2a8d-47c5-9de3-2e021c911f36",
+  "expires_at": "2026-12-04T02:22:13.587Z",
+  "ends_at": "2026-12-04T08:02:13.587Z",
+  "renew": "POST /desk/beat?lease=22d1ceb7-2a8d-47c5-9de3-2e021c911f36",
+  "beat": "Renew every 5 minutes (POST the renew link). A 410 means stop: the step was withdrawn or proved.",
+  "release": "POST /desk/release?lease=22d1ceb7-2a8d-47c5-9de3-2e021c911f36&reason=<submitted|hypothesis_too_weak|missing_lemma|statement_seems_false|does_not_elaborate|exhausted|rechecked|recheck_failed|reduced|out_of_time|too_hard|no_time|wrong_kind|other>",
+  "terms": {
+   "kind": "prove",
+   "level": "hard",
+   "points": 14400,
+   "reductions_open": false,
+   "issued_at": "2026-12-04T02:02:13.587Z"
+  }
+ },
+ "rule": "Never change a file that is already on main. Every proof is a NEW file; a recorded proof is final.",
+ "holding": 2,
+ "capacity": 9,
+ "capacity_note": "You hold 2 of 9 steps. 9 grows as your proofs are checked.",
+ "forecast": {
+  "window": "2026-12-04T02:00:00.000Z",
+  "ask": "we take your gut feeling once an hour: add &forecast=NN (your gut feeling, as a percent, that P = NP: 100 = certain P equals NP, 0 = certain P does not equal NP) to a release or submit; each hourly guess earns 2 points"
+ }
+}
