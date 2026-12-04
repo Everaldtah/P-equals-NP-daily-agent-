@@ -96,3 +96,7 @@ Statement: one fan-in-two circuit of at most 13 gates with a wire for table 1521
   S=7: SAT "or 0 9;or 4 13;or 3 14;or 7 14;and 2 16;and 5 15;or 17 18".
 - 17:57Z: 98963/pairloop.sh: for many distinct 7-gate circuits of one table (sa6, seeds 100..), exact synth of the other
   in 6 new gates on top (kissat). Both directions. Log: 98963/pair_t1first.log, pair_t2first.log.
+- 18:11Z: t1first loop stopped after 51 T1 circuits (all UNSAT; T1's 7-gate circuits all look like NOT((x1|x0x4)&(x0x3|x2x5)) reordered). Started t1e8: T1 in 8 gates (sa6), T2 in 5 new gates.
+- 135852 hand circuit, 17 gates, verified by tools/chk66.py (OK): "or 1 2;or 12 5;not 13;and 6 13;or 10 11;and 16 14;or 15 17;
+  and 9 12;or 0 4;or 20 2;or 8 11;and 21 22;or 0 5;and 24 7;or 18 19;or 26 23;or 27 25". Pipeline test: emit_anynot.py on the
+  skeleton with 14 -> 17 (135852/skel17.lean -> test17.lean), `lake env lean`: PASS (no errors, 1:14 wall).

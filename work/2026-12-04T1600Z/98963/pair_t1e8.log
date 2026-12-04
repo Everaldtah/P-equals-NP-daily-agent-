@@ -1,0 +1,112 @@
+100 | and 5 2;and 6 2;and 0 3;and 0 4;or 8 7;or 9 1;and 10 11;not 12 | UNSAT
+101 | and 0 3;and 2 5;or 6 7;and 0 4;or 9 1;and 8 10;not 11 | UNSAT
+102 | and 5 2;and 0 4;or 1 7;and 3 0;or 6 9;and 8 10;not 11 | UNSAT
+103 | or 4 1;and 2 5;and 7 1;or 0 8;or 3 7;and 6 9;and 11 10;not 12 | UNSAT
+104 | or 4 1;and 2 5;or 3 7;and 6 8;and 1 7;and 0 9;or 11 10;not 12 | UNSAT
+105 | and 0 4;and 3 0;or 6 1;and 2 5;or 9 7;and 10 8;not 11 | UNSAT
+106 | and 2 5;or 1 4;and 6 1;or 6 3;and 9 0;and 7 10;or 11 8;not 12 | UNSAT
+107 | and 4 0;and 5 2;and 0 3;or 8 7;or 1 6;and 10 9;not 11 | UNSAT
+108 | and 5 2;and 0 3;and 4 0;or 6 7;or 8 1;and 9 10;not 11 | UNSAT
+109 | and 5 2;and 0 3;or 6 7;and 4 0;or 1 9;and 10 8;not 11 | UNSAT
+110 | and 2 5;and 0 3;and 0 4;or 6 7;or 1 8;and 9 10;not 11 | UNSAT
+111 | or 4 1;and 2 5;and 1 7;or 3 7;and 9 6;and 10 0;or 11 8;not 12 | UNSAT
+112 | and 4 0;or 6 1;and 5 2;and 0 7;and 7 8;and 3 9;or 11 10;not 12 | UNSAT
+113 | or 4 1;and 5 2;or 3 7;and 0 6;and 9 8;and 1 7;or 11 10;not 12 | UNSAT
+114 | and 3 0;and 2 5;and 0 4;or 1 8;or 6 7;and 9 10;not 11 | UNSAT
+115 | and 5 2;or 1 0;or 1 4;and 0 3;or 6 9;and 7 8;and 11 10;not 12 | UNSAT
+116 | and 0 4;and 0 3;or 1 6;and 5 2;or 9 7;and 10 8;not 11 | UNSAT
+117 | and 4 0;or 6 1;and 2 7;and 5 8;and 0 7;and 3 10;or 9 11;not 12 | UNSAT
+118 | and 5 2;and 3 0;and 4 0;or 7 6;or 1 8;and 10 9;not 11 | UNSAT
+119 | and 0 4;and 0 3;or 1 6;and 2 5;or 7 9;and 8 10;not 11 | UNSAT
+120 | and 3 0;and 4 0;and 5 2;or 7 1;or 8 6;and 9 10;not 11 | UNSAT
+121 | and 5 2;or 4 1;or 6 3;and 6 1;and 7 0;or 10 9;and 11 8;not 12 | UNSAT
+122 | and 0 3;and 0 4;and 2 5;or 1 7;or 8 6;and 10 9;not 11 | UNSAT
+123 | and 0 4;and 5 2;and 3 0;or 7 8;or 6 1;and 9 10;not 11 | UNSAT
+124 | and 2 5;and 0 4;or 7 1;and 3 0;or 9 6;and 10 8;not 11 | UNSAT
+125 | and 2 5;and 4 0;or 7 1;and 3 0;or 9 6;and 8 10;not 11 | UNSAT
+126 | and 3 0;and 2 5;or 6 7;and 8 1;and 0 8;and 10 4;or 11 9;not 12 | UNSAT
+127 | and 5 2;and 0 3;and 4 0;or 6 7;or 8 1;and 10 9;not 11 | UNSAT
+128 | and 0 4;and 2 5;and 3 0;or 1 6;or 7 8;and 10 9;not 11 | UNSAT
+129 | and 0 3;and 2 5;and 4 0;or 1 8;or 7 6;and 9 10;not 11 | UNSAT
+130 | and 0 4;and 2 5;and 3 0;or 8 7;and 6 9;and 9 1;or 11 10;not 12 | UNSAT
+131 | and 3 0;and 4 0;and 2 5;or 7 1;or 6 8;and 10 9;not 11 | UNSAT
+132 | and 0 3;and 4 0;and 2 5;or 6 8;or 7 1;and 9 10;not 11 | UNSAT
+133 | and 1 1;and 3 0;and 0 4;and 5 2;or 7 9;or 8 6;and 11 10;not 12 | UNSAT
+134 | and 0 4;and 5 2;and 3 0;or 8 7;or 1 6;and 9 10;not 11 | UNSAT
+135 | and 2 5;and 0 3;and 0 4;or 6 7;or 8 1;and 10 9;not 11 | UNSAT
+136 | and 0 4;or 1 6;and 5 2;and 0 3;or 8 9;and 10 7;not 11 | UNSAT
+137 | and 5 2;and 4 0;and 3 0;or 1 7;or 8 6;and 9 10;not 11 | UNSAT
+138 | or 4 1;and 6 0;or 7 1;and 5 2;and 9 8;and 7 3;or 11 10;not 12 | UNSAT
+139 | and 5 2;and 0 3;and 4 0;or 8 1;or 7 6;and 10 9;not 11 | UNSAT
+140 | and 4 0;and 2 5;or 1 6;and 3 0;or 9 7;and 10 8;not 11 | UNSAT
+141 | and 4 0;or 6 1;and 2 5;and 0 3;or 9 8;and 7 10;not 11 | UNSAT
+142 | and 2 5;and 0 3;or 7 6;and 4 0;or 9 1;and 8 10;not 11 | UNSAT
+143 | and 2 5;and 4 0;or 1 7;and 3 0;or 9 6;and 8 10;not 11 | UNSAT
+144 | and 4 0;or 6 1;and 5 2;and 3 0;or 8 9;and 7 10;not 11 | UNSAT
+145 | and 4 0;and 2 5;and 0 3;or 7 8;or 1 6;and 9 10;not 11 | UNSAT
+146 | and 4 0;and 3 0;or 6 1;and 5 2;or 9 7;and 10 8;not 11 | UNSAT
+147 | and 2 2;and 0 4;and 0 3;and 5 6;or 7 1;or 9 8;and 10 11;not 12 | UNSAT
+148 | and 0 3;or 0 1;or 1 4;and 8 7;and 5 2;or 10 6;and 11 9;not 12 | UNSAT
+149 | and 3 0;and 2 5;and 4 0;or 6 7;or 1 8;and 10 9;not 11 | UNSAT
+151 | and 4 0;and 2 5;or 1 6;or 3 7;or 0 7;and 9 8;and 11 10;not 12 | UNSAT
+152 | and 5 2;or 1 4;and 0 3;or 6 8;or 0 1;and 7 9;and 10 11;not 12 | UNSAT
+153 | and 3 0;and 2 5;and 4 0;or 6 7;or 1 8;and 9 10;not 11 | UNSAT
+155 | or 1 0;and 0 3;and 2 5;and 8 6;or 7 9;or 1 4;and 10 11;not 12 | UNSAT
+156 | and 0 3;and 5 2;and 4 0;or 8 1;or 6 7;and 10 9;not 11 | UNSAT
+157 | and 5 2;and 0 4;and 0 3;or 6 8;or 7 1;and 10 9;not 11 | UNSAT
+158 | and 3 0;and 5 2;or 6 7;and 4 0;or 1 9;not 10;not 8;or 12 11 | UNSAT
+159 | and 4 0;and 2 5;or 6 1;and 0 8;and 8 7;and 3 9;or 11 10;not 12 | UNSAT
+160 | and 4 0;or 1 6;and 5 2;and 3 0;or 9 8;and 7 10;not 11 | UNSAT
+161 | and 5 2;and 3 0;and 0 4;or 1 8;or 6 7;and 10 9;not 11 | UNSAT
+162 | and 2 5;and 1 6;or 1 4;or 7 0;or 3 6;and 8 9;and 11 10;not 12 | UNSAT
+163 | and 3 0;or 6 0;and 5 2;or 8 6;and 4 7;or 1 10;and 9 11;not 12 | UNSAT
+164 | and 5 2;and 4 0;and 0 3;or 8 6;or 7 1;and 9 10;not 11 | UNSAT
+165 | and 4 0;or 6 1;and 0 3;and 2 5;or 8 9;and 7 10;not 11 | UNSAT
+166 | and 5 2;or 1 4;and 0 7;and 1 6;or 3 6;and 8 10;or 11 9;not 12 | UNSAT
+167 | and 2 5;and 3 0;or 4 1;or 7 6;or 1 0;and 8 9;and 10 11;not 12 | UNSAT
+168 | and 3 0;and 4 0;or 1 7;and 5 2;or 6 9;and 10 8;not 11 | UNSAT
+169 | and 4 0;or 1 6;and 3 7;and 5 7;and 9 2;and 8 0;or 10 11;not 12 | UNSAT
+170 | and 3 0;and 4 0;or 7 1;and 2 5;or 6 9;and 8 10;not 11 | UNSAT
+171 | and 3 0;and 0 4;or 1 7;and 2 8;and 5 9;and 6 8;or 11 10;not 12 | UNSAT
+172 | or 1 4;and 5 2;and 1 7;and 0 6;or 7 3;and 10 9;or 11 8;not 12 | UNSAT
+173 | and 5 2;and 3 0;or 6 7;and 0 4;or 9 1;and 10 8;not 11 | UNSAT
+174 | and 5 2;and 4 0;and 0 3;or 1 7;or 8 6;and 9 10;not 11 | UNSAT
+175 | or 1 0;or 1 4;and 5 2;and 8 6;and 0 3;or 10 9;and 11 7;not 12 | UNSAT
+176 | and 5 2;and 6 1;or 1 4;and 8 0;or 3 6;and 10 9;or 11 7;not 12 | UNSAT
+177 | and 0 4;and 2 5;and 0 3;or 1 6;or 8 7;and 9 10;not 11 | UNSAT
+178 | and 3 0;and 5 2;or 7 6;and 0 4;or 9 1;and 8 10;not 11 | UNSAT
+179 | and 3 0;and 5 2;and 0 4;or 1 8;or 7 6;and 9 10;not 11 | UNSAT
+180 | and 0 3;and 2 5;or 4 1;or 6 7;and 8 9;or 0 1;and 10 11;not 12 | UNSAT
+181 | and 0 4;and 3 0;or 6 1;and 5 2;or 9 7;and 10 8;not 11 | UNSAT
+182 | and 5 2;and 1 6;or 6 3;or 0 7;or 1 4;and 9 10;and 11 8;not 12 | UNSAT
+183 | and 0 4;or 1 6;and 3 0;and 2 5;or 9 8;and 7 10;not 11 | UNSAT
+184 | and 2 5;and 3 0;or 7 6;and 4 0;or 9 1;and 8 10;not 11 | UNSAT
+185 | and 4 0;or 6 1;and 5 2;and 3 0;or 9 8;and 10 7;not 11 | UNSAT
+186 | and 4 0;and 3 0;or 6 1;and 2 5;or 9 7;and 10 8;not 11 | UNSAT
+187 | and 3 0;and 0 4;and 2 5;or 6 8;or 1 7;and 10 9;not 11 | UNSAT
+188 | and 0 4;and 2 5;or 1 6;and 3 0;or 7 9;and 10 8;not 11 | UNSAT
+189 | and 0 4;and 5 2;and 0 3;or 6 1;or 8 7;and 10 9;not 11 | UNSAT
+190 | and 2 5;and 3 0;and 4 0;or 6 7;or 8 1;and 10 9;not 11 | UNSAT
+191 | and 5 2;and 0 3;or 7 6;and 0 4;or 1 9;and 10 8;not 11 | UNSAT
+192 | and 2 5;and 0 3;or 7 6;and 0 4;or 1 9;and 8 10;not 11 | UNSAT
+193 | or 1 4;and 2 5;and 7 1;or 3 7;or 8 0;and 9 10;and 6 11;not 12 | UNSAT
+194 | and 0 3;and 4 0;and 2 5;or 7 1;not 9;or 8 6;not 11;or 10 12 | UNSAT
+195 | and 3 0;and 2 5;or 7 6;and 4 0;or 9 1;and 10 8;not 11 | UNSAT
+197 | and 5 2;and 4 0;or 7 1;and 0 3;or 9 6;and 10 8;not 11 | UNSAT
+199 | and 4 0;and 0 3;or 1 6;and 2 5;or 9 7;and 10 8;not 11 | UNSAT
+201 | and 0 3;and 5 2;and 4 0;or 6 7;or 1 8;and 9 10;not 11 | UNSAT
+202 | and 2 5;or 3 6;and 4 0;or 1 8;or 6 0;and 7 9;and 11 10;not 12 | UNSAT
+203 | and 3 0;and 4 0;and 5 2;or 6 8;or 7 1;and 10 9;not 11 | UNSAT
+204 | and 3 0;and 5 2;and 0 4;or 6 7;or 1 8;and 10 9;not 11 | UNSAT
+205 | and 0 4;or 1 6;and 2 5;and 3 0;or 8 9;not 7;not 10;or 12 11 | UNSAT
+206 | and 0 3;and 0 4;or 7 1;and 2 5;or 9 6;and 10 8;not 11 | UNSAT
+207 | or 1 4;and 5 2;or 7 3;and 0 8;and 1 7;and 9 6;or 10 11;not 12 | UNSAT
+208 | and 0 4;and 5 2;or 0 7;or 3 7;or 1 6;and 8 10;and 11 9;not 12 | UNSAT
+209 | and 2 5;or 3 6;and 7 0;and 6 1;or 4 1;and 10 8;or 11 9;not 12 | UNSAT
+210 | and 0 4;or 1 6;and 7 0;and 2 7;and 8 3;and 5 9;or 10 11;not 12 | UNSAT
+211 | or 4 1;and 0 6;and 7 3;and 2 5;or 7 1;and 10 9;or 11 8;not 12 | UNSAT
+212 | and 4 0;or 1 6;and 0 3;and 2 5;or 8 9;and 7 10;not 11 | UNSAT
+214 | and 0 4;and 3 0;and 5 2;or 6 1;or 7 8;and 10 9;not 11 | UNSAT
+215 | and 0 4;and 0 3;and 2 5;or 7 8;or 6 1;and 9 10;not 11 | UNSAT
+216 | and 3 0;and 5 2;and 0 4;or 1 8;or 7 6;and 10 9;not 11 | UNSAT
+217 | and 5 2;or 4 1;and 3 0;or 0 1;or 8 6;and 10 7;and 9 11;not 12 | UNSAT
