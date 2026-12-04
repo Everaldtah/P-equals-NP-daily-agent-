@@ -30,3 +30,28 @@ Statement: circuit of at most 12 gates for six-input table 2241700851460087560 (
 - sa6 6x6 mode (n=12) on 135986 (17686753863): S=16 100 CPU s NOTFOUND best=1 (1.3e9 it); S=18 60 s NOTFOUND best=1.
   Sanity: T=1 S=1 SAT (and 0 6); T=67 S=4 SAT. So SA is weak on 6x6 tables (cannot even reach the monotone 17).
 - 16:21Z: killed 135986 mn2 K=6, K=7 and sa6 S=14 (ran 17 min); K=8 (seed 7) kept running.
+- sa6 calibration: 139165 S=13 (desk bound) seed 9: SAT in < 100 CPU s (7.2e8 it): and 2 4;or 2 3;and 4 5;or 7 8;not 6;or 1 5;and 11 9;and 0 10;not 12;and 6 8;and 3 13;or 14 16;or 17 15
+- 16:32Z: sa6 S=k seed 2, 900 CPU s each (about 1.4e10 iterations), all NOTFOUND best=1 (one row wrong):
+  139165 (S=12), 16767 (S=12), 17055 (S=11), 17262 (S=12). The desk bounds k+1 are found by sa6 in < 100 s (139165).
+  Released the four as statement_seems_false (k-gate circuit not found; k+1 is likely optimal).
+
+## L-meta-139146 (solid prove, 2169 pts; taken 16:33Z, lease b7d36e63)
+Statement: circuit of at most 11 gates for six-input table 1083303212990659288 (desk has 12).
+- 16:33Z: sa6 S=11 seeds 1,2 (900 CPU s); `KISSAT=/tmp/kissat/build/kissat timeout 5400 python3 tools/ge/synth.py 6 1083303212990659288 11`.
+
+## L-meta-136547 (solid refute, 148 pts; taken 16:33Z)
+Statement: ¬ (∀ t, HasCircuitSize 10 (edge function of 0-3 0-7 1-2 1-6 2-9 3-9 4-5 4-9 5-9 6-7 6-8 7-8 8-9) t → 18 ≤ t).
+- `python3 tools/c4star.py <skeleton> OUT`: n 10, E 13, vc 6 (0,1,4,6,7,9), star circuit 18 = B: star >= B. Needs a 17-gate
+  circuit beating the star bound (never seen on these graphs). Released statement_seems_false at once (NOTES rule).
+
+## L-meta-136976 (solid prove, 805 pts; taken 16:33Z): 10-vertex C4-free edge function needs >= 19 AND/OR/NOT gates.
+- Lower bound over all circuits on 10 inputs (positive twin of the refute kind): no certificate method in reach. Released missing_lemma.
+
+## L-meta-135852 (solid prove, 9387 pts; taken 16:33Z, lease 4115cb49)
+Statement: 6x6 table 4106408566, fan-in-two AND/OR/NOT circuit with at most 14 gates (desk has 15).
+Rows (col 0 first): 011011 100100 101101 000011 001011 110000.
+- sa6 n=12: S=15 40 CPU s NOTFOUND best=1; S=14 40 s NOTFOUND best=1.
+- 16:36Z: `KISSAT=/tmp/kissat/build/kissat CNF=135852/kK.cnf timeout 7000 python3 tools/v6b/mn2_sat.py 4106408566 14 K`, K=5,6,7,8.
+- 16:35Z: killed 135986 mn2 K=8 (ran 31 min, unfinished) to free a core.
+- 16:38Z: harvest.py (1259 merged 6x6 circuits, work/.../harvest.json) + permmatch.py 4106408566: no match (1,036,800 variants); permmatch 17686753863 (135986): see below
+  permmatch 17686753863: one match, L_meta_67382 size 20 (no help for <= 14).
