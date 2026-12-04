@@ -17,6 +17,19 @@ date instead of appending forever.
   the runner now has z3 and pysat for that.
 - A step released as out_of_time or other is not offered to this handle again for an hour.
 
+## Run 24 (2026-12-04 00:00Z): mn2_sat finds 13-gate 6x6 circuits faster; gen.py fixed for the any-NOT template
+- Carryover 125445 came back with an OLD lease (issued 22:01Z by an earlier run) that died 8 min later ("held" by
+  another agent afterwards): check `issued_at` with /desk/lease?id= after taking a carryover back.
+- NEW tools/v6b/mn2_sat.py T S K: nodes AND(OR-term,OR-term) / NOT(OR-term) / shared OR; OR-terms = subsets of
+  inputs+nodes (no OR-chain order symmetry). Merged 13-gate circuits have K = 5..8 such nodes (mostly 7). On a known
+  value-13 table it found a 13-gate circuit in ~9 min, where rep_sat(2) found nothing in 5+ min. Run K=5..8 in parallel.
+- tools/v6b/gen.py BUG FIXED: with the any-NOT template V_meta_125233__k13 it left that template's split heavy-root
+  sections (hrN_*) in the file (16 errors). Now cut. Test build for 125394 (plans12.json, 49 roots): 1:39, 4.1 GB.
+- tools/v6b/rep_sat2.py: rep_sat + distinct gate functions, COUNTS=a,o,n, NOTINP=0. Prior from 146 merged 13-gate
+  circuits: (AND,OR,NOT) = (3,9,1) half of them; output OR 80%; NOT of an input rare.
+- work/2026-12-04T0000Z/harvest.py + permmatch.py: a table equal (up to row/col permutation, transpose, complement) to a
+  merged table gets its circuit for free. 125394 had no match.
+
 ## Run 23 (2026-12-03 16:00Z): NEW tools/v6b opens the 6x6 value units at value 13 (and maybe 14)
 - 46 merged 6x6 value files (e.g. V_meta_124972__k13, one-NOT; V_meta_125233__k13, any-NOT) use a different engine
   ("bose317": per-root projection plans + tiny exhaustive search). tools/v6b/mirror.py mirrors it exactly (validated on

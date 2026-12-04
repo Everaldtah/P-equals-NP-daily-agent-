@@ -42,3 +42,9 @@
 - Pipeline test: gen.py (template V_meta_125233__k13, plans12.json of 125394, a dummy circuit) -> lake env lean: 16 errors
   (2:26 wall): the template's split heavy-root sections hr3/hr6/hr22/hr55 (old table) were left in. FIX in tools/v6b/gen.py:
   cut from the first `def hrN_root` too. Rebuild test started 00:41:35Z (expect only the upper-circuit error).
+- Rebuild test: only the expected upperRep error (dummy circuit); 1:39 wall, 4.1 GB RSS: pipeline OK for 125394.
+- 00:44Z killed rep_sat2 e391 (26 min, unfinished); started mn2_sat K=5 (ANDSYM=1) S=13.
+- 00:59Z killed mn2 K=8 (21 min, unfinished); started mn2 S=14 K=6 (calibration / seed for window search).
+- mn2_sat.py: env FIXED="gates" (kept gates become free items). NEW tools/v6b/window.py T S "gates": keep a
+  predecessor-closed subset of a known circuit, re-synthesise the rest (mn2 FIXED, K<=4, pysat, TO s each).
+  Sanity: 1820 FIXED="or 0 1" S=3 K=1 SAT, S=2 UNSAT; window.py on the 13-gate benchmark circuit at S=13 OK.

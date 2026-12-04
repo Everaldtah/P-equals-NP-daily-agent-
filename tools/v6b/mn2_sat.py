@@ -13,6 +13,14 @@ for i in range(6):
     for j in range(6):
         pts.append([1 if k == i else 0 for k in range(6)] + [1 if k == j else 0 for k in range(6)])
         tv.append((T >> (6 * i + j)) & 1)
+# env FIXED="op a b;..." (fan-in-2 gates, wires 12+): kept gates; their wires become free items; S counts new gates only
+FIXED = [g.split() for g in os.environ.get('FIXED', '').split(';') if g.strip()]
+for p in range(P):
+    wv = pts[p]
+    for g in FIXED:
+        a = wv[int(g[1])]
+        wv.append(1 - a if g[0] == 'not' else (a & wv[int(g[2])] if g[0] == 'and' else a | wv[int(g[2])]))
+N = 12 + len(FIXED)
 cnt = [0]
 def nv(): cnt[0] += 1; return cnt[0]
 cl = []
@@ -100,11 +108,11 @@ else:
     s = Solver(name='cadical153', bootstrap_with=cl)
     sat = s.solve(); M = set(x for x in (s.get_model() or []) if x > 0)
 if not sat: print('UNSAT'); sys.exit(0)
-gates = []; wire = {i: i for i in range(N)}
+gates = [(g[0], int(g[1]), int(g[-1])) for g in FIXED]; wire = {i: i for i in range(N)}
 def orchain(items):
     cur = items[0]
     for y in items[1:]:
-        gates.append(('or', cur, y)); cur = N + len(gates) - 1
+        gates.append(('or', cur, y)); cur = 11 + len(gates)
     return cur
 for k in range(K):
     t1 = [wire[x] for x in range(N + k) if sel[k, 0][x] in M]
@@ -115,10 +123,10 @@ for k in range(K):
         a = orchain(t1); gates.append(('not', a, a))
     else:
         orchain(t1)
-    wire[N + k] = N + len(gates) - 1
+    wire[N + k] = 11 + len(gates)
 ok = True
 for p in range(P):
-    wv = list(pts[p])
+    wv = list(pts[p][:12])
     for o, i, j in gates: wv.append(wv[i] & wv[j] if o == 'and' else wv[i] | wv[j] if o == 'or' else 1 - wv[i])
     ok &= wv[-1] == tv[p]
 print('verified', ok, 'gates', len(gates))
