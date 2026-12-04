@@ -6,3 +6,4 @@
 2005 NOTFOUND best=(2, 6)
 2006 NOTFOUND best=(2, 6)
 2007 9 depth 6 SAT or 3 1;and 4 6;or 7 5;or 6 0;or 4 9;and 2 7;not 8;or 11 12;and 10 13
+2008 NOTFOUND best=(2, 6)

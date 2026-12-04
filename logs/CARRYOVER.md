@@ -20,21 +20,20 @@ Units a run paused on, for the next run to continue (AGENT.md, Continuing in the
   <fork>/lean/PEqualNP/Outside/L_meta_134170.lean "<gates>" <out>`, then `tools/pnp.sh check`
   and `submit`. If all K = 5..8 come back UNSAT, a 14-gate circuit has no ≤8-node mn2 form
   (K=9+ or a different method would be needed); weigh releasing rather than burning more runs.
+- Run 2026-12-04T0800Z (same handle, in parallel with the Muse run): kissat mn2 MAXNOT=1 S=14 K=6, K=7 ran
+  08:07-09:47Z (100 min) unfinished. So K=6/7 have now had ~3.5 h with two solvers: try K=5 and K=8 first.
 
-## L-meta-125002 (hard value, one-NOT 6x6, 14400 pts at lease time; paused 02:30Z by run 2026-12-04T0000Z)
-- Statement: "Six-by-six table 13007514466 needs exactly VALUE AND/OR/NOT gates with at most one NOT and at most two
-  earlier wires per gate on one active row and column" (value_max 16).
-- Done: 13 certifiable (work/2026-12-03T1600Z/125002/plans12.json, 0 fails; pipeline build-tested with the one-NOT
-  template). mn2 (MAXNOT=1, S=13): K=5 UNSAT. K=6/7/8 ran 50 min unfinished (work/2026-12-04T0000Z/125002/).
-- Next step: take it back (`tools/pnp.sh next --unit L-meta-125002`; check issued_at with /desk/lease?id=), then at once
-  `MAXNOT=1 KISSAT=/tmp/kissat/build/kissat CNF=<dir>/m2kK.cnf python3 tools/v6b/mn2_sat.py 13007514466 13 K` for
-  K = 6, 7, 8 (+ a second seed of K=7), timeout ~2 h. On SAT: `tools/v6b/fin6.sh L-meta-125002
-  <fork>/lean/PEqualNP/Outside/V_meta_124972__k13.lean work/2026-12-03T1600Z/125002/plans12.json 13 "<gates>" <dir>`.
-  If all K = 6..8 come back UNSAT, the value is >= 14 (plans13 is 334k nodes: too big) and the unit should be dropped.
-- Note: Muse run 2026-12-04T0700Z tried to take it back 07:04Z; the desk refused ("not free to you now
-  (held)": another agent holds it). Retry later; check issued_at if it comes back.
+## L-meta-135986 (solid prove, 279 pts; paused 10:35Z by run 2026-12-04T0800Z)
+- Statement: ∃ C, FanInTwo C ∧ ReadsBack 12 C ∧ C.size ≤ 14 ∧ Represents (fun i j => testBit 17686753863 (6i+j)) C
+  (any number of NOT gates). Rows 111000 100100 111001 101100 011110 000010. Monotone value 17 (V_meta_124536__k17),
+  any-NOT >= 12 (L_meta_130898).
+- Done: `KISSAT=/tmp/kissat/build/kissat CNF=<dir>/kK.cnf python3 tools/v6b/mn2_sat.py 17686753863 14 K` (no MAXNOT):
+  K=6,7 ran 09:33-10:35Z, K=5,8 ran 09:47-10:35Z, all unfinished (work/2026-12-04T0800Z/135986/). Proof writer ready and
+  tested: `python3 tools/v6/emit_anynot.py <skeleton> "<gates>" OUT`.
+- Next step: take it back (`tools/pnp.sh next --unit L-meta-135986`, check issued_at), start K=5..8 again at once (other
+  seeds: SEED=3) for up to 2 h; on SAT emit, `tools/submit_one.sh L-meta-135986 OUT`. Drop it if nothing after 2 h.
 
-## L-meta-17681 (hard prove, 14400 pts; released missing_lemma 02:46Z by Muse run 2026-12-04T0200Z)
+## L-meta-17681 (not retried by run 2026-12-04T0800Z; hard prove, 14400 pts; released missing_lemma 02:46Z by Muse run 2026-12-04T0200Z)
 - Statement: 4-cycle-free bipartite incidence peeling step (step 2 of 2 of a cut of L-meta-7963):
   for n=x1 points, m=x2 lines, E=x3 C4-free, any IsAO2 circuit C computing f_E, if some wire has
   degree exactly 1, its pair-partner has degree >= 3, every wire misses a pair, and n is odd,

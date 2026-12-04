@@ -151,3 +151,37 @@ c4star.py: E 13, vc 6, star 18 = bound 18. Released statement_seems_false.
 
 ## L-lib-20169 (warmup prove, 10 pts; 10:11Z)
 Parallel signed paths colour counts, closed computation. decide +kernel builds; PR 176755.
+
+## L-meta-135953 (solid prove, 1692 pts; lease 9bcf963a, 10:14Z)
+Statement: ∃ C, FanInTwo C ∧ ReadsBack 6 C ∧ C.size = 9 ∧ C.depth 6 ≤ 5 ∧ C computes 6-input table 17347865768673673198.
+- New env DEPTH=d in tools/ge/synth.py (output depth <= d; unary "depth >= t" vars pushed up along selected operands).
+- `synth.py 6 T 9` (no depth bound): SAT, or 1 3;and 4 6;and 2 7;or 4 6;or 0 9;or 5 7;not 11;and 10 12;or 8 13 (depth 6).
+- `DEPTH=6 synth.py 6 T 9`: SAT (or 1 3;or 4 6;or 0 7;and 4 6;and 2 9;or 5 9;not 11;or 10 12;and 8 13), depth 6 (23 s).
+- `DEPTH=5 synth.py 6 T 9`: UNSAT (< 2 min). Symmetry breaking (all gates used, no NOT of NOT, no repeated operand,
+  adjacent independent gates ordered) keeps depth, and at the minimum size 9 no gate can be dead or constant.
+- CGP dsearch (cgp.py 9-gate tries, depth check): only depth-6 circuits.
+- Released statement_seems_false 10:25Z: no 9-gate circuit of depth <= 5 exists (exact search).
+- L-lib-17174, L-meta-139244: cgp 2 seeds each 09:58-10:15Z (killed for CPU), no k-gate circuit. Released statement_seems_false 10:25Z.
+- L-lib-16631: cgp seed 1 (10:00-10:20Z) printed nothing (killed by timeout under load). Released statement_seems_false 10:25Z.
+- L-lib-16505: cgp best (0, 12) = desk bound; L-lib-16966: best (0, 13). Released statement_seems_false 10:25Z.
+
+## L-meta-139219 (solid prove, 242 pts; 10:25Z)
+<= 12 gates for 6-input table 18443798189916063928; known 13.
+- 10:25Z cgp.py 6 T 12 480 seeds 1, 2 (L=60).
+
+## L-meta-9755 (open prove, 14400 pts; 10:26Z)
+HasCircuitSize 10 (edge function of 0-4 0-5 1-2 1-6 2-3 2-7 3-4 3-8 4-9 5-7 5-8 6-8 6-9 7-9) 18. Triangle-free, C4-free,
+E 14, vc 6 -> star 19. Asks one below the star bound (as the C4-free refutes). Released statement_seems_false 10:27Z.
+
+## L-meta-136833 (solid refute, 207 pts; 10:26Z)
+c4star.py: E 14, vc 6, star 19 = bound 19. Released statement_seems_false.
+
+## L-meta-139208 (solid prove, 363 pts; 10:26Z)
+<= 12 gates for 6-input table 10055221863422055170; known 13. cgp.py seed 1, 380 s.
+- emit_depth6.py test: skel_test.lean (bound 6) + the DEPTH=6 circuit -> test_d6.lean builds in 21 s.
+- L-meta-139219: cgp seeds 1, 2 (480 s): best (0, 13). L-meta-139208: cgp seed 1 (380 s): best (0, 13).
+
+## Pause 10:33Z
+All searches killed (125002 mn2 K=7 S=13 SEED=7 08:07-10:33Z unfinished; 135986 mn2 S=14 K=5..8 unfinished).
+Released out_of_time: L-meta-125002, L-meta-135986 (in CARRYOVER), L-meta-139219, L-meta-139208 (short, taken late).
+Results this run: 7 (RESULTS.md).

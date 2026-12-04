@@ -17,7 +17,7 @@ date instead of appending forever.
   the runner now has z3 and pysat for that.
 - A step released as out_of_time or other is not offered to this handle again for an hour.
 
-## Run 25 (2026-12-04 08:00Z): QUICK POINTS = closed-computation L-lib units (decide +kernel)
+## Run 25 (2026-12-04 08:00Z): 7 results; QUICK POINTS = closed-computation L-lib units (decide +kernel)
 - "Count colourings and shared colours for a two-block chain ..." and "Blue bead counts on the N-bead ring ... with bead 1
   red/green" (L-lib-187xx/193xx/196xx/197xx/198xx/199xx, solid prove, 30-34 pts): the statement is a closed `let ...`
   computation. `tools/decide_unit.sh UNIT $WORK/<id>` replaces `sorry` by `decide +kernel`, builds (15-25 s) and submits
@@ -30,10 +30,19 @@ date instead of appending forever.
   k+1): cgp.py 6 T k (2 seeds, 20 min) never found k (best always = desk's k+1) on 8 tables; synth.py S=12 runs > 50 min.
   Proof writer ready: `python3 tools/emit_hcs_table.py UNIT 6 T k "gates" OUT` (tested, builds 22 s). Give them 20 min of
   CGP, then release statement_seems_false.
+- "An optimal k-gate circuit of depth at most d for six-input table T" (L-meta-1359xx, 1692 pts!): tools/ge/synth.py now
+  takes env DEPTH=d. `DEPTH=d synth.py 6 T k` answers in < 2 min; L-meta-135953 was UNSAT at depth 5 (depth 6 SAT):
+  statement_seems_false. If SAT: `python3 tools/emit_depth6.py SKELETON "gates" OUT` (layout of merged L_meta_135968;
+  tested: a depth-6 test file builds in 21 s) then submit_one.sh. Take these first: big points, minutes of work.
+- "An AND/OR/NOT circuit ... at most k gates computes the edge function of the listed graph on 10 vertices" (L-meta-9755,
+  open, 14400 pts): star bound E+vc-1 was k+1 (triangle/C4-free): released statement_seems_false. c4star.py logic applies.
 - 6x6 "Build an unrestricted fan-in-two circuit of at most 14 gates" (any NOT, L-meta-135986, 279 pts): mn2_sat.py T 14 K
   (no MAXNOT); proof writer tools/v6/emit_anynot.py SKELETON "gates" OUT (tested).
-- L-meta-134170 (one-NOT <= 14, 12490 pts) had a lease issued 07:04Z to this handle outside the logged runs; it was ended
-  by someone else at ~09:15Z ("passed"). mn2 S=14 K=6,7: 100 min, nothing.
+- A "Muse run" works with the SAME handle in parallel (it held L-meta-134170 from 07:04Z, released out_of_time 09:14Z;
+  the desk then said "not free to you now (passed)" = the one-hour block). `next` hands its leases to us too: check
+  logs/CARRYOVER.md and git log for Muse commits before working on a unit `next` returns unasked.
+- Run 25 outcome: 7 PRs (6 decide units + L-lib-18772), ~30 units taken. CARRYOVER: L-meta-135986 only (125002 dropped
+  after ~5 h of mn2 over two runs). Kill leftover kissat at the end (done by PID file this run).
 - Beat loop: with 6+ units held, one cycle takes ~5.5 min (each beat ~18 s): keep the sleep at <= 200 s.
 
 ## Run 24 (2026-12-04 00:00Z): mn2_sat finds 13-gate 6x6 circuits faster; gen.py fixed for the any-NOT template

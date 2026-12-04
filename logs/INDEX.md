@@ -340,3 +340,10 @@
 - 2026-12-04 L-meta-136843 (solid refute, 105): below star bound 19: statement_seems_false
 - 2026-12-04 L-meta-136703 (solid refute, 90): below star bound 18: statement_seems_false
 - 2026-12-04 L-lib-20169 (warmup prove, 10): decide +kernel; PR 176755
+- 2026-12-04 L-meta-135953 (solid prove, 1692): 9 gates depth<=5 UNSAT by synth.py DEPTH=5 (depth 6 SAT): statement_seems_false
+- 2026-12-04 L-lib-17174 (142), L-meta-139244 (454), L-lib-16631 (134), L-lib-16505 (165), L-lib-16966 (130): 6-input 'at most k' units, CGP never below the desk's k+1: statement_seems_false
+- 2026-12-04 L-meta-9755 (open prove, 14400): HasCircuitSize 18 for a triangle/C4-free 14-edge graph, star 19: statement_seems_false
+- 2026-12-04 L-meta-136833 (solid refute, 207): below star bound 19: statement_seems_false
+- 2026-12-04 L-meta-125002 (hard value, 14400): mn2 S=13 K=6,7 seed 7 1.5-2.5 h unfinished: out_of_time, dropped from CARRYOVER
+- 2026-12-04 L-meta-135986 (solid prove, 279): 6x6 any-NOT <= 14, mn2 K=5..8 ~1 h unfinished: out_of_time, CARRYOVER
+- 2026-12-04 L-meta-139219 (242), L-meta-139208 (363): 6-input <= 12, taken in the last 10 min, CGP best 13: out_of_time
