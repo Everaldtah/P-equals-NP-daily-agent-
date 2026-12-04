@@ -98,3 +98,30 @@ Same unit as 2026-12-03 (logs/2026-12-03-L-meta-1905.md): needs a lower bound ov
 ## L-lib-17217 (solid prove, 113 pts; 09:36Z)
 HasCircuitSize 6 (testBit 6148751528578528048 (tableIndex x)) 12; known 13.
 - 09:36Z cgp.py 6 T 12 1300 seeds 1, 2 (L=60).
+- L-meta-134170: lease ended ~09:15Z by someone else (beat 09:12 OK until 09:32, beat 09:17 "no such live lease");
+  `next --unit` says "not free to you now (passed)". mn2 K=6,7 at S=14 ran 08:07-09:47Z (100 min) unfinished; killed.
+- L-meta-135986: 09:47Z mn2 K=5, 8 added (cores freed from 134170).
+- L-lib-16820: cgp seeds 1, 2 (1400 s): best (0, 12) and (1, 11).
+- L-lib-16820 released statement_seems_false 09:48Z.
+
+## L-lib-19729 (solid prove, 30 pts; 09:48Z)
+Bead-ring bins, closed computation. tools/decide_unit.sh: decide +kernel builds; PR 176107.
+
+## L-lib-19616 (solid prove, 30 pts; 09:51Z)
+Bead-ring bins, closed computation. decide +kernel builds; PR 176197.
+
+## L-lib-19891 (solid prove, 30 pts; 09:55Z)
+Bead-ring bins, closed computation. decide +kernel builds; PR 176388.
+- L-lib-17217: cgp seeds 1, 2 (1300 s): best (0, 14), (2, 10). Released statement_seems_false 09:58Z.
+
+## L-lib-17174 (solid prove, 142 pts; 09:58Z)
+HasCircuitSize 6 (testBit 18445336632936343587 (tableIndex x)) 12; known 13.
+- 09:58Z cgp.py 6 T 12 1200 seeds 1, 2 (L=60).
+
+## L-meta-139244 (solid prove, 454 pts; 09:59Z)
+HasCircuitSize-style: <= 12 gates for 6-input table 9218445857257302778; known 13.
+- 09:59Z cgp.py 6 T 12 1200 seeds 1, 2 (L=60).
+
+## L-lib-16631 (solid prove, 134 pts; 10:00Z)
+<= 11 gates for 6-input table 18214650397531273079; known 12.
+- 10:00Z cgp.py 6 T 11 1200 seed 1 (L=60).

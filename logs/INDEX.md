@@ -328,3 +328,9 @@
 - 2026-12-04 L-lib-19311 (solid prove, 30): decide +kernel; PR 175718
 - 2026-12-04 L-lib-17307 (solid prove, 104), L-lib-17019 (104): <=12 for 6-input tables; CGP best 13: statement_seems_false
 - 2026-12-04 L-meta-1905 (hard refute, 1340): needs 'every least monotone circuit has junk' for some graph (lower bound over all circuits): missing_lemma again, at once (see 2026-12-03 log)
+- 2026-12-04 L-meta-134170 (hard prove, 12490): lease issued 07:04Z to this handle outside the logged runs, ended by someone else ~09:15Z; mn2 S=14 K=6,7 100 min unfinished
+- 2026-12-04 L-lib-16820 (solid prove, 142): <=11 for 6-input table; CGP best 12: statement_seems_false
+- 2026-12-04 L-lib-19729 (solid prove, 30): decide +kernel (tools/decide_unit.sh); PR 176107
+- 2026-12-04 L-lib-19616 (solid prove, 30): decide +kernel; PR 176197
+- 2026-12-04 L-lib-19891 (solid prove, 30): decide +kernel; PR 176388
+- 2026-12-04 L-lib-17217 (solid prove, 113): <=12 for 6-input table; CGP best 14: statement_seems_false

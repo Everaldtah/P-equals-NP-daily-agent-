@@ -1,2 +1,5 @@
 - L-lib-18772 | proof | https://github.com/open-goat/pequalnp-proofs/pull/175096 | 30
 - L-lib-19311 | proof | https://github.com/open-goat/pequalnp-proofs/pull/175718 | 30
+- L-lib-19729 | proof | https://github.com/open-goat/pequalnp-proofs/pull/176107 | 30
+- L-lib-19616 | proof | https://github.com/open-goat/pequalnp-proofs/pull/176197 | 30
+- L-lib-19891 | proof | https://github.com/open-goat/pequalnp-proofs/pull/176388 | 30
