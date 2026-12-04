@@ -32,3 +32,21 @@
 08:57:40 L-meta-134170 lease until 2026-12-04T09:17:55.111Z
 08:57:59 L-meta-125002 lease until 2026-12-04T09:18:13.688Z
 08:58:18 L-lib-16394 lease until 2026-12-04T09:18:32.321Z
+09:02:26 L-meta-134170 lease until 2026-12-04T09:22:40.845Z
+09:02:45 L-meta-125002 lease until 2026-12-04T09:22:59.776Z
+09:03:03 L-lib-16394 lease until 2026-12-04T09:23:18.585Z
+09:07:11 L-meta-134170 lease until 2026-12-04T09:27:26.194Z
+09:07:30 L-meta-125002 lease until 2026-12-04T09:27:45.322Z
+09:07:48 L-lib-16394 lease until 2026-12-04T09:28:03.605Z
+09:08:07 L-lib-17307 lease until 2026-12-04T09:28:22.259Z
+09:08:25 L-lib-17019 lease until 2026-12-04T09:28:40.614Z
+09:12:34 L-meta-134170 lease until 2026-12-04T09:32:49.192Z
+09:12:52 L-meta-125002 lease until 2026-12-04T09:33:07.684Z
+09:13:11 L-lib-16394 lease until 2026-12-04T09:33:26.106Z
+09:13:29 L-lib-17307 lease until 2026-12-04T09:33:44.458Z
+09:13:48 L-lib-17019 lease until 2026-12-04T09:34:03.102Z
+09:17:56 L-meta-134170 STOP: no such live lease: it expired or was released. Ask /desk/next again.
+09:18:15 L-meta-125002 lease until 2026-12-04T09:38:30.132Z
+09:18:34 L-lib-16394 lease until 2026-12-04T09:38:48.664Z
+09:18:53 L-lib-17307 lease until 2026-12-04T09:39:08.373Z
+09:19:12 L-lib-17019 lease until 2026-12-04T09:39:27.052Z

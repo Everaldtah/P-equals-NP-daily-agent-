@@ -320,3 +320,6 @@
 - 2026-12-04 L-meta-125002 (6x6 one-NOT value, 14400 pts): 13 certifiable; mn2 S=13 K=5 UNSAT, K=6-8 unfinished 50 min; released out_of_time, CARRYOVER
 - 2026-12-04 L-meta-136967 (solid refute, 53): released statement_seems_false (star bound 19 = E+vc-1 looks tight)
 - 2026-12-04 L-meta-136382 (solid prove, 75): 10-vertex C4-free lower bound >= 17 (gate elimination certificate, merged ones 260-520 KB): released missing_lemma at once
+- 2026-12-04 L-lib-18772 (solid prove, 30): decide +kernel; PR 175096
+- 2026-12-04 L-meta-136805 (solid refute, 178): star bound 18 tight on small cases (C5/C6/P5 exact UNSAT at star-1): statement_seems_false
+- 2026-12-04 L-meta-137057 (solid refute, 148): asks below the star bound 20: statement_seems_false
