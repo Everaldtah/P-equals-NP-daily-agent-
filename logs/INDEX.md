@@ -317,3 +317,4 @@
 - 2026-12-04 L-meta-125394 (6x6 any-NOT value, 14400 pts): 13 certifiable, no 13-gate circuit (mn2/rep_sat2 SAT 1 h); released out_of_time
 - 2026-12-04 L-meta-125445 (carryover): old lease died at 00:13Z, then held by another agent; dropped
 - 2026-12-04 L-meta-19158 (solid prove, general n: NOT->monotone within 2n-5): n=3 holds, n=4 105/192 classes no counterexample; released missing_lemma
+- 2026-12-04 L-meta-125002 (6x6 one-NOT value, 14400 pts): 13 certifiable; mn2 S=13 K=5 UNSAT, K=6-8 unfinished 50 min; released out_of_time, CARRYOVER

@@ -18,6 +18,9 @@ date instead of appending forever.
 - A step released as out_of_time or other is not offered to this handle again for an hour.
 
 ## Run 24 (2026-12-04 00:00Z): mn2_sat finds 13-gate 6x6 circuits faster; gen.py fixed for the any-NOT template
+- Run 24 outcome: 0 results. 125394 (any-NOT) and 125002 (one-NOT) 6x6 value units: 13 certifiable, but mn2/rep_sat2
+  found no 13-gate circuit in ~1 h each (125002: K=5 UNSAT; K=6-8 open, CARRYOVER). 125394 dropped (even 15-16 gates
+  hard to find). L-meta-19158 released missing_lemma. Next run: take back 125002 and run K=6,7,8 for 2 h from minute 1.
 - Carryover 125445 came back with an OLD lease (issued 22:01Z by an earlier run) that died 8 min later ("held" by
   another agent afterwards): check `issued_at` with /desk/lease?id= after taking a carryover back.
 - NEW tools/v6b/mn2_sat.py T S K: nodes AND(OR-term,OR-term) / NOT(OR-term) / shared OR; OR-terms = subsets of
@@ -31,10 +34,10 @@ date instead of appending forever.
   end; its pieces are tested). Pipeline build tests passed for any-NOT (125233 template) and one-NOT (124972 template).
 - tools/v6b/window.py T S "gates": keep a predecessor-closed part of a known circuit, re-synthesise the rest (mn2 FIXED).
 - Hard tables: on 125394 even S=15/16 circuits were not found in 8-15 min by mn2 (a merged value-11 table: seconds).
-  If S=15 is not found within ~5 min, the table is probably not value 13: release early.
+  A slow S=15 may mean the value is above 13 (unproven): weigh releasing early.
 - L-meta-19158 (solid prove, "NOT circuit -> monotone within 2n-5" for all n): general theorem; n=3 holds (max gap 1),
   n=4 105/192 classes within +3 (work/2026-12-04T0000Z/19158/gap.py). Release missing_lemma at once.
-- work/2026-12-04T0000Z/harvest.py + permmatch.py: a table equal (up to row/col permutation, transpose, complement) to a
+- tools/v6b/harvest.py (writes harvest.json in the cwd) + permmatch.py T: a table equal (up to row/col permutation, transpose, complement) to a
   merged table gets its circuit for free. 125394 had no match.
 
 ## Run 23 (2026-12-03 16:00Z): NEW tools/v6b opens the 6x6 value units at value 13 (and maybe 14)

@@ -14,11 +14,11 @@
   c: complement table 53257304220 S=12 MAXNOT=1 (= NOT output, 13 gates with <= 2 NOTs).
 - 00:15Z d: MAXNOT=1 NOTOUT=1 S=13 SEED=4.
 - 00:13:46Z beat: "no such live lease" (lease issued 2026-12-03T22:01Z, live false); next --unit says "held" by another.
-  Dropped; the four searches a-d killed at 00:17Z (unfinished, ~6 min each).
+  Dropped; the four searches a-d killed at 00:15Z (unfinished, ~6 min each).
 
 ## L-meta-125394 (carryover; hard value, any-NOT 6x6, T=11026188092, 14400 pts), taken back 00:15:47Z
 - Table: r0 {2,3,4,5}; r1 {2,3,4}; r2 {2,5}; r3 {0,2,3}; r4 {0,4}; r5 {1,3}. 13 certifiable (work/2026-12-03T1600Z/125394/plans12.json).
-- 00:18Z started a-d as for 125445 (rep_sat2 kissat, timeout 7000 s): a MAXNOT=2 OUTOP=0 S=13; b MAXNOT=2 OUTOP=1 S=13;
+- 00:16Z started a-d as for 125445 (rep_sat2 kissat, timeout 7000 s): a MAXNOT=2 OUTOP=0 S=13; b MAXNOT=2 OUTOP=1 S=13;
   c complement 57693288643 S=12 MAXNOT=1; d MAXNOT=1 NOTOUT=1 S=13.
 - harvest prior (141 merged 13-gate 6x6 circuits): op counts (AND,OR,NOT) = (3,9,1) 76, (3,10,0) 23, (2,10,1) 20,
   (4,8,1) 11, (2,11,0) 5, (2,9,2) 3, (3,8,2) 2; output op OR 117, AND 20, NOT 4; a NOT reads an input in 5 of 141.
@@ -72,3 +72,9 @@
 - build3 (one-NOT template, plans12 of 125002, dummy circuit): only the upper-circuit errors (ReadsBack/Represents of the dummy); 1:39 wall. Pipeline OK.
 - 01:48Z mn2 MAXNOT=1 S=14 K=6 (seed for window.py).
 - 02:13Z mn2 MAXNOT=1 S=13 K=5: UNSAT (33 min). Started K=7 SEED=7 on the freed core.
+- Pause 02:30Z: mn2 MAXNOT=1 S=13 K=6, K=7 (50 min), K=8 (50 min), K=7 SEED=7 (17 min), S=14 K=6 (42 min): all
+  unfinished, killed. K=5 at S=13: UNSAT (33 min). Released L-meta-125002 out_of_time 02:30Z; in logs/CARRYOVER.md.
+
+## Run summary
+- 0 results (RESULTS.md empty). Units: 125445 (lease died, dropped), 125394 (out_of_time), 19158 (missing_lemma),
+  125002 (out_of_time, carried over).
