@@ -1,0 +1,119 @@
+/home/runner/work/P-equals-NP-daily-agent-/P-equals-NP-daily-agent-/work/2026-12-04T0000Z/gentest/V_meta_125394__k13.lean:2175:0: error: Not a definitional equality: the left-hand side
+  List.take 1 (List.drop 3 ROOTSL)
+is not definitionally equal to the right-hand side
+  [hr3_root]
+/home/runner/work/P-equals-NP-daily-agent-/P-equals-NP-daily-agent-/work/2026-12-04T0000Z/gentest/V_meta_125394__k13.lean:2175:58: error: Type mismatch
+  rfl
+has type
+  ?m.11 = ?m.11
+but is expected to have type
+  List.take 1 (List.drop 3 ROOTSL) = [hr3_root]
+/home/runner/work/P-equals-NP-daily-agent-/P-equals-NP-daily-agent-/work/2026-12-04T0000Z/gentest/V_meta_125394__k13.lean:2178:56: error: Tactic `decide` proved that the proposition
+  plan hr3_root = (465, 29, 109)
+is false
+/home/runner/work/P-equals-NP-daily-agent-/P-equals-NP-daily-agent-/work/2026-12-04T0000Z/gentest/V_meta_125394__k13.lean:2181:95: error: Tactic `decide` proved that the proposition
+  lost (project (M2 ^^^ maskOf 465 INP2P) 29 109) hr3_root.toFinset = 4
+is false
+/home/runner/work/P-equals-NP-daily-agent-/P-equals-NP-daily-agent-/work/2026-12-04T0000Z/gentest/V_meta_125394__k13.lean:2197:29: error: Tactic `decide` proved that the proposition
+  decide (29 < P ∧ P ≤ 109 ∧ 109 < 2 * P) = true
+is false
+/home/runner/work/P-equals-NP-daily-agent-/P-equals-NP-daily-agent-/work/2026-12-04T0000Z/gentest/V_meta_125394__k13.lean:2205:0: error: Not a definitional equality: the left-hand side
+  List.take 1 (List.drop 6 ROOTSL)
+is not definitionally equal to the right-hand side
+  [hr6_root]
+/home/runner/work/P-equals-NP-daily-agent-/P-equals-NP-daily-agent-/work/2026-12-04T0000Z/gentest/V_meta_125394__k13.lean:2205:58: error: Type mismatch
+  rfl
+has type
+  ?m.11 = ?m.11
+but is expected to have type
+  List.take 1 (List.drop 6 ROOTSL) = [hr6_root]
+/home/runner/work/P-equals-NP-daily-agent-/P-equals-NP-daily-agent-/work/2026-12-04T0000Z/gentest/V_meta_125394__k13.lean:2208:55: error: Tactic `decide` proved that the proposition
+  plan hr6_root = (1308, 0, 95)
+is false
+/home/runner/work/P-equals-NP-daily-agent-/P-equals-NP-daily-agent-/work/2026-12-04T0000Z/gentest/V_meta_125394__k13.lean:2217:98: error: Tactic `decide` proved that the proposition
+  ((List.take 60 hr6_xs.sublists).all fun l => !viable 8 l || !nopt 8 l) = true
+is false
+/home/runner/work/P-equals-NP-daily-agent-/P-equals-NP-daily-agent-/work/2026-12-04T0000Z/gentest/V_meta_125394__k13.lean:2220:107: error: Tactic `decide` proved that the proposition
+  ((List.take 2 (List.drop 60 hr6_xs.sublists)).all fun l => !viable 8 l || !nopt 8 l) = true
+is false
+/home/runner/work/P-equals-NP-daily-agent-/P-equals-NP-daily-agent-/work/2026-12-04T0000Z/gentest/V_meta_125394__k13.lean:2223:107: error: Tactic `decide` proved that the proposition
+  ((List.take 1 (List.drop 62 hr6_xs.sublists)).all fun l => !viable 8 l || !nopt 8 l) = true
+is false
+/home/runner/work/P-equals-NP-daily-agent-/P-equals-NP-daily-agent-/work/2026-12-04T0000Z/gentest/V_meta_125394__k13.lean:2226:98: error: Tactic `decide` proved that the proposition
+  ((List.drop 63 hr6_xs.sublists).all fun l => !viable 8 l || !nopt 8 l) = true
+is false
+/home/runner/work/P-equals-NP-daily-agent-/P-equals-NP-daily-agent-/work/2026-12-04T0000Z/gentest/V_meta_125394__k13.lean:2235:29: error: Tactic `decide` proved that the proposition
+  decide (0 < P ∧ P ≤ 95 ∧ 95 < 2 * P) = true
+is false
+/home/runner/work/P-equals-NP-daily-agent-/P-equals-NP-daily-agent-/work/2026-12-04T0000Z/gentest/V_meta_125394__k13.lean:2243:0: error: Not a definitional equality: the left-hand side
+  List.take 1 (List.drop 22 ROOTSL)
+is not definitionally equal to the right-hand side
+  [hr22_root]
+/home/runner/work/P-equals-NP-daily-agent-/P-equals-NP-daily-agent-/work/2026-12-04T0000Z/gentest/V_meta_125394__k13.lean:2243:61: error: Type mismatch
+  rfl
+has type
+  ?m.11 = ?m.11
+but is expected to have type
+  List.take 1 (List.drop 22 ROOTSL) = [hr22_root]
+/home/runner/work/P-equals-NP-daily-agent-/P-equals-NP-daily-agent-/work/2026-12-04T0000Z/gentest/V_meta_125394__k13.lean:2246:57: error: Tactic `decide` proved that the proposition
+  plan hr22_root = (1292, 0, 95)
+is false
+/home/runner/work/P-equals-NP-daily-agent-/P-equals-NP-daily-agent-/work/2026-12-04T0000Z/gentest/V_meta_125394__k13.lean:2249:96: error: Tactic `decide` proved that the proposition
+  lost (project (M2 ^^^ maskOf 1292 INP2P) 0 95) hr22_root.toFinset = 4
+is false
+/home/runner/work/P-equals-NP-daily-agent-/P-equals-NP-daily-agent-/work/2026-12-04T0000Z/gentest/V_meta_125394__k13.lean:2265:29: error: Tactic `decide` proved that the proposition
+  decide (0 < P ∧ P ≤ 95 ∧ 95 < 2 * P) = true
+is false
+/home/runner/work/P-equals-NP-daily-agent-/P-equals-NP-daily-agent-/work/2026-12-04T0000Z/gentest/V_meta_125394__k13.lean:2273:0: error: Not a definitional equality: the left-hand side
+  List.take 1 (List.drop 55 ROOTSL)
+is not definitionally equal to the right-hand side
+  [hr55_root]
+/home/runner/work/P-equals-NP-daily-agent-/P-equals-NP-daily-agent-/work/2026-12-04T0000Z/gentest/V_meta_125394__k13.lean:2273:61: error: Type mismatch
+  rfl
+has type
+  ?m.11 = ?m.11
+but is expected to have type
+  List.take 1 (List.drop 55 ROOTSL) = [hr55_root]
+/home/runner/work/P-equals-NP-daily-agent-/P-equals-NP-daily-agent-/work/2026-12-04T0000Z/gentest/V_meta_125394__k13.lean:2276:56: error: Tactic `decide` proved that the proposition
+  plan hr55_root = (788, 0, 95)
+is false
+/home/runner/work/P-equals-NP-daily-agent-/P-equals-NP-daily-agent-/work/2026-12-04T0000Z/gentest/V_meta_125394__k13.lean:2279:95: error: Tactic `decide` proved that the proposition
+  lost (project (M2 ^^^ maskOf 788 INP2P) 0 95) hr55_root.toFinset = 4
+is false
+/home/runner/work/P-equals-NP-daily-agent-/P-equals-NP-daily-agent-/work/2026-12-04T0000Z/gentest/V_meta_125394__k13.lean:2294:110: error: Tactic `decide` proved that the proposition
+  ((List.take 4 (List.drop 187 hr55_xs.sublists)).all fun l => !viable 8 l || !nopt 8 l) = true
+is false
+/home/runner/work/P-equals-NP-daily-agent-/P-equals-NP-daily-agent-/work/2026-12-04T0000Z/gentest/V_meta_125394__k13.lean:2335:29: error: Tactic `decide` proved that the proposition
+  decide (0 < P ∧ P ≤ 95 ∧ 95 < 2 * P) = true
+is false
+/home/runner/work/P-equals-NP-daily-agent-/P-equals-NP-daily-agent-/work/2026-12-04T0000Z/gentest/V_meta_125394__k13.lean:2445:2: error: Tactic `decide` proved that the proposition
+  Represents.Represents (fun i j => Nat.testBit 11026188092 (6 * ↑i + ↑j)) upperCircuit
+is false
+/home/runner/work/P-equals-NP-daily-agent-/P-equals-NP-daily-agent-/work/2026-12-04T0000Z/gentest/V_meta_125394__k13.lean:2452:8: warning: The declaration 'PEqualNP.Outside.V_meta_125394__k13' contains '__', which does not follow the mathlib naming conventions. Consider using single underscores instead.
+
+Note: This linter can be disabled with `set_option linter.style.nameCheck false`
+Command exited with non-zero status 1
+	Command being timed: "lake env lean /home/runner/work/P-equals-NP-daily-agent-/P-equals-NP-daily-agent-/work/2026-12-04T0000Z/gentest/V_meta_125394__k13.lean"
+	User time (seconds): 113.37
+	System time (seconds): 4.01
+	Percent of CPU this job got: 80%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 2:26.30
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 4186176
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 4496
+	Minor (reclaiming a frame) page faults: 437300
+	Voluntary context switches: 55772
+	Involuntary context switches: 37987
+	Swaps: 0
+	File system inputs: 737248
+	File system outputs: 16
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 1
+BUILD_END

@@ -25,3 +25,20 @@
 - rep_sat2.py new env COUNTS=a,o,n (exact op counts), NOTINP=0. Sanity 1820 S=4: COUNTS=1,2,1 UNSAT, COUNTS=1,3,0 SAT.
 - 00:18Z: killed a, c, d (1-2 min, unfinished; outputs deleted). Kept b (MAXNOT=2 OUTOP=1). Started cubes (OUTOP=1 NOTINP=0):
   e391 COUNTS=3,9,1; e2101 COUNTS=2,10,1; e481 COUNTS=4,8,1 (timeout 7000 s).
+- harvest.py now also reads the `gates := [⟨GateOp.op, [a, b]⟩, ...] output := n` format: 1253 circuits (146 k13).
+- permmatch.py 11026188092 (all 1,036,800 row/col permutations x transpose, and complements) vs the 1253 harvested
+  tables: no match.
+- NEW tools/v6b/mn_sat.py T S K: multi-input AND/OR nodes + NOT nodes (K nodes, cost = sum(items-1) + #NOT <= S).
+  Sanity 1820: (S,K)=(4,3) SAT verified; (3,3), (3,2), (4,2) UNSAT.
+- 00:19Z benchmark: mn_sat 9938394685 (merged value 13, its circuit has K=11 nodes) S=13 K=11, kissat, nice 5, timeout 900.
+- 00:29Z mn_sat benchmark K=11 killed after 10 min (unfinished).
+- NEW tools/v6b/mn2_sat.py T S K: nodes = AND(OR-term, OR-term) / NOT(OR-term) / shared OR(term); OR-terms are subsets
+  of inputs+earlier nodes (no OR-chain order symmetry). The 146 merged 13-gate circuits have K = 4 (2), 5 (22), 6 (32),
+  7 (58), 8 (29), 9 (3) such nodes. Sanity 1820: (S,K)=(4,1) SAT; (3,1),(3,2),(4,2) UNSAT.
+- Benchmark 9938394685 (merged value 13) S=13 K=5: SAT in ~9 min wall (~7 min CPU, shared core), verified 13 gates:
+  or 5 7;not 12;or 3 6;or 1 9;or 15 11;or 8 14;and 16 17;or 4 18;not 19;or 10 20;or 9 13;or 22 14;and 21 23.
+  (rep_sat2 on the same table S=13: no answer in 5 min.)
+- 00:39Z 125394: killed rep_sat2 b, e2101, e481 (21 min, unfinished). Kept e391. Started mn2_sat S=13 K=6, 7, 8 (kissat, timeout 7000).
+- Pipeline test: gen.py (template V_meta_125233__k13, plans12.json of 125394, a dummy circuit) -> lake env lean: 16 errors
+  (2:26 wall): the template's split heavy-root sections hr3/hr6/hr22/hr55 (old table) were left in. FIX in tools/v6b/gen.py:
+  cut from the first `def hrN_root` too. Rebuild test started 00:41:35Z (expect only the upper-circuit error).

@@ -55,6 +55,9 @@ rbody = ',\n  '.join('[%s]' % ', '.join('bigNat_%d' % (4 + i) for i in r) for r 
 s = re.sub(r'def ROOTSL : List \(List ℕ\) := \[.*?\]\]\n', 'def ROOTSL : List (List ℕ) := [\n  %s]\n' % rbody, s, flags=re.S)
 # groups
 gstart = s.index('set_option maxRecDepth 100000 in\nset_option maxHeartbeats 0 in\ntheorem group0')
+# templates with split heavy roots (hrN_* sections before group0, e.g. V_meta_125233__k13): drop those sections too
+mh = re.search(r'\ndef hr\d+_root ', s)
+if mh and mh.start() < gstart: gstart = mh.start() + 1
 gend = s.index('theorem roots_no_live')
 n = len(roots); starts = list(range(0, n, G))
 gl = []

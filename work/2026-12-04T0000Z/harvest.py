@@ -7,8 +7,10 @@ for f in glob.glob(D + '/*.lean'):
     if 'ReadsBack 12' not in s: continue
     mt = re.search(r'Nat\.testBit (\d+) \(6 \* i\.val', s)
     T = int(mt.group(1)) if mt else None
-    for m in re.finditer(r'⟨\[((?:\s*⟨\.(?:and|or|not), \[\d+(?:, \d+)?\]⟩,?)+)\s*\], (\d+)⟩', s):
-        gs = re.findall(r'⟨\.(and|or|not), \[(\d+)(?:, (\d+))?\]⟩', m.group(1))
+    ms = list(re.finditer(r'⟨\[((?:\s*⟨\.(?:and|or|not), \[\d+(?:, \d+)?\]⟩,?)+)\s*\], (\d+)⟩', s))
+    ms += list(re.finditer(r'gates\s*:=\s*\[((?:\s*⟨(?:GateOp)?\.(?:and|or|not), \[\d+(?:, \d+)?\]⟩,?)+)\s*\]\s*output\s*:=\s*(\d+)', s))
+    for m in ms:
+        gs = re.findall(r'⟨(?:GateOp)?\.(and|or|not), \[(\d+)(?:, (\d+))?\]⟩', m.group(1))
         out.append((os.path.basename(f), T, len(gs), int(m.group(2)), ';'.join(o + ' ' + a + ((' ' + b) if b else '') for o, a, b in gs)))
 json.dump(out, open('harvest.json', 'w'))
 print(len(out))
