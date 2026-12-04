@@ -70,3 +70,4 @@
 - 01:40Z mn2_sat MAXNOT=1 S=13 K=5,6,7,8 (kissat, timeout 4000 s).
 - gen.py test with one-NOT template V_meta_124972__k13 + plans12.json (dummy one-NOT circuit) -> build3.log.
 - build3 (one-NOT template, plans12 of 125002, dummy circuit): only the upper-circuit errors (ReadsBack/Represents of the dummy); 1:39 wall. Pipeline OK.
+- 01:48Z mn2 MAXNOT=1 S=14 K=6 (seed for window.py).

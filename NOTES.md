@@ -27,6 +27,13 @@ date instead of appending forever.
   sections (hrN_*) in the file (16 errors). Now cut. Test build for 125394 (plans12.json, 49 roots): 1:39, 4.1 GB.
 - tools/v6b/rep_sat2.py: rep_sat + distinct gate functions, COUNTS=a,o,n, NOTINP=0. Prior from 146 merged 13-gate
   circuits: (AND,OR,NOT) = (3,9,1) half of them; output OR 80%; NOT of an input rare.
+- NEW tools/v6b/auto13.sh UNIT T DIR [TEMPLATE]: plans.py T 12 -> mn2 K=5..8 in parallel -> fin6.sh (untested end to
+  end; its pieces are tested). Pipeline build tests passed for any-NOT (125233 template) and one-NOT (124972 template).
+- tools/v6b/window.py T S "gates": keep a predecessor-closed part of a known circuit, re-synthesise the rest (mn2 FIXED).
+- Hard tables: on 125394 even S=15/16 circuits were not found in 8-15 min by mn2 (a merged value-11 table: seconds).
+  If S=15 is not found within ~5 min, the table is probably not value 13: release early.
+- L-meta-19158 (solid prove, "NOT circuit -> monotone within 2n-5" for all n): general theorem; n=3 holds (max gap 1),
+  n=4 105/192 classes within +3 (work/2026-12-04T0000Z/19158/gap.py). Release missing_lemma at once.
 - work/2026-12-04T0000Z/harvest.py + permmatch.py: a table equal (up to row/col permutation, transpose, complement) to a
   merged table gets its circuit for free. 125394 had no match.
 
