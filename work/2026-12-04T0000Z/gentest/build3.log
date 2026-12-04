@@ -1,0 +1,34 @@
+/home/runner/work/P-equals-NP-daily-agent-/P-equals-NP-daily-agent-/work/2026-12-04T0000Z/gentest/V_meta_125002__k13.lean:2262:2: error: Tactic `decide` proved that the proposition
+  NestedCover.ReadsBack 12 upperCircuit
+is false
+/home/runner/work/P-equals-NP-daily-agent-/P-equals-NP-daily-agent-/work/2026-12-04T0000Z/gentest/V_meta_125002__k13.lean:2272:2: error: Tactic `decide` proved that the proposition
+  Represents.Represents (fun i j => Nat.testBit 13007514466 (6 * ↑i + ↑j)) upperCircuit
+is false
+/home/runner/work/P-equals-NP-daily-agent-/P-equals-NP-daily-agent-/work/2026-12-04T0000Z/gentest/V_meta_125002__k13.lean:2277:8: warning: The declaration 'PEqualNP.Outside.V_meta_125002__k13' contains '__', which does not follow the mathlib naming conventions. Consider using single underscores instead.
+
+Note: This linter can be disabled with `set_option linter.style.nameCheck false`
+Command exited with non-zero status 1
+	Command being timed: "lake env lean /home/runner/work/P-equals-NP-daily-agent-/P-equals-NP-daily-agent-/work/2026-12-04T0000Z/gentest/V_meta_125002__k13.lean"
+	User time (seconds): 74.19
+	System time (seconds): 3.39
+	Percent of CPU this job got: 78%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 1:39.04
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 4094984
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 315393
+	Voluntary context switches: 24864
+	Involuntary context switches: 26300
+	Swaps: 0
+	File system inputs: 63752
+	File system outputs: 8
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 1
+BUILD_END

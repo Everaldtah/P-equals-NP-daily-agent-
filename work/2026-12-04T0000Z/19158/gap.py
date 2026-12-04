@@ -70,11 +70,15 @@ def least(T, mono, lim=12):
     return None
 seen = {}
 GAP = int(os.environ.get('GAP', str(2 * n - 4)))
-for T in range(1 << (n * n)):
-    c = canon(T)
-    if c in seen: continue
-    if not any((T >> b) & 1 for b in range(n * n)) or T == (1 << (n * n)) - 1: seen[c] = None; continue
-    g = least(T, False); m = least(T, True)
-    seen[c] = (g, m)
-    print('T', T, 'general', g, 'mono', m, 'gap', m - g, flush=True)
-    if m - g >= GAP: print('COUNTEREXAMPLE', T, g, m, flush=True)
+W, NW = int(os.environ.get('W', '0')), int(os.environ.get('NW', '1'))
+cls = sorted(set(canon(T) for T in range(1 << (n * n)))) if n <= 3 else None
+if cls is None:
+    import pickle
+    cls = pickle.load(open('cls%d.pkl' % n, 'rb'))
+for idx, T in enumerate(cls):
+    if idx % NW != W: continue
+    if T == 0 or T == (1 << (n * n)) - 1: continue
+    g = least(T, False)
+    ok = size_ok(T, g + GAP - 1, True)
+    print('T', T, 'general', g, 'mono<=%d' % (g + GAP - 1), ok, flush=True)
+    if not ok: print('CANDIDATE', T, g, flush=True)

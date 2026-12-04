@@ -53,3 +53,20 @@
   S=14 K=6 (13 min); S=15 K=4 UNSAT (2 min), K=5/K=6 (15 min); S=16 K=5/K=6 (8 min). rep_sat2 cubes 20-26 min.
   Even 15/16-gate circuits were not found in minutes here (merged value-11 tables solve in seconds): hard table.
 - Released L-meta-125394 out_of_time 01:20Z.
+
+## L-meta-19158 (solid prove, 14400 pts), taken 01:20:28Z
+- Statement: ∀ n s A C, 3 ≤ n → FanInTwo C → C.size ≤ s → Represents A C → RepSizeAtMost A (s + (2n-5)).
+  (General AND/OR/NOT circuit on the n x n one-a-side promise -> monotone one at most 2n-5 larger.) Truth unknown.
+- 19158/gap.py n: exact least sizes (pysat, fan-in-2, no constants) per table class (row/col perm + transpose).
+  n=3 (all 36 classes): max(monotone - general) = 1 (tables 27, 78, 94, 118, 238, 239, 255); bound s+1 holds at n=3.
+- n=4 (192 classes, cls.py): for each class, general least g, then monotone SAT at g+3 (UNSAT would be a counterexample,
+  gap >= 4). 4 workers from 01:22Z.
+- 01:40Z: n=4 stopped at 105/192 classes, no counterexample (all within general+3). Released missing_lemma.
+
+## L-meta-125002 (hard value, one-NOT 6x6, T=13007514466, 14400 pts), taken 01:39:35Z
+- Table rows: r0 {1,5}; r1 {0,2,3,5}; r2 {1,2,3,5}; r3 {0,1,4}; r4 {0,1,2}; r5 {2,3}.
+- From run 2026-12-03T1600Z: plans12.json 0 fails, 3005 nodes (13 certifiable); plans13 0 fails but 333,790 nodes.
+- permmatch.py: no merged table equal up to permutation/transpose/complement.
+- 01:40Z mn2_sat MAXNOT=1 S=13 K=5,6,7,8 (kissat, timeout 4000 s).
+- gen.py test with one-NOT template V_meta_124972__k13 + plans12.json (dummy one-NOT circuit) -> build3.log.
+- build3 (one-NOT template, plans12 of 125002, dummy circuit): only the upper-circuit errors (ReadsBack/Represents of the dummy); 1:39 wall. Pipeline OK.
