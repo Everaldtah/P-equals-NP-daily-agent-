@@ -12,7 +12,7 @@
 #include <time.h>
 typedef uint64_t u64;
 static u64 rs;
-static inline u64 rnd(void) { rs ^= rs << 13; rs ^= rs >> 7; rs ^= rs << 17; return rs; }
+static inline u64 rnd(void) { rs ^= rs >> 12; rs ^= rs << 25; rs ^= rs >> 27; return (rs * 2685821657736338717ULL) >> 16; }
 static int n, S;
 static u64 T, MASK;
 static int op[64], ia[64], ib[64];

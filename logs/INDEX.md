@@ -348,3 +348,10 @@
 - 2026-12-04 L-meta-135986 (solid prove, 279): 6x6 any-NOT <= 14, mn2 K=5..8 ~1 h unfinished: out_of_time, CARRYOVER
 - 2026-12-04 L-meta-139219 (242), L-meta-139208 (363): 6-input <= 12, taken in the last 10 min, CGP best 13: out_of_time
 - 2026-12-04 L-meta-134170 (Muse run 1200Z, hard prove, 14400): mn2 S=14 K=5/8 default seed ~83 min unfinished, runtime restart killed searches, SEED=3 relaunch ~29 min unfinished: out_of_time, CARRYOVER
+- 2026-12-04 L-meta-139165 (solid prove, 710): 6-input <= 12, sa6 900 s NOTFOUND best=1: statement_seems_false
+- 2026-12-04 L-lib-17055 (solid prove, 294): 6-input <= 11, sa6 900 s NOTFOUND best=1: statement_seems_false
+- 2026-12-04 L-lib-16767 (solid prove, 499): 6-input <= 12, sa6 900 s NOTFOUND best=1: statement_seems_false
+- 2026-12-04 L-lib-17262 (solid prove, 594): 6-input <= 12, sa6 900 s NOTFOUND best=1: statement_seems_false
+- 2026-12-04 L-meta-136547 (solid refute, 148): C4-free 10-vertex under 18, star = 18: statement_seems_false
+- 2026-12-04 L-meta-136976 (solid prove, 805): C4-free 10-vertex needs >= 19: missing_lemma
+- 2026-12-04 L-meta-135986 (solid prove, 1672): third run, mn2 seed 7 17-31 min unfinished: out_of_time, dropped

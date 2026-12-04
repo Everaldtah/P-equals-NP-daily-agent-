@@ -55,3 +55,14 @@ Rows (col 0 first): 011011 100100 101101 000011 001011 110000.
 - 16:35Z: killed 135986 mn2 K=8 (ran 31 min, unfinished) to free a core.
 - 16:38Z: harvest.py (1259 merged 6x6 circuits, work/.../harvest.json) + permmatch.py 4106408566: no match (1,036,800 variants); permmatch 17686753863 (135986): see below
   permmatch 17686753863: one match, L_meta_67382 size 20 (no help for <= 14).
+- New tools/sa66.c (SA over mn2-style OR-term nodes): fails even on T=67 S=4 K=3 (a 4-gate table): landscape too rough; not used.
+  tools/sa6.c and sa66.c RNG changed to xorshift64* (the plain xorshift low bits were correlated). sa6 (new RNG) n=12 on
+  4106408566: S=16 and S=15, 30 CPU s each, NOTFOUND best=1.
+- Hand: 135852 rows P={1,2,5} = col0 support, Q={0,3,4} = col4 support; AND(r1|r2|r5|c4|c5, r0|r3|r4|c0) covers
+  P×{c0} ∪ Q×{c4,c5} (9 cells, 8 gates); mux form c0&P | (c4|c5)&¬P is 7 gates. Best hand total so far 18 gates.
+- 17:00Z: 139146 sa6 (old RNG) S=11 seeds 1,2, 900 CPU s each: NOTFOUND best=1. Relaunched with the new RNG, seeds 11,12, 700 s.
+- 17:01Z: released L-meta-135986 out_of_time (mn2 K=6,7 17 min, K=8 31 min, seed 7, unfinished; dropped: 3 runs of search failed).
+
+## L-lib-17230 (solid prove, 742 pts; taken 17:01Z, lease fe5adb2c)
+Statement: circuit of at most 11 gates for six-input table 17582035355803033941 (desk has 12).
+- 17:01Z: sa6 (new RNG) S=11 seed 21, 900 CPU s.
