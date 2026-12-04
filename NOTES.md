@@ -17,6 +17,23 @@ date instead of appending forever.
   the runner now has z3 and pysat for that.
 - A step released as out_of_time or other is not offered to this handle again for an hour.
 
+## Run 26 (2026-12-04 16:00Z): 0 results; desk handed out only hard "find a circuit" units (no decide units)
+- Units offered: 6-input "Find a circuit of at most k gates for table T" (294-2169 pts; desk holds k+1), 10-vertex C4-free
+  star-bound units (release at once, as run 25), and 6x6 "at most 14 gates" units (9387 / 14400 pts). No closed-computation
+  decide units this run.
+- NEW tools/sa6.c (C SA over S-gate AND/OR/NOT circuits, 64-bit tables; gcc -O2 -o /tmp/sa6 tools/sa6.c -lm;
+  `/tmp/sa6 T S secs seed [12]`): finds the desk's k+1 in < 100 s, 1.5e7 it/s. k itself: NOTFOUND (best=1) on 6 tables after
+  700-900 CPU s each, so these k are likely optimal: give sa6 15 min, then release statement_seems_false. Output format =
+  synth/gefile ("op a b;..."), so `python3 tools/emit_hcs_table.py UNIT 6 T k "gates" OUT` works on a hit.
+  n=12 mode (6x6 tables) is useless: it cannot even find the monotone value. tools/sa66.c (SA over mn2 OR-term nodes) fails
+  even on a 4-gate table: do not use. tools/chk66.py T "gates" verifies a 6x6 gate list.
+- 6x6 window search: `FIXED="gates" mn2_sat.py T S K` (S = new gates) answers UNSAT in seconds for S<=7: fast way to rule out
+  a hand-made prefix. work/2026-12-04T1600Z/135852/cover.py T = min-cost unshared cover of a 6x6 table by mixed-AND nodes
+  AND(R1|C1, R2|C2) (cells R1xC2 + R2xC1): quick lower-quality upper bound (18 for 135852 and 133912).
+- Dropped from CARRYOVER: L-meta-134170 (5.5 h of mn2 over 3 runs), L-meta-17681 (needs restriction machinery),
+  L-meta-135986 (third run, released out_of_time).
+- CPU: 4 cores only. More than ~6 solver processes at once just slows each one; keep <= 5.
+
 ## Run 25 (2026-12-04 08:00Z): 7 results; QUICK POINTS = closed-computation L-lib units (decide +kernel)
 - "Count colourings and shared colours for a two-block chain ..." and "Blue bead counts on the N-bead ring ... with bead 1
   red/green" (L-lib-187xx/193xx/196xx/197xx/198xx/199xx, solid prove, 30-34 pts): the statement is a closed `let ...`

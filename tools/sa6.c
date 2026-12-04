@@ -3,6 +3,9 @@
 // Hamming distance to T (the output may be any gate; unused gates are fine: fewer active gates is still <= S).
 // Usage: sa6 T S seconds seed [n]   (n inputs <= 6, default 6; n=12: six-by-six table mode, 36 points, as mn2_sat.py). Prints "SAT op a b;..." (only gates feeding the
 // output, renumbered, output = last; gefile/synth format: wires 0..n-1 inputs, n.. gates) or "NOTFOUND best=d".
+// sa6m variant (compile with -DTWO): sa6m T1 T2 S secs seed: one circuit with a wire for each table (fitness = sum of
+// both min distances); prints "SAT2 i j gates" with ALL S gates (wires n..), i, j the wires of T1, T2.
+// env FIXED="op a b;...": a kept prefix of gates (they become free wires; S counts the new gates only).
 // Build: gcc -O2 -o /tmp/sa6 tools/sa6.c -lm
 #include <stdio.h>
 #include <stdlib.h>
@@ -14,7 +17,7 @@ typedef uint64_t u64;
 static u64 rs;
 static inline u64 rnd(void) { rs ^= rs >> 12; rs ^= rs << 25; rs ^= rs >> 27; return (rs * 2685821657736338717ULL) >> 16; }
 static int n, S;
-static u64 T, MASK;
+static u64 T, T2, MASK; static int o2g;
 static int op[64], ia[64], ib[64];
 static u64 w[80];
 static int eval(int *outg) {
@@ -26,6 +29,9 @@ static int eval(int *outg) {
         int d = __builtin_popcountll((v ^ T) & MASK);
         if (d < best) { best = d; bg = g; }
     }
+#ifdef TWO
+    { int b2 = 99, g2 = 0; for (int g = 0; g < S; g++) { int d = __builtin_popcountll((w[n + g] ^ T2) & MASK); if (d < b2) { b2 = d; g2 = g; } } o2g = g2; best += b2; }
+#endif
     *outg = bg; return best;
 }
 static void randgate(int g) {
@@ -34,7 +40,11 @@ static void randgate(int g) {
     ia[g] = rnd() % lim; ib[g] = rnd() % lim;
 }
 int main(int argc, char **argv) {
-    T = strtoull(argv[1], 0, 0); S = atoi(argv[2]); double secs = atof(argv[3]); rs = 88172645463325252ULL ^ (u64)atoll(argv[4]) * 2654435761ULL;
+    T = strtoull(argv[1], 0, 0);
+#ifdef TWO
+    T2 = strtoull(argv[2], 0, 0); argv++; argc--;
+#endif
+    S = atoi(argv[2]); double secs = atof(argv[3]); rs = 88172645463325252ULL ^ (u64)atoll(argv[4]) * 2654435761ULL;
     n = argc > 5 ? atoi(argv[5]) : 6;
     if (n == 12) { // 6x6 mode: wires 0..5 rows, 6..11 cols; point 6i+j has row i and col j true; target bit 6i+j of T
         MASK = (1ULL << 36) - 1;
@@ -42,6 +52,16 @@ int main(int argc, char **argv) {
     } else {
     int P = 1 << n; MASK = P == 64 ? ~0ULL : ((1ULL << P) - 1);
     for (int i = 0; i < n; i++) { u64 v = 0; for (int k = 0; k < P; k++) if ((k >> i) & 1) v |= 1ULL << k; w[i] = v; }
+    }
+    { // env FIXED="op a b;..." : kept prefix gates (wires n..), become extra free input wires; S counts new gates only
+      char *fx = getenv("FIXED");
+      while (fx && *fx) {
+        char opn[8]; int a = 0, b = 0, used = 0;
+        if (sscanf(fx, " %7s %d %n", opn, &a, &used) < 2) break;
+        fx += used; if (opn[0] != 'n') { sscanf(fx, "%d%n", &b, &used); fx += used; }
+        w[n] = opn[0] == 'a' ? (w[a] & w[b]) : opn[0] == 'o' ? (w[a] | w[b]) : (~w[a] & MASK); n++;
+        while (*fx == ' ' || *fx == ';') fx++;
+      }
     }
     clock_t t0 = clock(); int gbest = 99; long it = 0;
     while ((double)(clock() - t0) / CLOCKS_PER_SEC < secs) {
@@ -59,6 +79,11 @@ int main(int argc, char **argv) {
             if (cur < gbest) gbest = cur;
             if (cur == 0) {
                 eval(&og);
+#ifdef TWO
+                printf("SAT2 %d %d ", n + og, n + o2g);
+                for (int h = 0; h < S; h++) { if (h) printf(";"); if (op[h] == 2) printf("not %d", ia[h]); else printf("%s %d %d", op[h] == 0 ? "and" : "or", ia[h], ib[h]); }
+                printf("\n"); return 0;
+#endif
                 // collect active gates feeding og
                 int act[64] = {0}, map[80]; act[og] = 1;
                 for (int h = og; h >= 0; h--) if (act[h]) { if (ia[h] >= n) act[ia[h] - n] = 1; if (op[h] != 2 && ib[h] >= n) act[ib[h] - n] = 1; }

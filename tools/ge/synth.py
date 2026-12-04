@@ -2,16 +2,23 @@
 # Exact synthesis: fan-in-2 AND/OR/NOT circuit with exactly S gates for an n-input table T (output = last gate),
 # symmetry broken: every gate used, NOT never reads a NOT, no gate reads the same wire twice, adjacent independent
 # gates in increasing choice order. Prints "SAT and a b;or a b;not a;..." (gefile.py format) or UNSAT.
+# env FIXED="op a b;...": kept prefix gates (free wires n..); S counts new gates only (wire numbers continue after them).
 # Usage: python3 synth.py n T S [solver]   (env DEPTH=d bounds the output depth; FAN1, KISSAT)
 import sys
 from pysat.solvers import Solver
 n = int(sys.argv[1]); T = int(sys.argv[2], 0); S = int(sys.argv[3]); SOLV = sys.argv[4] if len(sys.argv) > 4 else 'cadical153'
 P = 1 << n
+import os as _os
+_wv = [sum(1 << k for k in range(P) if (k >> i) & 1) for i in range(n)]
+for _g in [x.split() for x in _os.environ.get('FIXED', '').split(';') if x.strip()]:
+    _a = _wv[int(_g[1])]
+    _wv.append(((1 << P) - 1) & ~_a if _g[0] == 'not' else (_a & _wv[int(_g[2])] if _g[0] == 'and' else _a | _wv[int(_g[2])]))
+n0 = n; n = len(_wv)
 cnt = [0]
 def nv(): cnt[0] += 1; return cnt[0]
 cl = []
 val = {(n + g, k): nv() for g in range(S) for k in range(P)}
-def V(w, k): return bool((k >> w) & 1) if w < n else val[w, k]
+def V(w, k): return bool((_wv[w] >> k) & 1) if w < n else val[w, k]
 choices = {}; sel = {}
 for g in range(S):
     w = n + g; ch = []

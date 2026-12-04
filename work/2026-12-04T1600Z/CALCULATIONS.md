@@ -79,3 +79,20 @@ Statement: 6x6 table 2845780865, circuit with at most 14 gates and at most one N
 Rows: 100000 011101 010011 111001 100101 010000. permmatch (1259 merged circuits): no match.
 - cover.py: unshared mixed-AND cover min cost 18: AND(r1|r4|c1, r2|r5|c3|c5) + AND(r1|r3, c1|c2|c5) + AND(r2|c0, r0|r3|r4|c4|c5).
 - 17:35Z: `MAXNOT=1 KISSAT=/tmp/kissat/build/kissat CNF=133912/kK.cnf timeout 4000 python3 tools/v6b/mn2_sat.py 2845780865 14 K`, K=6,7.
+- 135852 window searches (mn2 env FIXED = kept prefix, S = new gates): F1 = mux "or 1 2;or 12 5;not 13;and 6 13;or 10 11;and 16 14;or 15 17"
+  (7 gates, P×c0 ∪ Q×{c4,c5}) with S=7, K=3,4,5: UNSAT each (seconds). F2 = big AND "or 1 2;or 12 10;or 13 11;or 0 4;or 15 6;
+  or 16 3;or 17 9;and 14 18" (8 gates) with S=6, K=3,4,5: UNSAT. So no 14-gate circuit extends either prefix (with K<=5 new nodes).
+  Validation F1 S=9 K=5: unfinished in 300 s.
+
+## L-meta-98963 (solid prove, 14400 pts; taken 17:47Z, lease 610b64f1)
+Statement: one fan-in-two circuit of at most 13 gates with a wire for table 1521995944239790079 (T1) and one for
+18446744051982065888 (T2) on 6 inputs (each has exact size 7; sum 14).
+- T1 = 0x151f373f55ff77ff, all inputs negative unate; T2 = 0xfffffffaf0f0e0e0, monotone.
+- sa6 single tables: T1 S=6 NOTFOUND, S=7 SAT "and 4 0;or 6 1;and 0 3;and 5 2;or 8 9;and 10 7;not 11";
+  T2 S=6 NOTFOUND, S=7 SAT "or 0 4;or 1 6;or 6 3;and 7 2;or 8 2;and 10 5;or 11 9".
+- NEW sa6 -DTWO (two outputs; /tmp/sa6m T1 T2 S secs seed): S=14 30 CPU s NOTFOUND best=2 (!).
+- 17:50Z: sa6m S=13 seeds 1,2, 700 CPU s.
+- tools/ge/synth.py got env FIXED (kept prefix gates as free wires). Check: FIXED=<T1 7-gate circuit>, T2 S=6: UNSAT (20 s);
+  S=7: SAT "or 0 9;or 4 13;or 3 14;or 7 14;and 2 16;and 5 15;or 17 18".
+- 17:57Z: 98963/pairloop.sh: for many distinct 7-gate circuits of one table (sa6, seeds 100..), exact synth of the other
+  in 6 new gates on top (kissat). Both directions. Log: 98963/pair_t1first.log, pair_t2first.log.
