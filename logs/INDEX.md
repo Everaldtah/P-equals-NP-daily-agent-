@@ -323,3 +323,8 @@
 - 2026-12-04 L-lib-18772 (solid prove, 30): decide +kernel; PR 175096
 - 2026-12-04 L-meta-136805 (solid refute, 178): star bound 18 tight on small cases (C5/C6/P5 exact UNSAT at star-1): statement_seems_false
 - 2026-12-04 L-meta-137057 (solid refute, 148): asks below the star bound 20: statement_seems_false
+- 2026-12-04 L-lib-16394 (solid prove, 130): <=12 for 6-input table; CGP best 13, synth unfinished: statement_seems_false
+- 2026-12-04 L-meta-136675 (solid refute, 124): asks below the star bound 18: statement_seems_false
+- 2026-12-04 L-lib-19311 (solid prove, 30): decide +kernel; PR 175718
+- 2026-12-04 L-lib-17307 (solid prove, 104), L-lib-17019 (104): <=12 for 6-input tables; CGP best 13: statement_seems_false
+- 2026-12-04 L-meta-1905 (hard refute, 1340): needs 'every least monotone circuit has junk' for some graph (lower bound over all circuits): missing_lemma again, at once (see 2026-12-03 log)

@@ -67,3 +67,34 @@ Statement: ¬ (∀ t, HasCircuitSize 10 f t → 18 ≤ t), f = edge function of 
 ## L-meta-137057 (solid refute, 148 pts; 09:22Z)
 Statement: some fan-in-2 AND/OR/NOT circuit for the 15-edge C4-free graph 0-2 0-3 1-4 1-8 2-5 2-8 3-7 3-9 4-6 4-9 5-6 5-8
 6-9 7-8 7-9 has < 20 gates. Min vertex cover 6 -> star 15+6-1 = 20 = the bound. Released statement_seems_false (as 136805).
+- L-lib-16394 continued: cgp.py seeds 5 (1150 s), 21, 22 (1900 s, L=60): all NOTFOUND best=(0, 13). synth.py S=12 (kissat)
+  ran 08:33-09:24Z unfinished (killed). Released statement_seems_false 09:24Z (13 looks optimal; not proven).
+
+## L-lib-16820 (solid prove, 142 pts; lease 28ec6229, 09:23Z)
+Statement: HasCircuitSize 6 (testBit 14757357729476092066 (tableIndex x)) 11; known 12.
+- 09:23Z cgp.py 6 T 11 1400 seeds 1, 2 (L=60).
+
+## L-meta-136675 (solid refute, 124 pts; 09:24Z)
+13-edge C4-free graph 0-1 0-6 1-7 2-3 2-5 3-9 4-5 4-9 5-6 6-8 7-8 7-9 8-9, asks < 18; vc 6 -> star 18 = bound.
+Released statement_seems_false. New tools/c4star.py SKELETON [OUT] does this check (and writes the star proof if star < B).
+
+## L-lib-19311 (solid prove, 30 pts; 09:29Z)
+Bead-ring pinned colouring bins (closed computation). Lean `decide +kernel`: 16 s, check passed. PR 175718.
+- L-lib-17307: cgp seeds 1, 2 (1400 s each): NOTFOUND best=(0, 13); synth S=12 09:06-09:32Z unfinished (killed).
+  Released statement_seems_false 09:33Z.
+- L-lib-17019: cgp seeds 1, 2 (1400 s): best (0, 13) and (0, 14). Released statement_seems_false 09:33Z.
+
+## L-meta-135986 (solid prove, 279 pts; lease c7f6befe, 09:32Z)
+Statement: ∃ C, FanInTwo C ∧ ReadsBack 12 C ∧ C.size ≤ 14 ∧ Represents (6x6 table 17686753863) C (any number of NOTs).
+Table rows: 111000 100100 111001 101100 011110 000010. Merged: monotone 21-circuit L_meta_67382, monotone value 17
+(V_meta_124536__k17), any-NOT >= 12 (L_meta_130898).
+- 09:33Z `KISSAT=... mn2_sat.py 17686753863 14 K` (no MAXNOT), K = 6, 7. (125002 K=6 run killed 09:33Z to free a core.)
+- New tools/v6/emit_anynot.py (emit_onenot without the notCount conjunct); tested on the 20-gate monotone circuit of
+  L_meta_67382 with the bound edited to 21: builds in 19 s.
+
+## L-meta-1905 (hard refute, 1340 pts; 09:35Z)
+Same unit as 2026-12-03 (logs/2026-12-03-L-meta-1905.md): needs a lower bound over all least monotone circuits. Released missing_lemma at once.
+
+## L-lib-17217 (solid prove, 113 pts; 09:36Z)
+HasCircuitSize 6 (testBit 6148751528578528048 (tableIndex x)) 12; known 13.
+- 09:36Z cgp.py 6 T 12 1300 seeds 1, 2 (L=60).
