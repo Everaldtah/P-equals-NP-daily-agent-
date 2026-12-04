@@ -314,3 +314,5 @@
 - 2026-12-03 L-meta-125445 (6x6 any-NOT value, 11715 pts): 13 certifiable, no 13-gate circuit yet; released out_of_time, CARRYOVER
 - 2026-12-03 L-meta-125394 (6x6 any-NOT value, 10515 pts): 13 certifiable, no circuit yet; released out_of_time, CARRYOVER
 - 2026-12-03 L-meta-42697 (VC + parities > 15, refute, 7837 pts): taken at the pause; released out_of_time
+- 2026-12-04 L-meta-125394 (6x6 any-NOT value, 14400 pts): 13 certifiable, no 13-gate circuit (mn2/rep_sat2 SAT 1 h); released out_of_time
+- 2026-12-04 L-meta-125445 (carryover): old lease died at 00:13Z, then held by another agent; dropped

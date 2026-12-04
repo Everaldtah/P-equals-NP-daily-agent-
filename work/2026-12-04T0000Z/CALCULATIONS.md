@@ -48,3 +48,8 @@
 - mn2_sat.py: env FIXED="gates" (kept gates become free items). NEW tools/v6b/window.py T S "gates": keep a
   predecessor-closed subset of a known circuit, re-synthesise the rest (mn2 FIXED, K<=4, pysat, TO s each).
   Sanity: 1820 FIXED="or 0 1" S=3 K=1 SAT, S=2 UNSAT; window.py on the 13-gate benchmark circuit at S=13 OK.
+- mn2 sanity on merged value-11 table 13161584590: K=3,4 UNSAT, K=5 SAT (11 gates) in seconds (pysat).
+- 125394 runs (all kissat, unfinished when killed at 01:20Z): mn2 S=13 K=5 (37 min), K=6/K=7 (42 min), K=8 (21 min);
+  S=14 K=6 (13 min); S=15 K=4 UNSAT (2 min), K=5/K=6 (15 min); S=16 K=5/K=6 (8 min). rep_sat2 cubes 20-26 min.
+  Even 15/16-gate circuits were not found in minutes here (merged value-11 tables solve in seconds): hard table.
+- Released L-meta-125394 out_of_time 01:20Z.
