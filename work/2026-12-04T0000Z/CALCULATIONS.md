@@ -71,3 +71,4 @@
 - gen.py test with one-NOT template V_meta_124972__k13 + plans12.json (dummy one-NOT circuit) -> build3.log.
 - build3 (one-NOT template, plans12 of 125002, dummy circuit): only the upper-circuit errors (ReadsBack/Represents of the dummy); 1:39 wall. Pipeline OK.
 - 01:48Z mn2 MAXNOT=1 S=14 K=6 (seed for window.py).
+- 02:13Z mn2 MAXNOT=1 S=13 K=5: UNSAT (33 min). Started K=7 SEED=7 on the freed core.
