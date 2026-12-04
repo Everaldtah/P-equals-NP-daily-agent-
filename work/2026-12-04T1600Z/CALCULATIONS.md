@@ -66,3 +66,6 @@ Rows (col 0 first): 011011 100100 101101 000011 001011 110000.
 ## L-lib-17230 (solid prove, 742 pts; taken 17:01Z, lease fe5adb2c)
 Statement: circuit of at most 11 gates for six-input table 17582035355803033941 (desk has 12).
 - 17:01Z: sa6 (new RNG) S=11 seed 21, 900 CPU s.
+- 135852/cover.py (min-cost cover of the 17 ones by unshared mixed-AND nodes AND(R1|C1,R2|C2) and NOT(R|C) nodes + ORs):
+  1237 nodes, min cost 18: AND(r1|r2|c4|c5, r0|r3|r4|c0|c3) + AND(r5|c2|c5, r0|r2|r4|c0|c1) + AND(r0,c1). Sharing r0|r4|c0
+  between the two big terms gives 16. cover2.py: no two-node cover with estimated (shared) cost <= 16.
