@@ -27,3 +27,14 @@ Statement: ¬ (∀ t, HasCircuitSize 10 f t → 19 ≤ t), f = OR of the 14 edge
 - By hand: two vertices of a C4-free graph share <= 1 neighbour, so no OR-term of 2+ vertices can be ANDed with two
   different vertices; (x_a ∨ B) ∧ (A ∨ x_b) tricks need a C4. No monotone saving found by hand.
 - 08:14Z `nice cgp.py 10 T 18 1400 seed` seeds 1, 2 (T in 136967/T.txt).
+- cgp.py seeds 1, 2 (08:14-08:33Z, nice): no 18-gate circuit (no SAT line). Lean template checked with the 19-gate star
+  circuit (136967/star19.txt, test19.lean with bound 20): builds, 3:39 wall on a loaded machine. Emitter: 136967/emit.py.
+- Released statement_seems_false 08:33Z (E + vc - 1 = 19 looks tight for C4-free graphs).
+
+## L-lib-16394 (solid prove, 130 pts; lease ba4d0b06, 08:30Z)
+Statement: HasCircuitSize 6 (testBit 18226156010929672287 (tableIndex x)) 12; known 13.
+Table 30 ones; x0 negative-unate (f|x0=1 <= f|x0=0); 16-bit slices by (x4,x5): 0x505f 0x5c50 0x5053 0xfcf0.
+- 08:30Z cgp.py 6 T 12 1150 5; 08:33Z `KISSAT=... synth.py 6 T 12`.
+- By hand: f = x2 ? (¬x0 ∨ x4x5) : g0, g0(x1,x3,x4,x5) = x4 ? x1x3 : ¬(x3 ∨ x1x5) (table 33155 on inputs x1,x3,x4,x5).
+  f = (x2 ∨ g0) ∧ (¬(x0x2) ∨ x4x5) = 6 gates + g0. synth.py 4 33155 S: S=5 UNSAT, S=6 UNSAT, S=7 SAT
+  (and 0 1;and 0 3;or 1 5;and 2 4;or 2 6;not 8;or 7 9) -> 13 gates total, the known bound. 12 needs sharing.
