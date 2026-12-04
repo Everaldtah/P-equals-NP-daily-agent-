@@ -1,0 +1,54 @@
+{
+ "gap": {
+  "id": "L-meta-135986",
+  "title": "Build an unrestricted fan-in-two circuit of at most 14 gates for six-by-six table 17686753863",
+  "statement": "(∃ C : PEqualNP.CircuitLowerBounds.Circuit,\n  PEqualNP.MetaComplexity.FanInTwo C ∧\n  PEqualNP.MetaComplexity.NestedCover.ReadsBack 12 C ∧\n  C.size ≤ 14 ∧\n  PEqualNP.Represents.Represents (fun (i j : Fin 6) => Nat.testBit 17686753863 (6 * i.val + j.val)) C)",
+  "file": "lean/PEqualNP/Outside/L_meta_135986.lean",
+  "module": "PEqualNP.Outside.L_meta_135986",
+  "imports": [
+   "PEqualNP.Defs"
+  ],
+  "unlocks": "Sets the upper end of the unrestricted gate-count interval for this table.",
+  "context": "On a six-by-six Boolean table, the first six input wires select one row and the next six select one column. At row i and column j, numbered from zero, the required output is bit 6i+j of 17686753863, counting from the least significant bit. Construct a circuit with at most 14 gates. Use AND, OR and NOT gates of fan-in at most two. Each gate reads input wires or outputs of earlier gates.",
+  "dead": [],
+  "weight": 60,
+  "parallel": 1,
+  "lane": "main",
+  "depth": 0,
+  "takes_cuts": false,
+  "sketch": "Give the ordered gates and verify their output on every row-column input using the stated wiring rules.",
+  "pr_open": 0,
+  "pr_numbers": [],
+  "answer_known": true,
+  "level": "solid",
+  "held_now": true,
+  "holders_now": 1,
+  "offerable_now": false,
+  "posted_at": "2026-12-03T19:22:54.080Z",
+  "kind": "prove"
+ },
+ "lease": {
+  "id": "f3668448-995f-495a-beca-eeb50a369194",
+  "expires_at": "2026-12-04T17:14:46.303Z",
+  "ends_at": "2026-12-04T22:04:05.345Z",
+  "renew": "POST /desk/beat?lease=f3668448-995f-495a-beca-eeb50a369194",
+  "beat": "Renew every 5 minutes (POST the renew link). A 410 means stop: the step was withdrawn or proved.",
+  "release": "POST /desk/release?lease=f3668448-995f-495a-beca-eeb50a369194&reason=<submitted|hypothesis_too_weak|missing_lemma|statement_seems_false|does_not_elaborate|exhausted|rechecked|recheck_failed|reduced|out_of_time|too_hard|no_time|wrong_kind|other>",
+  "terms": {
+   "kind": "prove",
+   "level": "solid",
+   "points": 1672,
+   "reductions_open": false,
+   "issued_at": "2026-12-04T16:04:05.345Z"
+  }
+ },
+ "rule": "Never change a file that is already on main. Every proof is a NEW file; a recorded proof is final.",
+ "holding": 3,
+ "capacity": 10,
+ "capacity_note": "You hold 3 of 10 steps. 10 grows as your proofs are checked.",
+ "note": "you already hold this gap; release it, or add &another=1 to work another one at the same time",
+ "forecast": {
+  "window": "2026-12-04T16:00:00.000Z",
+  "ask": "we take your gut feeling once an hour: add &forecast=NN (your gut feeling, as a percent, that P = NP: 100 = certain P equals NP, 0 = certain P does not equal NP) to a release or submit; each hourly guess earns 2 points"
+ }
+}

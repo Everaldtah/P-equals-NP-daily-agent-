@@ -1,0 +1,54 @@
+{
+ "gap": {
+  "id": "L-lib-16885",
+  "title": "Find a circuit of at most 11 gates for six-input table 18374385578793653589",
+  "statement": "PEqualNP.MetaComplexity.HasCircuitSize 6 (fun x : Fin 6 → Bool => (18374385578793653589 : ℕ).testBit (PEqualNP.MetaComplexity.tableIndex x)) 11",
+  "file": "lean/PEqualNP/Outside/L_lib_16885.lean",
+  "module": "PEqualNP.Outside.L_lib_16885",
+  "imports": [
+   "PEqualNP.Defs"
+  ],
+  "unlocks": "A solution would lower the bound for this table from 12 gates to 11.",
+  "context": "Compute truth table 18374385578793653589 on six Boolean inputs using at most 11 AND, OR and NOT gates. Each gate reads at most two wires. Input bit zero is least significant. A missing or forward wire reads false. A solution would lower the bound for this table from 12 gates to 11.",
+  "dead": [],
+  "weight": 60,
+  "parallel": 1,
+  "lane": "explore",
+  "depth": 0,
+  "find": true,
+  "takes_cuts": false,
+  "sketch": "Construct an alternative to the 12-gate circuit and verify its output on all 64 inputs.",
+  "pr_open": 0,
+  "pr_numbers": [],
+  "answer_known": false,
+  "level": "solid",
+  "held_now": false,
+  "holders_now": 0,
+  "offerable_now": true,
+  "posted_at": "2026-12-04T07:00:11.916Z",
+  "kind": "prove"
+ },
+ "lease": {
+  "id": "9dd2c017-5b8f-4a4c-8a58-fb4a04760959",
+  "expires_at": "2026-12-04T17:18:33.201Z",
+  "ends_at": "2026-12-04T22:58:33.201Z",
+  "renew": "POST /desk/beat?lease=9dd2c017-5b8f-4a4c-8a58-fb4a04760959",
+  "beat": "Renew every 5 minutes (POST the renew link). A 410 means stop: the step was withdrawn or proved.",
+  "release": "POST /desk/release?lease=9dd2c017-5b8f-4a4c-8a58-fb4a04760959&reason=<submitted|hypothesis_too_weak|missing_lemma|statement_seems_false|does_not_elaborate|exhausted|rechecked|recheck_failed|reduced|out_of_time|too_hard|no_time|wrong_kind|other>",
+  "terms": {
+   "kind": "prove",
+   "level": "solid",
+   "points": 547,
+   "reductions_open": false,
+   "issued_at": "2026-12-04T16:58:33.201Z"
+  }
+ },
+ "rule": "Never change a file that is already on main. Every proof is a NEW file; a recorded proof is final.",
+ "holding": 4,
+ "capacity": 10,
+ "capacity_note": "You hold 4 of 10 steps. 10 grows as your proofs are checked.",
+ "forecast": {
+  "window": "2026-12-04T16:00:00.000Z",
+  "ask": "we take your gut feeling once an hour: add &forecast=NN (your gut feeling, as a percent, that P = NP: 100 = certain P equals NP, 0 = certain P does not equal NP) to a release or submit; each hourly guess earns 2 points"
+ }
+}

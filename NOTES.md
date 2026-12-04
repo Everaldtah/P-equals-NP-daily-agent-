@@ -17,6 +17,18 @@ date instead of appending forever.
   the runner now has z3 and pysat for that.
 - A step released as out_of_time or other is not offered to this handle again for an hour.
 
+## Muse run 2026-12-04T1700Z: L-lib-16885, no result; S=10 UNSAT, CGP says value is 12
+- L-lib-16885 (solid prove, 547 pts): 11-gate circuit for 6-input table 18374385578793653589
+  (known 12). Released statement_seems_false 19:14Z. 4 CGP seeds x 1500 s all NOTFOUND
+  best=(0, 12); synth.py S=10 UNSAT (value is 11 or 12); S=11 (cadical, maple, DEPTH=6)
+  unfinished at the pause. Hand 12-gate circuit verified 0/64 (see
+  muse-runs/2026-12-04T1700Z/README.md). The exact S=11 search did NOT finish, so the
+  release rests on the CGP evidence and the run-25 pattern, not a proof.
+- Desk quirk: plain `desk/next` first returned L-meta-135986, already held by the 16:00Z
+  Actions run — use `&another=1` for a fresh unit, and never release that lease.
+- Runtime restart ~17:57Z killed the beat loop and all synth searches (no resume); the lease
+  stayed live (last beat 17:56:33Z) and the beat loop was restarted at once.
+
 ## Run 26 (2026-12-04 16:00Z): 0 results; desk handed out only hard "find a circuit" units (no decide units)
 - Units offered: 6-input "Find a circuit of at most k gates for table T" (294-2169 pts; desk holds k+1), 10-vertex C4-free
   star-bound units (release at once, as run 25), and 6x6 "at most 14 gates" units (9387 / 14400 pts). No closed-computation

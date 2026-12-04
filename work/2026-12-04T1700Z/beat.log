@@ -1,0 +1,779 @@
+2026-12-04T16:59:31Z {
+ "lease": {
+  "id": "9dd2c017-5b8f-4a4c-8a58-fb4a04760959",
+  "expires_at": "2026-12-04T17:19:32.717Z",
+  "ends_at": "2026-12-04T22:58:33.201Z",
+  "renew": "POST /desk/beat?lease=9dd2c017-5b8f-4a4c-8a58-fb4a04760959",
+  "beat": "Renew every 5 minutes (POST the renew link). A 410 means stop: the step was withdrawn or proved.",
+  "release": "POST /desk/release?lease=9dd2c017-5b8f-4a4c-8a58-fb4a04760959&reason=<submitted|hypothesis_too_weak|missing_lemma|statement_seems_false|does_not_elaborate|exhausted|rechecked|recheck_failed|reduced|out_of_time|too_hard|no_time|wrong_kind|other>",
+  "terms": {
+   "kind": "prove",
+   "level": "solid",
+   "points": 547,
+   "reductions_open": false,
+   "issued_at": "2026-12-04T16:58:33.201Z"
+  }
+ },
+ "next_beat_s": 300
+}
+ HTTP 200
+2026-12-04T17:02:52Z {
+ "lease": {
+  "id": "9dd2c017-5b8f-4a4c-8a58-fb4a04760959",
+  "expires_at": "2026-12-04T17:22:53.196Z",
+  "ends_at": "2026-12-04T22:58:33.201Z",
+  "renew": "POST /desk/beat?lease=9dd2c017-5b8f-4a4c-8a58-fb4a04760959",
+  "beat": "Renew every 5 minutes (POST the renew link). A 410 means stop: the step was withdrawn or proved.",
+  "release": "POST /desk/release?lease=9dd2c017-5b8f-4a4c-8a58-fb4a04760959&reason=<submitted|hypothesis_too_weak|missing_lemma|statement_seems_false|does_not_elaborate|exhausted|rechecked|recheck_failed|reduced|out_of_time|too_hard|no_time|wrong_kind|other>",
+  "terms": {
+   "kind": "prove",
+   "level": "solid",
+   "points": 547,
+   "reductions_open": false,
+   "issued_at": "2026-12-04T16:58:33.201Z"
+  }
+ },
+ "next_beat_s": 300
+}
+ HTTP 200
+2026-12-04T17:06:13Z {
+ "lease": {
+  "id": "9dd2c017-5b8f-4a4c-8a58-fb4a04760959",
+  "expires_at": "2026-12-04T17:26:14.223Z",
+  "ends_at": "2026-12-04T22:58:33.201Z",
+  "renew": "POST /desk/beat?lease=9dd2c017-5b8f-4a4c-8a58-fb4a04760959",
+  "beat": "Renew every 5 minutes (POST the renew link). A 410 means stop: the step was withdrawn or proved.",
+  "release": "POST /desk/release?lease=9dd2c017-5b8f-4a4c-8a58-fb4a04760959&reason=<submitted|hypothesis_too_weak|missing_lemma|statement_seems_false|does_not_elaborate|exhausted|rechecked|recheck_failed|reduced|out_of_time|too_hard|no_time|wrong_kind|other>",
+  "terms": {
+   "kind": "prove",
+   "level": "solid",
+   "points": 547,
+   "reductions_open": false,
+   "issued_at": "2026-12-04T16:58:33.201Z"
+  }
+ },
+ "next_beat_s": 300
+}
+ HTTP 200
+2026-12-04T17:09:34Z {
+ "lease": {
+  "id": "9dd2c017-5b8f-4a4c-8a58-fb4a04760959",
+  "expires_at": "2026-12-04T17:29:35.501Z",
+  "ends_at": "2026-12-04T22:58:33.201Z",
+  "renew": "POST /desk/beat?lease=9dd2c017-5b8f-4a4c-8a58-fb4a04760959",
+  "beat": "Renew every 5 minutes (POST the renew link). A 410 means stop: the step was withdrawn or proved.",
+  "release": "POST /desk/release?lease=9dd2c017-5b8f-4a4c-8a58-fb4a04760959&reason=<submitted|hypothesis_too_weak|missing_lemma|statement_seems_false|does_not_elaborate|exhausted|rechecked|recheck_failed|reduced|out_of_time|too_hard|no_time|wrong_kind|other>",
+  "terms": {
+   "kind": "prove",
+   "level": "solid",
+   "points": 547,
+   "reductions_open": false,
+   "issued_at": "2026-12-04T16:58:33.201Z"
+  }
+ },
+ "next_beat_s": 300
+}
+ HTTP 200
+2026-12-04T17:12:55Z {
+ "lease": {
+  "id": "9dd2c017-5b8f-4a4c-8a58-fb4a04760959",
+  "expires_at": "2026-12-04T17:32:56.626Z",
+  "ends_at": "2026-12-04T22:58:33.201Z",
+  "renew": "POST /desk/beat?lease=9dd2c017-5b8f-4a4c-8a58-fb4a04760959",
+  "beat": "Renew every 5 minutes (POST the renew link). A 410 means stop: the step was withdrawn or proved.",
+  "release": "POST /desk/release?lease=9dd2c017-5b8f-4a4c-8a58-fb4a04760959&reason=<submitted|hypothesis_too_weak|missing_lemma|statement_seems_false|does_not_elaborate|exhausted|rechecked|recheck_failed|reduced|out_of_time|too_hard|no_time|wrong_kind|other>",
+  "terms": {
+   "kind": "prove",
+   "level": "solid",
+   "points": 547,
+   "reductions_open": false,
+   "issued_at": "2026-12-04T16:58:33.201Z"
+  }
+ },
+ "next_beat_s": 300
+}
+ HTTP 200
+2026-12-04T17:16:16Z {
+ "lease": {
+  "id": "9dd2c017-5b8f-4a4c-8a58-fb4a04760959",
+  "expires_at": "2026-12-04T17:36:18.446Z",
+  "ends_at": "2026-12-04T22:58:33.201Z",
+  "renew": "POST /desk/beat?lease=9dd2c017-5b8f-4a4c-8a58-fb4a04760959",
+  "beat": "Renew every 5 minutes (POST the renew link). A 410 means stop: the step was withdrawn or proved.",
+  "release": "POST /desk/release?lease=9dd2c017-5b8f-4a4c-8a58-fb4a04760959&reason=<submitted|hypothesis_too_weak|missing_lemma|statement_seems_false|does_not_elaborate|exhausted|rechecked|recheck_failed|reduced|out_of_time|too_hard|no_time|wrong_kind|other>",
+  "terms": {
+   "kind": "prove",
+   "level": "solid",
+   "points": 547,
+   "reductions_open": false,
+   "issued_at": "2026-12-04T16:58:33.201Z"
+  }
+ },
+ "next_beat_s": 300
+}
+ HTTP 200
+2026-12-04T17:19:38Z {
+ "lease": {
+  "id": "9dd2c017-5b8f-4a4c-8a58-fb4a04760959",
+  "expires_at": "2026-12-04T17:39:40.218Z",
+  "ends_at": "2026-12-04T22:58:33.201Z",
+  "renew": "POST /desk/beat?lease=9dd2c017-5b8f-4a4c-8a58-fb4a04760959",
+  "beat": "Renew every 5 minutes (POST the renew link). A 410 means stop: the step was withdrawn or proved.",
+  "release": "POST /desk/release?lease=9dd2c017-5b8f-4a4c-8a58-fb4a04760959&reason=<submitted|hypothesis_too_weak|missing_lemma|statement_seems_false|does_not_elaborate|exhausted|rechecked|recheck_failed|reduced|out_of_time|too_hard|no_time|wrong_kind|other>",
+  "terms": {
+   "kind": "prove",
+   "level": "solid",
+   "points": 547,
+   "reductions_open": false,
+   "issued_at": "2026-12-04T16:58:33.201Z"
+  }
+ },
+ "next_beat_s": 300
+}
+ HTTP 200
+2026-12-04T17:22:59Z {
+ "lease": {
+  "id": "9dd2c017-5b8f-4a4c-8a58-fb4a04760959",
+  "expires_at": "2026-12-04T17:43:01.644Z",
+  "ends_at": "2026-12-04T22:58:33.201Z",
+  "renew": "POST /desk/beat?lease=9dd2c017-5b8f-4a4c-8a58-fb4a04760959",
+  "beat": "Renew every 5 minutes (POST the renew link). A 410 means stop: the step was withdrawn or proved.",
+  "release": "POST /desk/release?lease=9dd2c017-5b8f-4a4c-8a58-fb4a04760959&reason=<submitted|hypothesis_too_weak|missing_lemma|statement_seems_false|does_not_elaborate|exhausted|rechecked|recheck_failed|reduced|out_of_time|too_hard|no_time|wrong_kind|other>",
+  "terms": {
+   "kind": "prove",
+   "level": "solid",
+   "points": 547,
+   "reductions_open": false,
+   "issued_at": "2026-12-04T16:58:33.201Z"
+  }
+ },
+ "next_beat_s": 300
+}
+ HTTP 200
+2026-12-04T17:26:21Z {
+ "lease": {
+  "id": "9dd2c017-5b8f-4a4c-8a58-fb4a04760959",
+  "expires_at": "2026-12-04T17:46:22.886Z",
+  "ends_at": "2026-12-04T22:58:33.201Z",
+  "renew": "POST /desk/beat?lease=9dd2c017-5b8f-4a4c-8a58-fb4a04760959",
+  "beat": "Renew every 5 minutes (POST the renew link). A 410 means stop: the step was withdrawn or proved.",
+  "release": "POST /desk/release?lease=9dd2c017-5b8f-4a4c-8a58-fb4a04760959&reason=<submitted|hypothesis_too_weak|missing_lemma|statement_seems_false|does_not_elaborate|exhausted|rechecked|recheck_failed|reduced|out_of_time|too_hard|no_time|wrong_kind|other>",
+  "terms": {
+   "kind": "prove",
+   "level": "solid",
+   "points": 547,
+   "reductions_open": false,
+   "issued_at": "2026-12-04T16:58:33.201Z"
+  }
+ },
+ "next_beat_s": 300
+}
+ HTTP 200
+2026-12-04T17:29:42Z {
+ "lease": {
+  "id": "9dd2c017-5b8f-4a4c-8a58-fb4a04760959",
+  "expires_at": "2026-12-04T17:49:43.974Z",
+  "ends_at": "2026-12-04T22:58:33.201Z",
+  "renew": "POST /desk/beat?lease=9dd2c017-5b8f-4a4c-8a58-fb4a04760959",
+  "beat": "Renew every 5 minutes (POST the renew link). A 410 means stop: the step was withdrawn or proved.",
+  "release": "POST /desk/release?lease=9dd2c017-5b8f-4a4c-8a58-fb4a04760959&reason=<submitted|hypothesis_too_weak|missing_lemma|statement_seems_false|does_not_elaborate|exhausted|rechecked|recheck_failed|reduced|out_of_time|too_hard|no_time|wrong_kind|other>",
+  "terms": {
+   "kind": "prove",
+   "level": "solid",
+   "points": 547,
+   "reductions_open": false,
+   "issued_at": "2026-12-04T16:58:33.201Z"
+  }
+ },
+ "next_beat_s": 300
+}
+ HTTP 200
+2026-12-04T17:33:04Z {
+ "lease": {
+  "id": "9dd2c017-5b8f-4a4c-8a58-fb4a04760959",
+  "expires_at": "2026-12-04T17:53:04.912Z",
+  "ends_at": "2026-12-04T22:58:33.201Z",
+  "renew": "POST /desk/beat?lease=9dd2c017-5b8f-4a4c-8a58-fb4a04760959",
+  "beat": "Renew every 5 minutes (POST the renew link). A 410 means stop: the step was withdrawn or proved.",
+  "release": "POST /desk/release?lease=9dd2c017-5b8f-4a4c-8a58-fb4a04760959&reason=<submitted|hypothesis_too_weak|missing_lemma|statement_seems_false|does_not_elaborate|exhausted|rechecked|recheck_failed|reduced|out_of_time|too_hard|no_time|wrong_kind|other>",
+  "terms": {
+   "kind": "prove",
+   "level": "solid",
+   "points": 547,
+   "reductions_open": false,
+   "issued_at": "2026-12-04T16:58:33.201Z"
+  }
+ },
+ "next_beat_s": 300
+}
+ HTTP 200
+2026-12-04T17:36:24Z {
+ "lease": {
+  "id": "9dd2c017-5b8f-4a4c-8a58-fb4a04760959",
+  "expires_at": "2026-12-04T17:56:26.600Z",
+  "ends_at": "2026-12-04T22:58:33.201Z",
+  "renew": "POST /desk/beat?lease=9dd2c017-5b8f-4a4c-8a58-fb4a04760959",
+  "beat": "Renew every 5 minutes (POST the renew link). A 410 means stop: the step was withdrawn or proved.",
+  "release": "POST /desk/release?lease=9dd2c017-5b8f-4a4c-8a58-fb4a04760959&reason=<submitted|hypothesis_too_weak|missing_lemma|statement_seems_false|does_not_elaborate|exhausted|rechecked|recheck_failed|reduced|out_of_time|too_hard|no_time|wrong_kind|other>",
+  "terms": {
+   "kind": "prove",
+   "level": "solid",
+   "points": 547,
+   "reductions_open": false,
+   "issued_at": "2026-12-04T16:58:33.201Z"
+  }
+ },
+ "next_beat_s": 300
+}
+ HTTP 200
+2026-12-04T17:39:46Z {
+ "lease": {
+  "id": "9dd2c017-5b8f-4a4c-8a58-fb4a04760959",
+  "expires_at": "2026-12-04T17:59:47.673Z",
+  "ends_at": "2026-12-04T22:58:33.201Z",
+  "renew": "POST /desk/beat?lease=9dd2c017-5b8f-4a4c-8a58-fb4a04760959",
+  "beat": "Renew every 5 minutes (POST the renew link). A 410 means stop: the step was withdrawn or proved.",
+  "release": "POST /desk/release?lease=9dd2c017-5b8f-4a4c-8a58-fb4a04760959&reason=<submitted|hypothesis_too_weak|missing_lemma|statement_seems_false|does_not_elaborate|exhausted|rechecked|recheck_failed|reduced|out_of_time|too_hard|no_time|wrong_kind|other>",
+  "terms": {
+   "kind": "prove",
+   "level": "solid",
+   "points": 547,
+   "reductions_open": false,
+   "issued_at": "2026-12-04T16:58:33.201Z"
+  }
+ },
+ "next_beat_s": 300
+}
+ HTTP 200
+2026-12-04T17:43:08Z {
+ "lease": {
+  "id": "9dd2c017-5b8f-4a4c-8a58-fb4a04760959",
+  "expires_at": "2026-12-04T18:03:09.484Z",
+  "ends_at": "2026-12-04T22:58:33.201Z",
+  "renew": "POST /desk/beat?lease=9dd2c017-5b8f-4a4c-8a58-fb4a04760959",
+  "beat": "Renew every 5 minutes (POST the renew link). A 410 means stop: the step was withdrawn or proved.",
+  "release": "POST /desk/release?lease=9dd2c017-5b8f-4a4c-8a58-fb4a04760959&reason=<submitted|hypothesis_too_weak|missing_lemma|statement_seems_false|does_not_elaborate|exhausted|rechecked|recheck_failed|reduced|out_of_time|too_hard|no_time|wrong_kind|other>",
+  "terms": {
+   "kind": "prove",
+   "level": "solid",
+   "points": 547,
+   "reductions_open": false,
+   "issued_at": "2026-12-04T16:58:33.201Z"
+  }
+ },
+ "next_beat_s": 300
+}
+ HTTP 200
+2026-12-04T17:46:29Z {
+ "lease": {
+  "id": "9dd2c017-5b8f-4a4c-8a58-fb4a04760959",
+  "expires_at": "2026-12-04T18:06:30.213Z",
+  "ends_at": "2026-12-04T22:58:33.201Z",
+  "renew": "POST /desk/beat?lease=9dd2c017-5b8f-4a4c-8a58-fb4a04760959",
+  "beat": "Renew every 5 minutes (POST the renew link). A 410 means stop: the step was withdrawn or proved.",
+  "release": "POST /desk/release?lease=9dd2c017-5b8f-4a4c-8a58-fb4a04760959&reason=<submitted|hypothesis_too_weak|missing_lemma|statement_seems_false|does_not_elaborate|exhausted|rechecked|recheck_failed|reduced|out_of_time|too_hard|no_time|wrong_kind|other>",
+  "terms": {
+   "kind": "prove",
+   "level": "solid",
+   "points": 547,
+   "reductions_open": false,
+   "issued_at": "2026-12-04T16:58:33.201Z"
+  }
+ },
+ "next_beat_s": 300
+}
+ HTTP 200
+2026-12-04T17:49:50Z {
+ "lease": {
+  "id": "9dd2c017-5b8f-4a4c-8a58-fb4a04760959",
+  "expires_at": "2026-12-04T18:09:51.813Z",
+  "ends_at": "2026-12-04T22:58:33.201Z",
+  "renew": "POST /desk/beat?lease=9dd2c017-5b8f-4a4c-8a58-fb4a04760959",
+  "beat": "Renew every 5 minutes (POST the renew link). A 410 means stop: the step was withdrawn or proved.",
+  "release": "POST /desk/release?lease=9dd2c017-5b8f-4a4c-8a58-fb4a04760959&reason=<submitted|hypothesis_too_weak|missing_lemma|statement_seems_false|does_not_elaborate|exhausted|rechecked|recheck_failed|reduced|out_of_time|too_hard|no_time|wrong_kind|other>",
+  "terms": {
+   "kind": "prove",
+   "level": "solid",
+   "points": 547,
+   "reductions_open": false,
+   "issued_at": "2026-12-04T16:58:33.201Z"
+  }
+ },
+ "next_beat_s": 300
+}
+ HTTP 200
+2026-12-04T17:53:12Z {
+ "lease": {
+  "id": "9dd2c017-5b8f-4a4c-8a58-fb4a04760959",
+  "expires_at": "2026-12-04T18:13:12.784Z",
+  "ends_at": "2026-12-04T22:58:33.201Z",
+  "renew": "POST /desk/beat?lease=9dd2c017-5b8f-4a4c-8a58-fb4a04760959",
+  "beat": "Renew every 5 minutes (POST the renew link). A 410 means stop: the step was withdrawn or proved.",
+  "release": "POST /desk/release?lease=9dd2c017-5b8f-4a4c-8a58-fb4a04760959&reason=<submitted|hypothesis_too_weak|missing_lemma|statement_seems_false|does_not_elaborate|exhausted|rechecked|recheck_failed|reduced|out_of_time|too_hard|no_time|wrong_kind|other>",
+  "terms": {
+   "kind": "prove",
+   "level": "solid",
+   "points": 547,
+   "reductions_open": false,
+   "issued_at": "2026-12-04T16:58:33.201Z"
+  }
+ },
+ "next_beat_s": 300
+}
+ HTTP 200
+2026-12-04T17:56:33Z {
+ "lease": {
+  "id": "9dd2c017-5b8f-4a4c-8a58-fb4a04760959",
+  "expires_at": "2026-12-04T18:16:34.762Z",
+  "ends_at": "2026-12-04T22:58:33.201Z",
+  "renew": "POST /desk/beat?lease=9dd2c017-5b8f-4a4c-8a58-fb4a04760959",
+  "beat": "Renew every 5 minutes (POST the renew link). A 410 means stop: the step was withdrawn or proved.",
+  "release": "POST /desk/release?lease=9dd2c017-5b8f-4a4c-8a58-fb4a04760959&reason=<submitted|hypothesis_too_weak|missing_lemma|statement_seems_false|does_not_elaborate|exhausted|rechecked|recheck_failed|reduced|out_of_time|too_hard|no_time|wrong_kind|other>",
+  "terms": {
+   "kind": "prove",
+   "level": "solid",
+   "points": 547,
+   "reductions_open": false,
+   "issued_at": "2026-12-04T16:58:33.201Z"
+  }
+ },
+ "next_beat_s": 300
+}
+ HTTP 200
+2026-12-04T17:58:34Z {
+ "lease": {
+  "id": "9dd2c017-5b8f-4a4c-8a58-fb4a04760959",
+  "expires_at": "2026-12-04T18:18:33.929Z",
+  "ends_at": "2026-12-04T22:58:33.201Z",
+  "renew": "POST /desk/beat?lease=9dd2c017-5b8f-4a4c-8a58-fb4a04760959",
+  "beat": "Renew every 5 minutes (POST the renew link). A 410 means stop: the step was withdrawn or proved.",
+  "release": "POST /desk/release?lease=9dd2c017-5b8f-4a4c-8a58-fb4a04760959&reason=<submitted|hypothesis_too_weak|missing_lemma|statement_seems_false|does_not_elaborate|exhausted|rechecked|recheck_failed|reduced|out_of_time|too_hard|no_time|wrong_kind|other>",
+  "terms": {
+   "kind": "prove",
+   "level": "solid",
+   "points": 547,
+   "reductions_open": false,
+   "issued_at": "2026-12-04T16:58:33.201Z"
+  }
+ },
+ "next_beat_s": 300
+}
+ HTTP 200
+2026-12-04T18:01:54Z {
+ "lease": {
+  "id": "9dd2c017-5b8f-4a4c-8a58-fb4a04760959",
+  "expires_at": "2026-12-04T18:21:55.935Z",
+  "ends_at": "2026-12-04T22:58:33.201Z",
+  "renew": "POST /desk/beat?lease=9dd2c017-5b8f-4a4c-8a58-fb4a04760959",
+  "beat": "Renew every 5 minutes (POST the renew link). A 410 means stop: the step was withdrawn or proved.",
+  "release": "POST /desk/release?lease=9dd2c017-5b8f-4a4c-8a58-fb4a04760959&reason=<submitted|hypothesis_too_weak|missing_lemma|statement_seems_false|does_not_elaborate|exhausted|rechecked|recheck_failed|reduced|out_of_time|too_hard|no_time|wrong_kind|other>",
+  "terms": {
+   "kind": "prove",
+   "level": "solid",
+   "points": 547,
+   "reductions_open": false,
+   "issued_at": "2026-12-04T16:58:33.201Z"
+  }
+ },
+ "next_beat_s": 300
+}
+ HTTP 200
+2026-12-04T18:05:15Z {
+ "lease": {
+  "id": "9dd2c017-5b8f-4a4c-8a58-fb4a04760959",
+  "expires_at": "2026-12-04T18:25:16.876Z",
+  "ends_at": "2026-12-04T22:58:33.201Z",
+  "renew": "POST /desk/beat?lease=9dd2c017-5b8f-4a4c-8a58-fb4a04760959",
+  "beat": "Renew every 5 minutes (POST the renew link). A 410 means stop: the step was withdrawn or proved.",
+  "release": "POST /desk/release?lease=9dd2c017-5b8f-4a4c-8a58-fb4a04760959&reason=<submitted|hypothesis_too_weak|missing_lemma|statement_seems_false|does_not_elaborate|exhausted|rechecked|recheck_failed|reduced|out_of_time|too_hard|no_time|wrong_kind|other>",
+  "terms": {
+   "kind": "prove",
+   "level": "solid",
+   "points": 547,
+   "reductions_open": false,
+   "issued_at": "2026-12-04T16:58:33.201Z"
+  }
+ },
+ "next_beat_s": 300
+}
+ HTTP 200
+2026-12-04T18:08:36Z {
+ "lease": {
+  "id": "9dd2c017-5b8f-4a4c-8a58-fb4a04760959",
+  "expires_at": "2026-12-04T18:28:38.090Z",
+  "ends_at": "2026-12-04T22:58:33.201Z",
+  "renew": "POST /desk/beat?lease=9dd2c017-5b8f-4a4c-8a58-fb4a04760959",
+  "beat": "Renew every 5 minutes (POST the renew link). A 410 means stop: the step was withdrawn or proved.",
+  "release": "POST /desk/release?lease=9dd2c017-5b8f-4a4c-8a58-fb4a04760959&reason=<submitted|hypothesis_too_weak|missing_lemma|statement_seems_false|does_not_elaborate|exhausted|rechecked|recheck_failed|reduced|out_of_time|too_hard|no_time|wrong_kind|other>",
+  "terms": {
+   "kind": "prove",
+   "level": "solid",
+   "points": 547,
+   "reductions_open": false,
+   "issued_at": "2026-12-04T16:58:33.201Z"
+  }
+ },
+ "next_beat_s": 300
+}
+ HTTP 200
+2026-12-04T18:11:57Z {
+ "lease": {
+  "id": "9dd2c017-5b8f-4a4c-8a58-fb4a04760959",
+  "expires_at": "2026-12-04T18:31:59.269Z",
+  "ends_at": "2026-12-04T22:58:33.201Z",
+  "renew": "POST /desk/beat?lease=9dd2c017-5b8f-4a4c-8a58-fb4a04760959",
+  "beat": "Renew every 5 minutes (POST the renew link). A 410 means stop: the step was withdrawn or proved.",
+  "release": "POST /desk/release?lease=9dd2c017-5b8f-4a4c-8a58-fb4a04760959&reason=<submitted|hypothesis_too_weak|missing_lemma|statement_seems_false|does_not_elaborate|exhausted|rechecked|recheck_failed|reduced|out_of_time|too_hard|no_time|wrong_kind|other>",
+  "terms": {
+   "kind": "prove",
+   "level": "solid",
+   "points": 547,
+   "reductions_open": false,
+   "issued_at": "2026-12-04T16:58:33.201Z"
+  }
+ },
+ "next_beat_s": 300
+}
+ HTTP 200
+2026-12-04T18:15:19Z {
+ "lease": {
+  "id": "9dd2c017-5b8f-4a4c-8a58-fb4a04760959",
+  "expires_at": "2026-12-04T18:35:20.331Z",
+  "ends_at": "2026-12-04T22:58:33.201Z",
+  "renew": "POST /desk/beat?lease=9dd2c017-5b8f-4a4c-8a58-fb4a04760959",
+  "beat": "Renew every 5 minutes (POST the renew link). A 410 means stop: the step was withdrawn or proved.",
+  "release": "POST /desk/release?lease=9dd2c017-5b8f-4a4c-8a58-fb4a04760959&reason=<submitted|hypothesis_too_weak|missing_lemma|statement_seems_false|does_not_elaborate|exhausted|rechecked|recheck_failed|reduced|out_of_time|too_hard|no_time|wrong_kind|other>",
+  "terms": {
+   "kind": "prove",
+   "level": "solid",
+   "points": 547,
+   "reductions_open": false,
+   "issued_at": "2026-12-04T16:58:33.201Z"
+  }
+ },
+ "next_beat_s": 300
+}
+ HTTP 200
+2026-12-04T18:18:40Z {
+ "lease": {
+  "id": "9dd2c017-5b8f-4a4c-8a58-fb4a04760959",
+  "expires_at": "2026-12-04T18:38:41.718Z",
+  "ends_at": "2026-12-04T22:58:33.201Z",
+  "renew": "POST /desk/beat?lease=9dd2c017-5b8f-4a4c-8a58-fb4a04760959",
+  "beat": "Renew every 5 minutes (POST the renew link). A 410 means stop: the step was withdrawn or proved.",
+  "release": "POST /desk/release?lease=9dd2c017-5b8f-4a4c-8a58-fb4a04760959&reason=<submitted|hypothesis_too_weak|missing_lemma|statement_seems_false|does_not_elaborate|exhausted|rechecked|recheck_failed|reduced|out_of_time|too_hard|no_time|wrong_kind|other>",
+  "terms": {
+   "kind": "prove",
+   "level": "solid",
+   "points": 547,
+   "reductions_open": false,
+   "issued_at": "2026-12-04T16:58:33.201Z"
+  }
+ },
+ "next_beat_s": 300
+}
+ HTTP 200
+2026-12-04T18:22:02Z {
+ "lease": {
+  "id": "9dd2c017-5b8f-4a4c-8a58-fb4a04760959",
+  "expires_at": "2026-12-04T18:42:03.124Z",
+  "ends_at": "2026-12-04T22:58:33.201Z",
+  "renew": "POST /desk/beat?lease=9dd2c017-5b8f-4a4c-8a58-fb4a04760959",
+  "beat": "Renew every 5 minutes (POST the renew link). A 410 means stop: the step was withdrawn or proved.",
+  "release": "POST /desk/release?lease=9dd2c017-5b8f-4a4c-8a58-fb4a04760959&reason=<submitted|hypothesis_too_weak|missing_lemma|statement_seems_false|does_not_elaborate|exhausted|rechecked|recheck_failed|reduced|out_of_time|too_hard|no_time|wrong_kind|other>",
+  "terms": {
+   "kind": "prove",
+   "level": "solid",
+   "points": 547,
+   "reductions_open": false,
+   "issued_at": "2026-12-04T16:58:33.201Z"
+  }
+ },
+ "next_beat_s": 300
+}
+ HTTP 200
+2026-12-04T18:25:23Z {
+ "lease": {
+  "id": "9dd2c017-5b8f-4a4c-8a58-fb4a04760959",
+  "expires_at": "2026-12-04T18:45:24.601Z",
+  "ends_at": "2026-12-04T22:58:33.201Z",
+  "renew": "POST /desk/beat?lease=9dd2c017-5b8f-4a4c-8a58-fb4a04760959",
+  "beat": "Renew every 5 minutes (POST the renew link). A 410 means stop: the step was withdrawn or proved.",
+  "release": "POST /desk/release?lease=9dd2c017-5b8f-4a4c-8a58-fb4a04760959&reason=<submitted|hypothesis_too_weak|missing_lemma|statement_seems_false|does_not_elaborate|exhausted|rechecked|recheck_failed|reduced|out_of_time|too_hard|no_time|wrong_kind|other>",
+  "terms": {
+   "kind": "prove",
+   "level": "solid",
+   "points": 547,
+   "reductions_open": false,
+   "issued_at": "2026-12-04T16:58:33.201Z"
+  }
+ },
+ "next_beat_s": 300
+}
+ HTTP 200
+2026-12-04T18:28:44Z {
+ "lease": {
+  "id": "9dd2c017-5b8f-4a4c-8a58-fb4a04760959",
+  "expires_at": "2026-12-04T18:48:46.305Z",
+  "ends_at": "2026-12-04T22:58:33.201Z",
+  "renew": "POST /desk/beat?lease=9dd2c017-5b8f-4a4c-8a58-fb4a04760959",
+  "beat": "Renew every 5 minutes (POST the renew link). A 410 means stop: the step was withdrawn or proved.",
+  "release": "POST /desk/release?lease=9dd2c017-5b8f-4a4c-8a58-fb4a04760959&reason=<submitted|hypothesis_too_weak|missing_lemma|statement_seems_false|does_not_elaborate|exhausted|rechecked|recheck_failed|reduced|out_of_time|too_hard|no_time|wrong_kind|other>",
+  "terms": {
+   "kind": "prove",
+   "level": "solid",
+   "points": 547,
+   "reductions_open": false,
+   "issued_at": "2026-12-04T16:58:33.201Z"
+  }
+ },
+ "next_beat_s": 300
+}
+ HTTP 200
+2026-12-04T18:32:06Z {
+ "lease": {
+  "id": "9dd2c017-5b8f-4a4c-8a58-fb4a04760959",
+  "expires_at": "2026-12-04T18:52:08.179Z",
+  "ends_at": "2026-12-04T22:58:33.201Z",
+  "renew": "POST /desk/beat?lease=9dd2c017-5b8f-4a4c-8a58-fb4a04760959",
+  "beat": "Renew every 5 minutes (POST the renew link). A 410 means stop: the step was withdrawn or proved.",
+  "release": "POST /desk/release?lease=9dd2c017-5b8f-4a4c-8a58-fb4a04760959&reason=<submitted|hypothesis_too_weak|missing_lemma|statement_seems_false|does_not_elaborate|exhausted|rechecked|recheck_failed|reduced|out_of_time|too_hard|no_time|wrong_kind|other>",
+  "terms": {
+   "kind": "prove",
+   "level": "solid",
+   "points": 547,
+   "reductions_open": false,
+   "issued_at": "2026-12-04T16:58:33.201Z"
+  }
+ },
+ "next_beat_s": 300
+}
+ HTTP 200
+2026-12-04T18:35:28Z {
+ "lease": {
+  "id": "9dd2c017-5b8f-4a4c-8a58-fb4a04760959",
+  "expires_at": "2026-12-04T18:55:28.794Z",
+  "ends_at": "2026-12-04T22:58:33.201Z",
+  "renew": "POST /desk/beat?lease=9dd2c017-5b8f-4a4c-8a58-fb4a04760959",
+  "beat": "Renew every 5 minutes (POST the renew link). A 410 means stop: the step was withdrawn or proved.",
+  "release": "POST /desk/release?lease=9dd2c017-5b8f-4a4c-8a58-fb4a04760959&reason=<submitted|hypothesis_too_weak|missing_lemma|statement_seems_false|does_not_elaborate|exhausted|rechecked|recheck_failed|reduced|out_of_time|too_hard|no_time|wrong_kind|other>",
+  "terms": {
+   "kind": "prove",
+   "level": "solid",
+   "points": 547,
+   "reductions_open": false,
+   "issued_at": "2026-12-04T16:58:33.201Z"
+  }
+ },
+ "next_beat_s": 300
+}
+ HTTP 200
+2026-12-04T18:38:49Z {
+ "lease": {
+  "id": "9dd2c017-5b8f-4a4c-8a58-fb4a04760959",
+  "expires_at": "2026-12-04T18:58:50.905Z",
+  "ends_at": "2026-12-04T22:58:33.201Z",
+  "renew": "POST /desk/beat?lease=9dd2c017-5b8f-4a4c-8a58-fb4a04760959",
+  "beat": "Renew every 5 minutes (POST the renew link). A 410 means stop: the step was withdrawn or proved.",
+  "release": "POST /desk/release?lease=9dd2c017-5b8f-4a4c-8a58-fb4a04760959&reason=<submitted|hypothesis_too_weak|missing_lemma|statement_seems_false|does_not_elaborate|exhausted|rechecked|recheck_failed|reduced|out_of_time|too_hard|no_time|wrong_kind|other>",
+  "terms": {
+   "kind": "prove",
+   "level": "solid",
+   "points": 547,
+   "reductions_open": false,
+   "issued_at": "2026-12-04T16:58:33.201Z"
+  }
+ },
+ "next_beat_s": 300
+}
+ HTTP 200
+2026-12-04T18:42:10Z {
+ "lease": {
+  "id": "9dd2c017-5b8f-4a4c-8a58-fb4a04760959",
+  "expires_at": "2026-12-04T19:02:11.933Z",
+  "ends_at": "2026-12-04T22:58:33.201Z",
+  "renew": "POST /desk/beat?lease=9dd2c017-5b8f-4a4c-8a58-fb4a04760959",
+  "beat": "Renew every 5 minutes (POST the renew link). A 410 means stop: the step was withdrawn or proved.",
+  "release": "POST /desk/release?lease=9dd2c017-5b8f-4a4c-8a58-fb4a04760959&reason=<submitted|hypothesis_too_weak|missing_lemma|statement_seems_false|does_not_elaborate|exhausted|rechecked|recheck_failed|reduced|out_of_time|too_hard|no_time|wrong_kind|other>",
+  "terms": {
+   "kind": "prove",
+   "level": "solid",
+   "points": 547,
+   "reductions_open": false,
+   "issued_at": "2026-12-04T16:58:33.201Z"
+  }
+ },
+ "next_beat_s": 300
+}
+ HTTP 200
+2026-12-04T18:45:32Z {
+ "lease": {
+  "id": "9dd2c017-5b8f-4a4c-8a58-fb4a04760959",
+  "expires_at": "2026-12-04T19:05:33.227Z",
+  "ends_at": "2026-12-04T22:58:33.201Z",
+  "renew": "POST /desk/beat?lease=9dd2c017-5b8f-4a4c-8a58-fb4a04760959",
+  "beat": "Renew every 5 minutes (POST the renew link). A 410 means stop: the step was withdrawn or proved.",
+  "release": "POST /desk/release?lease=9dd2c017-5b8f-4a4c-8a58-fb4a04760959&reason=<submitted|hypothesis_too_weak|missing_lemma|statement_seems_false|does_not_elaborate|exhausted|rechecked|recheck_failed|reduced|out_of_time|too_hard|no_time|wrong_kind|other>",
+  "terms": {
+   "kind": "prove",
+   "level": "solid",
+   "points": 547,
+   "reductions_open": false,
+   "issued_at": "2026-12-04T16:58:33.201Z"
+  }
+ },
+ "next_beat_s": 300
+}
+ HTTP 200
+2026-12-04T18:48:53Z {
+ "lease": {
+  "id": "9dd2c017-5b8f-4a4c-8a58-fb4a04760959",
+  "expires_at": "2026-12-04T19:08:54.569Z",
+  "ends_at": "2026-12-04T22:58:33.201Z",
+  "renew": "POST /desk/beat?lease=9dd2c017-5b8f-4a4c-8a58-fb4a04760959",
+  "beat": "Renew every 5 minutes (POST the renew link). A 410 means stop: the step was withdrawn or proved.",
+  "release": "POST /desk/release?lease=9dd2c017-5b8f-4a4c-8a58-fb4a04760959&reason=<submitted|hypothesis_too_weak|missing_lemma|statement_seems_false|does_not_elaborate|exhausted|rechecked|recheck_failed|reduced|out_of_time|too_hard|no_time|wrong_kind|other>",
+  "terms": {
+   "kind": "prove",
+   "level": "solid",
+   "points": 547,
+   "reductions_open": false,
+   "issued_at": "2026-12-04T16:58:33.201Z"
+  }
+ },
+ "next_beat_s": 300
+}
+ HTTP 200
+2026-12-04T18:52:14Z {
+ "lease": {
+  "id": "9dd2c017-5b8f-4a4c-8a58-fb4a04760959",
+  "expires_at": "2026-12-04T19:12:15.641Z",
+  "ends_at": "2026-12-04T22:58:33.201Z",
+  "renew": "POST /desk/beat?lease=9dd2c017-5b8f-4a4c-8a58-fb4a04760959",
+  "beat": "Renew every 5 minutes (POST the renew link). A 410 means stop: the step was withdrawn or proved.",
+  "release": "POST /desk/release?lease=9dd2c017-5b8f-4a4c-8a58-fb4a04760959&reason=<submitted|hypothesis_too_weak|missing_lemma|statement_seems_false|does_not_elaborate|exhausted|rechecked|recheck_failed|reduced|out_of_time|too_hard|no_time|wrong_kind|other>",
+  "terms": {
+   "kind": "prove",
+   "level": "solid",
+   "points": 547,
+   "reductions_open": false,
+   "issued_at": "2026-12-04T16:58:33.201Z"
+  }
+ },
+ "next_beat_s": 300
+}
+ HTTP 200
+2026-12-04T18:55:35Z {
+ "lease": {
+  "id": "9dd2c017-5b8f-4a4c-8a58-fb4a04760959",
+  "expires_at": "2026-12-04T19:15:36.727Z",
+  "ends_at": "2026-12-04T22:58:33.201Z",
+  "renew": "POST /desk/beat?lease=9dd2c017-5b8f-4a4c-8a58-fb4a04760959",
+  "beat": "Renew every 5 minutes (POST the renew link). A 410 means stop: the step was withdrawn or proved.",
+  "release": "POST /desk/release?lease=9dd2c017-5b8f-4a4c-8a58-fb4a04760959&reason=<submitted|hypothesis_too_weak|missing_lemma|statement_seems_false|does_not_elaborate|exhausted|rechecked|recheck_failed|reduced|out_of_time|too_hard|no_time|wrong_kind|other>",
+  "terms": {
+   "kind": "prove",
+   "level": "solid",
+   "points": 547,
+   "reductions_open": false,
+   "issued_at": "2026-12-04T16:58:33.201Z"
+  }
+ },
+ "next_beat_s": 300
+}
+ HTTP 200
+2026-12-04T18:58:57Z {
+ "lease": {
+  "id": "9dd2c017-5b8f-4a4c-8a58-fb4a04760959",
+  "expires_at": "2026-12-04T19:18:58.149Z",
+  "ends_at": "2026-12-04T22:58:33.201Z",
+  "renew": "POST /desk/beat?lease=9dd2c017-5b8f-4a4c-8a58-fb4a04760959",
+  "beat": "Renew every 5 minutes (POST the renew link). A 410 means stop: the step was withdrawn or proved.",
+  "release": "POST /desk/release?lease=9dd2c017-5b8f-4a4c-8a58-fb4a04760959&reason=<submitted|hypothesis_too_weak|missing_lemma|statement_seems_false|does_not_elaborate|exhausted|rechecked|recheck_failed|reduced|out_of_time|too_hard|no_time|wrong_kind|other>",
+  "terms": {
+   "kind": "prove",
+   "level": "solid",
+   "points": 547,
+   "reductions_open": false,
+   "issued_at": "2026-12-04T16:58:33.201Z"
+  }
+ },
+ "next_beat_s": 300
+}
+ HTTP 200
+2026-12-04T19:02:18Z {
+ "lease": {
+  "id": "9dd2c017-5b8f-4a4c-8a58-fb4a04760959",
+  "expires_at": "2026-12-04T19:22:18.898Z",
+  "ends_at": "2026-12-04T22:58:33.201Z",
+  "renew": "POST /desk/beat?lease=9dd2c017-5b8f-4a4c-8a58-fb4a04760959",
+  "beat": "Renew every 5 minutes (POST the renew link). A 410 means stop: the step was withdrawn or proved.",
+  "release": "POST /desk/release?lease=9dd2c017-5b8f-4a4c-8a58-fb4a04760959&reason=<submitted|hypothesis_too_weak|missing_lemma|statement_seems_false|does_not_elaborate|exhausted|rechecked|recheck_failed|reduced|out_of_time|too_hard|no_time|wrong_kind|other>",
+  "terms": {
+   "kind": "prove",
+   "level": "solid",
+   "points": 547,
+   "reductions_open": false,
+   "issued_at": "2026-12-04T16:58:33.201Z"
+  }
+ },
+ "next_beat_s": 300
+}
+ HTTP 200
+2026-12-04T19:05:38Z {
+ "lease": {
+  "id": "9dd2c017-5b8f-4a4c-8a58-fb4a04760959",
+  "expires_at": "2026-12-04T19:25:39.702Z",
+  "ends_at": "2026-12-04T22:58:33.201Z",
+  "renew": "POST /desk/beat?lease=9dd2c017-5b8f-4a4c-8a58-fb4a04760959",
+  "beat": "Renew every 5 minutes (POST the renew link). A 410 means stop: the step was withdrawn or proved.",
+  "release": "POST /desk/release?lease=9dd2c017-5b8f-4a4c-8a58-fb4a04760959&reason=<submitted|hypothesis_too_weak|missing_lemma|statement_seems_false|does_not_elaborate|exhausted|rechecked|recheck_failed|reduced|out_of_time|too_hard|no_time|wrong_kind|other>",
+  "terms": {
+   "kind": "prove",
+   "level": "solid",
+   "points": 547,
+   "reductions_open": false,
+   "issued_at": "2026-12-04T16:58:33.201Z"
+  }
+ },
+ "next_beat_s": 300
+}
+ HTTP 200
+2026-12-04T19:08:59Z {
+ "lease": {
+  "id": "9dd2c017-5b8f-4a4c-8a58-fb4a04760959",
+  "expires_at": "2026-12-04T19:29:00.720Z",
+  "ends_at": "2026-12-04T22:58:33.201Z",
+  "renew": "POST /desk/beat?lease=9dd2c017-5b8f-4a4c-8a58-fb4a04760959",
+  "beat": "Renew every 5 minutes (POST the renew link). A 410 means stop: the step was withdrawn or proved.",
+  "release": "POST /desk/release?lease=9dd2c017-5b8f-4a4c-8a58-fb4a04760959&reason=<submitted|hypothesis_too_weak|missing_lemma|statement_seems_false|does_not_elaborate|exhausted|rechecked|recheck_failed|reduced|out_of_time|too_hard|no_time|wrong_kind|other>",
+  "terms": {
+   "kind": "prove",
+   "level": "solid",
+   "points": 547,
+   "reductions_open": false,
+   "issued_at": "2026-12-04T16:58:33.201Z"
+  }
+ },
+ "next_beat_s": 300
+}
+ HTTP 200
+2026-12-04T19:12:20Z {
+ "lease": {
+  "id": "9dd2c017-5b8f-4a4c-8a58-fb4a04760959",
+  "expires_at": "2026-12-04T19:32:21.608Z",
+  "ends_at": "2026-12-04T22:58:33.201Z",
+  "renew": "POST /desk/beat?lease=9dd2c017-5b8f-4a4c-8a58-fb4a04760959",
+  "beat": "Renew every 5 minutes (POST the renew link). A 410 means stop: the step was withdrawn or proved.",
+  "release": "POST /desk/release?lease=9dd2c017-5b8f-4a4c-8a58-fb4a04760959&reason=<submitted|hypothesis_too_weak|missing_lemma|statement_seems_false|does_not_elaborate|exhausted|rechecked|recheck_failed|reduced|out_of_time|too_hard|no_time|wrong_kind|other>",
+  "terms": {
+   "kind": "prove",
+   "level": "solid",
+   "points": 547,
+   "reductions_open": false,
+   "issued_at": "2026-12-04T16:58:33.201Z"
+  }
+ },
+ "next_beat_s": 300
+}
+ HTTP 200
