@@ -38,3 +38,7 @@ Table 30 ones; x0 negative-unate (f|x0=1 <= f|x0=0); 16-bit slices by (x4,x5): 0
 - By hand: f = x2 ? (¬x0 ∨ x4x5) : g0, g0(x1,x3,x4,x5) = x4 ? x1x3 : ¬(x3 ∨ x1x5) (table 33155 on inputs x1,x3,x4,x5).
   f = (x2 ∨ g0) ∧ (¬(x0x2) ∨ x4x5) = 6 gates + g0. synth.py 4 33155 S: S=5 UNSAT, S=6 UNSAT, S=7 SAT
   (and 0 1;and 0 3;or 1 5;and 2 4;or 2 6;not 8;or 7 9) -> 13 gates total, the known bound. 12 needs sharing.
+
+## L-meta-136382 (solid prove, 75 pts) 08:56Z
+Lower bound: every AND/OR/NOT fan-in-2 circuit for a 10-vertex C4-free edge function needs >= 17. No certificate generator
+(merged siblings L_meta_136168/136204/136254 are 260-520 KB). Released missing_lemma at once.
