@@ -2,7 +2,7 @@
 # Exact synthesis: fan-in-2 AND/OR/NOT circuit with exactly S gates for an n-input table T (output = last gate),
 # symmetry broken: every gate used, NOT never reads a NOT, no gate reads the same wire twice, adjacent independent
 # gates in increasing choice order. Prints "SAT and a b;or a b;not a;..." (gefile.py format) or UNSAT.
-# Usage: python3 synth.py n T S [solver]
+# Usage: python3 synth.py n T S [solver]   (env DEPTH=d bounds the output depth; FAN1, KISSAT)
 import sys
 from pysat.solvers import Solver
 n = int(sys.argv[1]); T = int(sys.argv[2], 0); S = int(sys.argv[3]); SOLV = sys.argv[4] if len(sys.argv) > 4 else 'cadical153'
@@ -66,6 +66,18 @@ for item in [x for x in os.environ.get('FAN1', '').split(',') if x]:
     cl.append(reads)
     for a in range(len(reads)):
         for b in range(a): cl.append([-reads[a], -reads[b]])
+# DEPTH=d: the output (last gate) has depth <= d (inputs depth 0, each gate one more than its deepest operand).
+if os.environ.get('DEPTH'):
+    D = int(os.environ['DEPTH'])
+    ge = {(n + g, t): nv() for g in range(S) for t in range(2, D + 2)}  # ge[w,t]: depth(w) >= t (t >= 2; every gate >= 1)
+    for g in range(S):
+        for c in choices[g]:
+            for a in set((c[1], c[2])):
+                if a < n: continue
+                for t in range(2, D + 1):  # depth(a) >= t -> depth(g) >= t+1
+                    cl.append([-sel[g, c], -ge[a, t], ge[n + g, t + 1]])
+                cl.append([-sel[g, c], ge[n + g, 2]])  # reads a gate -> depth >= 2
+    cl.append([-ge[n + S - 1, D + 1]])
 # output
 for k in range(P): cl.append([val[n + S - 1, k]] if (T >> k) & 1 else [-val[n + S - 1, k]])
 # no two gates compute the same: skip (costly). adjacent independent gates ordered

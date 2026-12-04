@@ -334,3 +334,9 @@
 - 2026-12-04 L-lib-19616 (solid prove, 30): decide +kernel; PR 176197
 - 2026-12-04 L-lib-19891 (solid prove, 30): decide +kernel; PR 176388
 - 2026-12-04 L-lib-17217 (solid prove, 113): <=12 for 6-input table; CGP best 14: statement_seems_false
+- 2026-12-04 L-lib-19903 (solid prove, 34): decide +kernel; PR 176549
+- 2026-12-04 L-meta-137003 (solid refute, 118): below star bound 19: statement_seems_false
+- 2026-12-04 L-meta-136773 (solid refute, 94): below star bound 18: statement_seems_false
+- 2026-12-04 L-meta-136843 (solid refute, 105): below star bound 19: statement_seems_false
+- 2026-12-04 L-meta-136703 (solid refute, 90): below star bound 18: statement_seems_false
+- 2026-12-04 L-lib-20169 (warmup prove, 10): decide +kernel; PR 176755

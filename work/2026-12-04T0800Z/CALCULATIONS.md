@@ -125,3 +125,29 @@ HasCircuitSize-style: <= 12 gates for 6-input table 9218445857257302778; known 1
 ## L-lib-16631 (solid prove, 134 pts; 10:00Z)
 <= 11 gates for 6-input table 18214650397531273079; known 12.
 - 10:00Z cgp.py 6 T 11 1200 seed 1 (L=60).
+
+## L-lib-19903 (solid prove, 34 pts; 10:00Z)
+Bead-ring bins, closed computation. decide +kernel builds; PR 176549.
+
+## L-meta-137003 (solid refute, 118 pts; 10:03Z)
+c4star.py: E 14, vc 6, star 19 = bound 19. Released statement_seems_false.
+
+## L-meta-136773 (solid refute, 94 pts; 10:04Z)
+c4star.py: E 14, vc 5, star 18 = bound 18. Released statement_seems_false.
+
+## L-meta-136843 (solid refute, 105 pts; 10:04Z)
+c4star.py: E 14, vc 6, star 19 = bound 19. Released statement_seems_false.
+
+## L-lib-16505 (solid prove, 165 pts; 10:05Z)
+<= 11 gates for 6-input table 5512208308623327296; known 12.
+- 10:05Z cgp.py 6 T 11 1100 seed 1 (L=60).
+
+## L-lib-16966 (solid prove, 130 pts; 10:06Z)
+<= 11 gates for 6-input table 17435122964444675584; known 12.
+- 10:06Z cgp.py 6 T 11 1100 seed 1 (L=60).
+
+## L-meta-136703 (solid refute, 90 pts; 10:10Z)
+c4star.py: E 13, vc 6, star 18 = bound 18. Released statement_seems_false.
+
+## L-lib-20169 (warmup prove, 10 pts; 10:11Z)
+Parallel signed paths colour counts, closed computation. decide +kernel builds; PR 176755.

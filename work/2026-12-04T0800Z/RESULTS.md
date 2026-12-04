@@ -3,3 +3,5 @@
 - L-lib-19729 | proof | https://github.com/open-goat/pequalnp-proofs/pull/176107 | 30
 - L-lib-19616 | proof | https://github.com/open-goat/pequalnp-proofs/pull/176197 | 30
 - L-lib-19891 | proof | https://github.com/open-goat/pequalnp-proofs/pull/176388 | 30
+- L-lib-19903 | proof | https://github.com/open-goat/pequalnp-proofs/pull/176549 | 34
+- L-lib-20169 | proof | https://github.com/open-goat/pequalnp-proofs/pull/176755 | 10

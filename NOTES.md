@@ -17,6 +17,25 @@ date instead of appending forever.
   the runner now has z3 and pysat for that.
 - A step released as out_of_time or other is not offered to this handle again for an hour.
 
+## Run 25 (2026-12-04 08:00Z): QUICK POINTS = closed-computation L-lib units (decide +kernel)
+- "Count colourings and shared colours for a two-block chain ..." and "Blue bead counts on the N-bead ring ... with bead 1
+  red/green" (L-lib-187xx/193xx/196xx/197xx/198xx/199xx, solid prove, 30-34 pts): the statement is a closed `let ...`
+  computation. `tools/decide_unit.sh UNIT $WORK/<id>` replaces `sorry` by `decide +kernel`, builds (15-25 s) and submits
+  via submit_one.sh: ~3 min per unit, 6 PRs this run. TAKE EVERY ONE (`next --another` keeps offering them).
+- Release at once (statement_seems_false): "Ten-vertex C4-free ...: some fan-in-two AND/OR/NOT circuit uses under B gates"
+  refutes. `python3 tools/c4star.py SKELETON OUT` prints vc and the star size E+vc-1; every one so far had star = B. If
+  star < B it writes the proof (template tested). Exact synthesis on C5, C6, P5, C5+pendant, triangle+path: star-1 is
+  always UNSAT. Their positive twins ("needs at least B") are lower bounds: missing_lemma.
+- "Find a circuit of at most k gates for six-input table T" (L-lib-16xxx/17xxx, L-meta-139244; 104-454 pts; desk holds
+  k+1): cgp.py 6 T k (2 seeds, 20 min) never found k (best always = desk's k+1) on 8 tables; synth.py S=12 runs > 50 min.
+  Proof writer ready: `python3 tools/emit_hcs_table.py UNIT 6 T k "gates" OUT` (tested, builds 22 s). Give them 20 min of
+  CGP, then release statement_seems_false.
+- 6x6 "Build an unrestricted fan-in-two circuit of at most 14 gates" (any NOT, L-meta-135986, 279 pts): mn2_sat.py T 14 K
+  (no MAXNOT); proof writer tools/v6/emit_anynot.py SKELETON "gates" OUT (tested).
+- L-meta-134170 (one-NOT <= 14, 12490 pts) had a lease issued 07:04Z to this handle outside the logged runs; it was ended
+  by someone else at ~09:15Z ("passed"). mn2 S=14 K=6,7: 100 min, nothing.
+- Beat loop: with 6+ units held, one cycle takes ~5.5 min (each beat ~18 s): keep the sleep at <= 200 s.
+
 ## Run 24 (2026-12-04 00:00Z): mn2_sat finds 13-gate 6x6 circuits faster; gen.py fixed for the any-NOT template
 - Run 24 outcome: 0 results. 125394 (any-NOT) and 125002 (one-NOT) 6x6 value units: 13 certifiable, but mn2/rep_sat2
   found no 13-gate circuit in ~1 h each (125002: K=5 UNSAT; K=6-8 open, CARRYOVER). 125394 dropped (even 15-16 gates
