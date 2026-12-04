@@ -83,15 +83,16 @@ Handle: Everaldtah. One problem per run. Run window ~02:00-04:30 London; stop 10
 
 ## Build
 
-- Skeleton build (lake build PEqualNP.Outside.L_meta_17681): started 02:09Z. The first
-  invocation (25 min timeout) replayed most of PEqualNP.Defs (18439 jobs; the .lake cache was
-  not as complete as it looked) and was killed by its timeout at 18433/18439. A second
-  invocation also hit its 600 s timeout. A third invocation (background, timeout 2400 s,
-  from 02:45Z) is still running at release time; no L_meta_17681.olean produced yet. The
-  skeleton file itself is written (pnp.sh format, statement copied verbatim from take.json)
-  and is left uncommitted in the local proofs clone at
+- Skeleton build (lake build PEqualNP.Outside.L_meta_17681): the first two invocations hit
+  their timeouts replaying PEqualNP.Defs (18439 jobs; the .lake cache was not as complete as
+  it looked). A third invocation (background, from 02:45Z) ran on after the release: **the
+  build completed successfully (18439 jobs) and L_meta_17681.olean exists** — the skeleton
+  statement elaborates cleanly (it holds a `sorry`, so this only proves the statement
+  typechecks). The skeleton file is left uncommitted in the local proofs clone at
   ~/workspace/pnp-work/proofs/lean/PEqualNP/Outside/L_meta_17681.lean. The slowness is the
   VM (lean got ~50 s CPU in 16 min elapsed on the first attempt), not the file.
+- Note: the run's wall clock extended to ~05:54Z (service suspension/restart during the
+  push step); all desk work ended at 02:46Z and the lease was released then.
 
 ## Outcome: released missing_lemma (02:46Z)
 
