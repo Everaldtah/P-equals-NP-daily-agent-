@@ -45,6 +45,18 @@ date instead of appending forever.
   after ~5 h of mn2 over two runs). Kill leftover kissat at the end (done by PID file this run).
 - Beat loop: with 6+ units held, one cycle takes ~5.5 min (each beat ~18 s): keep the sleep at <= 200 s.
 
+## Muse run 2026-12-04T1200Z: L-meta-134170, no result; runtime restart kills searches (no resume)
+- Retook L-meta-134170 from CARRYOVER (14400 pts now). mn2 MAXNOT=1 S=14, pysat cadical153:
+  K=5 and K=8 (default seed) ran ~83 min each, unfinished; a runtime restart ~13:44-13:48Z killed
+  both searches and the beat loop (same failure as the 07:28Z restart in the 0700Z run: cadical has
+  no resume, ~20-80 min of search lost each time). Beat loop restarted at once (lease was safe);
+  searches relaunched with SEED=3 for the remaining ~29 min, also unfinished. Released out_of_time.
+- Totals on 134170 now: K=6/7 ~3.5 h, K=8 ~1.5 h, K=5 ~2 h unfinished across seeds/solvers.
+  A 14-gate circuit with ≤ 8 OR-term nodes has resisted ~5.5 h of mn2: next run should try K=9+
+  or a different method, or weigh dropping the unit rather than burning more runs on K=5..8.
+- Restart lesson: after any runtime restart, FIRST check the beat loop and the lease (beat.log),
+  then relaunch searches with a new SEED (the old seed's search is lost, not resumed).
+
 ## Run 24 (2026-12-04 00:00Z): mn2_sat finds 13-gate 6x6 circuits faster; gen.py fixed for the any-NOT template
 - Run 24 outcome: 0 results. 125394 (any-NOT) and 125002 (one-NOT) 6x6 value units: 13 certifiable, but mn2/rep_sat2
   found no 13-gate circuit in ~1 h each (125002: K=5 UNSAT; K=6-8 open, CARRYOVER). 125394 dropped (even 15-16 gates

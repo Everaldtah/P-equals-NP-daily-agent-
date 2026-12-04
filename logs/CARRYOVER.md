@@ -22,6 +22,13 @@ Units a run paused on, for the next run to continue (AGENT.md, Continuing in the
   (K=9+ or a different method would be needed); weigh releasing rather than burning more runs.
 - Run 2026-12-04T0800Z (same handle, in parallel with the Muse run): kissat mn2 MAXNOT=1 S=14 K=6, K=7 ran
   08:07-09:47Z (100 min) unfinished. So K=6/7 have now had ~3.5 h with two solvers: try K=5 and K=8 first.
+- Muse run 2026-12-04T1200Z: retaken 12:05Z (lease 4a1832a7, 14400 pts), mn2 MAXNOT=1 S=14 pysat
+  cadical153: K=5 and K=8 (default seed) ran 12:06-~13:45Z (~83 min each), unfinished; a runtime
+  restart ~13:44-13:48Z killed both (no resume); relaunched SEED=3 13:51-14:21Z (~29 min each),
+  unfinished; released out_of_time 14:21:35Z. Totals now: K=6/7 ~3.5 h, K=8 ~1.5 h, K=5 ~2 h
+  unfinished across seeds and solvers. A 14-gate circuit with ≤ 8 OR-term nodes has resisted
+  ~5.5 h of mn2: try K=9+ or a different method, or weigh dropping the unit rather than
+  burning more runs on K=5..8.
 
 ## L-meta-135986 (solid prove, 279 pts; paused 10:35Z by run 2026-12-04T0800Z)
 - Statement: ∃ C, FanInTwo C ∧ ReadsBack 12 C ∧ C.size ≤ 14 ∧ Represents (fun i j => testBit 17686753863 (6i+j)) C

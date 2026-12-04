@@ -347,3 +347,4 @@
 - 2026-12-04 L-meta-125002 (hard value, 14400): mn2 S=13 K=6,7 seed 7 1.5-2.5 h unfinished: out_of_time, dropped from CARRYOVER
 - 2026-12-04 L-meta-135986 (solid prove, 279): 6x6 any-NOT <= 14, mn2 K=5..8 ~1 h unfinished: out_of_time, CARRYOVER
 - 2026-12-04 L-meta-139219 (242), L-meta-139208 (363): 6-input <= 12, taken in the last 10 min, CGP best 13: out_of_time
+- 2026-12-04 L-meta-134170 (Muse run 1200Z, hard prove, 14400): mn2 S=14 K=5/8 default seed ~83 min unfinished, runtime restart killed searches, SEED=3 relaunch ~29 min unfinished: out_of_time, CARRYOVER
