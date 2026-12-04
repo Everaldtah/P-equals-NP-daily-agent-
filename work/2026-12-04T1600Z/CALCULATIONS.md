@@ -69,3 +69,13 @@ Statement: circuit of at most 11 gates for six-input table 17582035355803033941 
 - 135852/cover.py (min-cost cover of the 17 ones by unshared mixed-AND nodes AND(R1|C1,R2|C2) and NOT(R|C) nodes + ORs):
   1237 nodes, min cost 18: AND(r1|r2|c4|c5, r0|r3|r4|c0|c3) + AND(r5|c2|c5, r0|r2|r4|c0|c1) + AND(r0,c1). Sharing r0|r4|c0
   between the two big terms gives 16. cover2.py: no two-node cover with estimated (shared) cost <= 16.
+- 17:28Z: 139146 sa6 new RNG seeds 11,12 (700 CPU s): NOTFOUND best=1. 135852: added mn2 K=6,7 with OUTOP=1 (OR output) SEED=3.
+- 17:32Z: 17230 sa6 S=11 seed 21 900 CPU s NOTFOUND best=1 (1.48e10 it). Released statement_seems_false.
+- 17:35Z: 139146 kissat synth.py S=11 (full, no depth bound) killed after 62 min wall (~30 CPU min), unfinished.
+  Released 139146 statement_seems_false. 135852 mn2 K=8 (default seed) killed after 60 min wall, unfinished.
+
+## L-meta-133912 (hard prove, 14400 pts; taken 17:33Z, lease 97489889)
+Statement: 6x6 table 2845780865, circuit with at most 14 gates and at most one NOT gate (known 16; lower evidence 12).
+Rows: 100000 011101 010011 111001 100101 010000. permmatch (1259 merged circuits): no match.
+- cover.py: unshared mixed-AND cover min cost 18: AND(r1|r4|c1, r2|r5|c3|c5) + AND(r1|r3, c1|c2|c5) + AND(r2|c0, r0|r3|r4|c4|c5).
+- 17:35Z: `MAXNOT=1 KISSAT=/tmp/kissat/build/kissat CNF=133912/kK.cnf timeout 4000 python3 tools/v6b/mn2_sat.py 2845780865 14 K`, K=6,7.

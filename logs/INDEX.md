@@ -355,3 +355,5 @@
 - 2026-12-04 L-meta-136547 (solid refute, 148): C4-free 10-vertex under 18, star = 18: statement_seems_false
 - 2026-12-04 L-meta-136976 (solid prove, 805): C4-free 10-vertex needs >= 19: missing_lemma
 - 2026-12-04 L-meta-135986 (solid prove, 1672): third run, mn2 seed 7 17-31 min unfinished: out_of_time, dropped
+- 2026-12-04 L-lib-17230 (solid prove, 742): 6-input <= 11, sa6 900 s NOTFOUND: statement_seems_false
+- 2026-12-04 L-meta-139146 (solid prove, 2169): 6-input <= 11, sa6 4 seeds NOTFOUND, kissat S=11 62 min unfinished: statement_seems_false
