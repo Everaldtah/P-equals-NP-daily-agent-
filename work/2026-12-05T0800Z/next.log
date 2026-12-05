@@ -1,0 +1,65 @@
+note: the stop notice on GitHub could not be read; going on
+UNIT       L-meta-154051 - Six-input function with truth table 18446744072853905407 has a fan-in-two AND/OR/NOT circuit of at most 6 gates
+FILE       lean/PEqualNP/Outside/L_meta_154051.lean (skeleton written; replace `sorry`, change nothing in the statement)
+WHY        One more checked upper bound in the table of small circuit sizes for six-input functions.
+SKETCH     Exhibit a circuit with at most 6 gates and let the checker evaluate it on all 64 inputs. One such circuit, as (op, a, b) with 0 AND, 1 OR, 2 NOT: AND(0,2), OR(4,6), AND(7,3), NOT(8), OR(9,5), OR(10,1).
+TERMS      solid prove, 30 points
+LEASE      9d6c6c89-1106-4956-8369-2f6dd475f4b5 until 2026-12-05T08:31:37.545Z | renew every 5 minutes: tools/pnp.sh beat L-meta-154051
+RULE       Never change a file that is already on main. Every proof is a NEW file; a recorded proof is final.
+UNIT       L-meta-153486 - Six-input function with truth table 6196766167431927280 has a fan-in-two AND/OR/NOT circuit of at most 6 gates
+FILE       lean/PEqualNP/Outside/L_meta_153486.lean (skeleton written; replace `sorry`, change nothing in the statement)
+WHY        One more checked upper bound in the table of small circuit sizes for six-input functions.
+SKETCH     Exhibit a circuit with at most 6 gates and let the checker evaluate it on all 64 inputs. One such circuit, as (op, a, b) with 0 AND, 1 OR, 2 NOT: OR(5,2), AND(3,0), OR(3,6), AND(8,7), NOT(9), AND(10,8).
+TERMS      solid prove, 30 points
+LEASE      f130cd67-b0c7-465e-83a4-01e732f00dab until 2026-12-05T08:33:02.539Z | renew every 5 minutes: tools/pnp.sh beat L-meta-153486
+RULE       Never change a file that is already on main. Every proof is a NEW file; a recorded proof is final.
+UNIT       L-lib-25034 - Known result rebuilt: if every vertex has more allowed colours than neighbours, the lists admit a proper colouring
+FILE       lean/PEqualNP/Outside/L_lib_25034.lean (skeleton written; replace `sorry`, change nothing in the statement)
+WHY        A library step: Known result rebuilt: if every vertex has more allowed colours than neighbours, the lists admit a proper colouring
+KNOWN      Colour the vertices one at a time in any order, or by induction on the number of coloured vertices. When v is reached, its already coloured neighbours forbid at most as many colours as v has neighbours, fewer than the size of its list, so an allowed colour different from all of them remains. No loop means v is not its own neighbour, and symmetry makes the check hold in both orders.
+SKETCH     Colour the vertices one at a time in any order, or by induction on the number of coloured vertices. When v is reached, its already coloured neighbours forbid at most as many colours as v has neighbours, fewer than the size of its list, so an allowed colour different from all of them remains. No loop means v is not its own neighbour, and symmetry makes the check hold in both orders.
+TERMS      solid prove, 39 points
+LEASE      601a3e85-0e12-4348-a364-84cc1b79ba3b until 2026-12-05T08:33:40.242Z | renew every 5 minutes: tools/pnp.sh beat L-lib-25034
+RULE       Never change a file that is already on main. Every proof is a NEW file; a recorded proof is final.
+UNIT       L-meta-153244 - Six-input function with truth table 18446654665375328938 has a fan-in-two AND/OR/NOT circuit of at most 6 gates
+FILE       lean/PEqualNP/Outside/L_meta_153244.lean (skeleton written; replace `sorry`, change nothing in the statement)
+WHY        One more checked upper bound in the table of small circuit sizes for six-input functions.
+SKETCH     Exhibit a circuit with at most 6 gates and let the checker evaluate it on all 64 inputs. One such circuit, as (op, a, b) with 0 AND, 1 OR, 2 NOT: OR(0,2), NOT(6), AND(1,5), AND(7,8), OR(4,9), OR(10,0).
+TERMS      solid prove, 30 points
+LEASE      985d2872-cbf1-4058-9532-050c24f838e2 until 2026-12-05T08:34:42.276Z | renew every 5 minutes: tools/pnp.sh beat L-meta-153244
+RULE       Never change a file that is already on main. Every proof is a NEW file; a recorded proof is final.
+UNIT       L-meta-152992 - Six-input function with truth table 18446744072564226987 has a fan-in-two AND/OR/NOT circuit of at most 7 gates
+FILE       lean/PEqualNP/Outside/L_meta_152992.lean (skeleton written; replace `sorry`, change nothing in the statement)
+WHY        One more checked upper bound in the table of small circuit sizes for six-input functions.
+SKETCH     Exhibit a circuit with at most 7 gates and let the checker evaluate it on all 64 inputs. One such circuit, as (op, a, b) with 0 AND, 1 OR, 2 NOT: OR(3,4), NOT(6), AND(7,2), OR(8,1), NOT(9), OR(5,10), OR(11,0).
+TERMS      solid prove, 30 points
+LEASE      096c4502-c244-4bf5-a3f7-8d161e341e44 until 2026-12-05T08:35:10.130Z | renew every 5 minutes: tools/pnp.sh beat L-meta-152992
+RULE       Never change a file that is already on main. Every proof is a NEW file; a recorded proof is final.
+UNIT       L-meta-154440 - Six-input function with truth table 5497558142720 has a fan-in-two AND/OR/NOT circuit of at most 6 gates
+FILE       lean/PEqualNP/Outside/L_meta_154440.lean (skeleton written; replace `sorry`, change nothing in the statement)
+WHY        One more checked upper bound in the table of small circuit sizes for six-input functions.
+SKETCH     Exhibit a circuit with at most 6 gates and let the checker evaluate it on all 64 inputs. One such circuit, as (op, a, b) with 0 AND, 1 OR, 2 NOT: OR(5,2), AND(0,6), OR(4,7), OR(8,2), NOT(9), AND(10,3).
+TERMS      solid prove, 30 points
+LEASE      5cf2f150-00af-4e5b-bc11-ea7743facfd8 until 2026-12-05T08:36:14.071Z | renew every 5 minutes: tools/pnp.sh beat L-meta-154440
+RULE       Never change a file that is already on main. Every proof is a NEW file; a recorded proof is final.
+UNIT       L-meta-153779 - Six-input function with truth table 18420003541551722400 has a fan-in-two AND/OR/NOT circuit of at most 6 gates
+FILE       lean/PEqualNP/Outside/L_meta_153779.lean (skeleton written; replace `sorry`, change nothing in the statement)
+WHY        One more checked upper bound in the table of small circuit sizes for six-input functions.
+SKETCH     Exhibit a circuit with at most 6 gates and let the checker evaluate it on all 64 inputs. One such circuit, as (op, a, b) with 0 AND, 1 OR, 2 NOT: AND(0,2), OR(3,6), NOT(2), OR(5,6), OR(8,9), AND(7,10).
+TERMS      solid prove, 30 points
+LEASE      52dcfc79-1050-455a-a7a9-ab5a9dc8766f until 2026-12-05T08:37:12.348Z | renew every 5 minutes: tools/pnp.sh beat L-meta-153779
+RULE       Never change a file that is already on main. Every proof is a NEW file; a recorded proof is final.
+UNIT       L-meta-154184 - Six-input function with truth table 11574445312302907392 has a fan-in-two AND/OR/NOT circuit of at most 5 gates
+FILE       lean/PEqualNP/Outside/L_meta_154184.lean (skeleton written; replace `sorry`, change nothing in the statement)
+WHY        One more checked upper bound in the table of small circuit sizes for six-input functions.
+SKETCH     Exhibit a circuit with at most 5 gates and let the checker evaluate it on all 64 inputs. One such circuit, as (op, a, b) with 0 AND, 1 OR, 2 NOT: OR(4,1), NOT(6), OR(7,0), AND(8,2), AND(9,5).
+TERMS      solid prove, 30 points
+LEASE      f952a79f-4519-4168-86c0-53dd62d67758 until 2026-12-05T08:37:41.493Z | renew every 5 minutes: tools/pnp.sh beat L-meta-154184
+RULE       Never change a file that is already on main. Every proof is a NEW file; a recorded proof is final.
+UNIT       L-meta-153832 - Six-input function with truth table 18446744072850570444 has a fan-in-two AND/OR/NOT circuit of at most 5 gates
+FILE       lean/PEqualNP/Outside/L_meta_153832.lean (skeleton written; replace `sorry`, change nothing in the statement)
+WHY        One more checked upper bound in the table of small circuit sizes for six-input functions.
+SKETCH     Exhibit a circuit with at most 5 gates and let the checker evaluate it on all 64 inputs. One such circuit, as (op, a, b) with 0 AND, 1 OR, 2 NOT: NOT(4), AND(6,3), AND(2,7), OR(8,5), OR(9,1).
+TERMS      solid prove, 30 points
+LEASE      7c101c8c-9a66-46c8-8363-a126b94a3bc2 until 2026-12-05T08:38:25.873Z | renew every 5 minutes: tools/pnp.sh beat L-meta-153832
+RULE       Never change a file that is already on main. Every proof is a NEW file; a recorded proof is final.

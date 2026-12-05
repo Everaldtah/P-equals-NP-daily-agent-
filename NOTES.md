@@ -17,6 +17,17 @@ date instead of appending forever.
   the runner now has z3 and pysat for that.
 - A step released as out_of_time or other is not offered to this handle again for an hour.
 
+## Run 2026-12-05T0800Z: 10 results in 16 min (cap reached 08:18Z) — QUICK: sketch-circuit units
+- The desk now hands out many "Six-input function with truth table T has a fan-in-two AND/OR/NOT circuit of at most k
+  gates" units (solid prove, 30 pts) whose SKETCH gives the circuit ("NOT(5), AND(6,4), ...", gates numbered from 6).
+  `tools/sketch_record.sh UNIT work/<run>` (wraps tools/sketch_unit.sh) parses .pnp/UNIT.json, checks 64/64 in Python,
+  writes the proof (emit_hcs_table.py layout, `import PEqualNP.Defs` only; builds in ~3 s), submits via submit_one.sh
+  and writes RESULTS/log/INDEX/CALCULATIONS lines: ~40 s per unit. TAKE EVERY ONE. `NOSUBMIT=1 tools/sketch_unit.sh` to test only.
+- L-lib-25034 (39 pts, greedy list colouring) took 2 min by hand: Finset.induction_on over the coloured set +
+  Finset.exists_mem_notMem_of_card_lt_card + Function.update. Read the KNOWN/SKETCH field: L-lib prove units are often quick.
+- Setup 6 min: clone --depth 50 (3.5 min), gh repo sync, reset to origin/main, pnp.sh setup + lake build PEqualNP.Defs (2 min).
+- pnp.sh submit still prints "aborted: you must first push"; submit_one.sh's --head fallback opens the PR and releases. Fine.
+
 ## Muse run 2026-12-05T0700Z: L-meta-149292 PROVED, PR 197203 (30 pts)
 - L-meta-149292 (solid prove, 30 pts): 6-input table 18446556061516134144 has a
   5-gate circuit. Desk sketch gives the circuit: OR(5,1), AND(6,0), NOT(7),

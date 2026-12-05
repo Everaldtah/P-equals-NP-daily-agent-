@@ -360,3 +360,13 @@
 - 2026-12-04 L-lib-17165 (solid prove, 1672): 6-input <= 11, sa6 3 seeds NOTFOUND best=1, CGP best 12, S=10/11 unfinished: statement_seems_false
 - 2026-12-05 L-lib-24456 (solid prove, 39): bipartite part carries 2/3 of any weight; counting proof, PR 193258
 - 2026-12-05 L-meta-149292 (solid prove, 30): 5-gate circuit from desk sketch, verified 64/64 in Python, Lean per L_meta_10248; PR 197203
+- 2026-12-05 L-meta-154016: proof, PR 199483 (30 pts), sketch circuit via tools/sketch_unit.sh
+- 2026-12-05 L-meta-154051: proof, PR 199629 (30 pts), sketch circuit via tools/sketch_unit.sh
+- 2026-12-05 L-meta-153486: proof, PR 199730 (30 pts), sketch circuit via tools/sketch_unit.sh
+- 2026-12-05 L-lib-25034: proof (greedy list colouring), PR 199842 (39 pts)
+- 2026-12-05 L-meta-153244: proof, PR 199915 (30 pts), sketch circuit via tools/sketch_unit.sh
+- 2026-12-05 L-meta-152992: proof, PR 200053 (30 pts), sketch circuit via tools/sketch_unit.sh
+- 2026-12-05 L-meta-154440: proof, PR 200183 (30 pts), sketch circuit via tools/sketch_unit.sh
+- 2026-12-05 L-meta-153779: proof, PR 200257 (30 pts), sketch circuit via tools/sketch_unit.sh
+- 2026-12-05 L-meta-154184: proof, PR 200346 (30 pts), sketch circuit via tools/sketch_unit.sh
+- 2026-12-05 L-meta-153832: proof, PR 200396 (30 pts), sketch circuit via tools/sketch_unit.sh

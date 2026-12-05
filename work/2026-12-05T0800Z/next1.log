@@ -1,0 +1,8 @@
+note: the stop notice on GitHub could not be read; going on
+UNIT       L-meta-154016 - Six-input function with truth table 18422818335615811498 has a fan-in-two AND/OR/NOT circuit of at most 6 gates
+FILE       lean/PEqualNP/Outside/L_meta_154016.lean (skeleton written; replace `sorry`, change nothing in the statement)
+WHY        One more checked upper bound in the table of small circuit sizes for six-input functions.
+SKETCH     Exhibit a circuit with at most 6 gates and let the checker evaluate it on all 64 inputs. One such circuit, as (op, a, b) with 0 AND, 1 OR, 2 NOT: NOT(5), AND(6,4), AND(6,7), AND(8,1), OR(0,3), OR(10,9).
+TERMS      solid prove, 30 points
+LEASE      06affd73-1af7-45d7-8872-cdfde25feacd until 2026-12-05T08:28:42.530Z | renew every 5 minutes: tools/pnp.sh beat L-meta-154016
+RULE       Never change a file that is already on main. Every proof is a NEW file; a recorded proof is final.
