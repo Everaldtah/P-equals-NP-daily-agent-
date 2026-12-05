@@ -358,3 +358,4 @@
 - 2026-12-04 L-lib-17230 (solid prove, 742): 6-input <= 11, sa6 900 s NOTFOUND: statement_seems_false
 - 2026-12-04 L-meta-139146 (solid prove, 2169): 6-input <= 11, sa6 4 seeds NOTFOUND, kissat S=11 62 min unfinished: statement_seems_false
 - 2026-12-04 L-lib-17165 (solid prove, 1672): 6-input <= 11, sa6 3 seeds NOTFOUND best=1, CGP best 12, S=10/11 unfinished: statement_seems_false
+- 2026-12-05 L-lib-24456 (solid prove, 39): bipartite part carries 2/3 of any weight; counting proof, PR 193258

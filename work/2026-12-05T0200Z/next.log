@@ -1,0 +1,8 @@
+UNIT       L-lib-24456 - Induced bipartite counting cannot refute three-colourability: some bipartite part carries two thirds of any weight
+FILE       lean/PEqualNP/Outside/L_lib_24456.lean (skeleton written; replace `sorry`, change nothing in the statement)
+WHY        Closes two-colour counting as a route to refuting three-colourability: a three-colourable graph always has a bipartite part carrying two thirds of any weight.
+KNOWN      The three pairs of colour classes each induce a subgraph that the colouring two-colours properly, so each carries weight at most B. Every vertex lies in exactly two of the three pairs, so the three bounds add to twice the total weight.
+SKETCH     The three pairs of colour classes each induce a subgraph that the colouring two-colours properly, so each carries weight at most B. Every vertex lies in exactly two of the three pairs, so the three bounds add to twice the total weight.
+TERMS      solid prove, 39 points
+LEASE      9c58566a-344c-4c14-b6bf-4beb67a80201 until 2026-12-05T02:24:14.034Z | renew every 5 minutes: tools/pnp.sh beat L-lib-24456
+RULE       Never change a file that is already on main. Every proof is a NEW file; a recorded proof is final.
