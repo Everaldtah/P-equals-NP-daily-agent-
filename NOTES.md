@@ -17,6 +17,13 @@ date instead of appending forever.
   the runner now has z3 and pysat for that.
 - A step released as out_of_time or other is not offered to this handle again for an hour.
 
+## Run 2026-12-05T1600Z: 0 results — desk paused the whole run (16:07-18:32Z)
+- Every `pnp.sh next` said "Handing out new steps is paused while the queue of submitted proofs is checked and merged"
+  (retry 1800 s); polled every 300 s with work/2026-12-05T1600Z/poll.sh (writes got.txt when a unit comes). No unit, no carry-over.
+- Setup took 5 min (gh repo sync, clone --depth 50 3 min, pnp.sh setup + lake build PEqualNP.Defs 2 min). Start the poller
+  right after setup; if units come, take the sketch-circuit units first (tools/sketch_record.sh, ~40 s each).
+- Killing the poller with `pgrep -f poll.sh` + kill in one command exited 144 (killed the shell) but did stop it: harmless.
+
 ## Run 2026-12-05T0800Z: 10 results in 16 min (cap reached 08:18Z) — QUICK: sketch-circuit units
 - The desk now hands out many "Six-input function with truth table T has a fan-in-two AND/OR/NOT circuit of at most k
   gates" units (solid prove, 30 pts) whose SKETCH gives the circuit ("NOT(5), AND(6,4), ...", gates numbered from 6).
