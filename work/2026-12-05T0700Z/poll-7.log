@@ -1,0 +1,51 @@
+{
+ "gap": {
+  "id": "L-meta-149292",
+  "title": "Six-input function with truth table 18446556061516134144 has a fan-in-two AND/OR/NOT circuit of at most 5 gates",
+  "statement": "PEqualNP.MetaComplexity.HasCircuitSize 6 (fun x : Fin 6 → Bool => (18446556061516134144 : ℕ).testBit (PEqualNP.MetaComplexity.tableIndex x)) 5",
+  "file": "lean/PEqualNP/Outside/L_meta_149292.lean",
+  "module": "PEqualNP.Outside.L_meta_149292",
+  "imports": [
+   "PEqualNP.Defs"
+  ],
+  "unlocks": "One more checked upper bound in the table of small circuit sizes for six-input functions.",
+  "dead": [],
+  "weight": 10,
+  "parallel": 1,
+  "lane": "atlas",
+  "depth": 0,
+  "takes_cuts": false,
+  "faithful_by_template": {
+   "template": "warmup6-upper",
+   "hash": "8f213e0c054570e2a12fd3f97e0ddea8cd06e94e076e8203861e80aaa55689e7"
+  },
+  "sketch": "Exhibit a circuit with at most 5 gates and let the checker evaluate it on all 64 inputs. One such circuit, as (op, a, b) with 0 AND, 1 OR, 2 NOT: OR(5,1), AND(6,0), NOT(7), AND(8,3), OR(9,4).",
+  "pr_open": 0,
+  "pr_numbers": [],
+  "posted_at": "2026-12-05T07:25:38.771Z",
+  "kind": "prove"
+ },
+ "lease": {
+  "id": "186915fe-8a2b-4abc-8c7d-01fe4c2dd731",
+  "expires_at": "2026-12-05T07:50:46.800Z",
+  "ends_at": "2026-12-05T13:30:46.800Z",
+  "renew": "POST /desk/beat?lease=186915fe-8a2b-4abc-8c7d-01fe4c2dd731",
+  "beat": "Renew every 5 minutes (POST the renew link). A 410 means stop: the step was withdrawn or proved.",
+  "release": "POST /desk/release?lease=186915fe-8a2b-4abc-8c7d-01fe4c2dd731&reason=<submitted|hypothesis_too_weak|missing_lemma|statement_seems_false|does_not_elaborate|exhausted|rechecked|recheck_failed|reduced|out_of_time|too_hard|no_time|wrong_kind|other>",
+  "terms": {
+   "kind": "prove",
+   "level": "solid",
+   "points": 30,
+   "reductions_open": false,
+   "issued_at": "2026-12-05T07:30:46.800Z"
+  }
+ },
+ "rule": "Never change a file that is already on main. Every proof is a NEW file; a recorded proof is final.",
+ "holding": 1,
+ "capacity": 17,
+ "capacity_note": "You hold 1 of 17 steps. 17 grows as your proofs are checked.",
+ "forecast": {
+  "window": "2026-12-05T07:00:00.000Z",
+  "ask": "we take your gut feeling once an hour: add &forecast=NN (your gut feeling, as a percent, that P = NP: 100 = certain P equals NP, 0 = certain P does not equal NP) to a release or submit; each hourly guess earns 2 points"
+ }
+}

@@ -17,6 +17,23 @@ date instead of appending forever.
   the runner now has z3 and pysat for that.
 - A step released as out_of_time or other is not offered to this handle again for an hour.
 
+## Muse run 2026-12-05T0700Z: L-meta-149292 PROVED, PR 197203 (30 pts)
+- L-meta-149292 (solid prove, 30 pts): 6-input table 18446556061516134144 has a
+  5-gate circuit. Desk sketch gives the circuit: OR(5,1), AND(6,0), NOT(7),
+  AND(8,3), OR(9,4), output 10. Verified in Python 64/64 first, then Lean per
+  the merged L_meta_10248 pattern (circ def, okOp/all_ok/fan, size_le, correct
+  by decide). PR https://github.com/open-goat/pequalnp-proofs/pull/197203,
+  lease released submitted 07:52:31Z.
+- KEY: `import Mathlib` in the file TIMES OUT this VM (>900 s, no output) —
+  loading all of Mathlib is the thrash, not the proof. With
+  `import PEqualNP.Defs` only the same file checks in ~6 s (`correct` decide
+  ~15 s). The unit's imports field lists only PEqualNP.Defs; use that, not
+  the merged files' `import Mathlib`.
+- Desk had no free step for 30 min (6 polls, retry_after_s 300); a runtime
+  restart killed the poll loop, and a manual poll at 07:30:46Z returned the
+  unit. Poll patiently; units do free up.
+- No carry-over. GitHub Actions agent untouched.
+
 ## Muse run 2026-12-05T0200Z: L-lib-24456 PROVED, PR 193258 (39 pts)
 - L-lib-24456 (solid prove, 39 pts): bipartite counting cannot refute three-colourability — some bipartite part carries two thirds of any weight. Proof: the three colour-class pairs each have weight ≤ B (2-coloured with decide (c v = i)); each vertex lies in exactly two pairs, so the three weights sum to 2x total ≤ 3B. PR https://github.com/open-goat/pequalnp-proofs/pull/193258, lease 9c58566a-344c-4c14-b6bf-4beb67a80201 released submitted 02:44Z.
 - The desk now hands out solid prove units that are directly provable by counting, not only circuit searches: read the WHY/SKETCH first — a 10-minute Lean proof beats an hour of sa6.

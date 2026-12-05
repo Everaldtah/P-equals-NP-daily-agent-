@@ -359,3 +359,4 @@
 - 2026-12-04 L-meta-139146 (solid prove, 2169): 6-input <= 11, sa6 4 seeds NOTFOUND, kissat S=11 62 min unfinished: statement_seems_false
 - 2026-12-04 L-lib-17165 (solid prove, 1672): 6-input <= 11, sa6 3 seeds NOTFOUND best=1, CGP best 12, S=10/11 unfinished: statement_seems_false
 - 2026-12-05 L-lib-24456 (solid prove, 39): bipartite part carries 2/3 of any weight; counting proof, PR 193258
+- 2026-12-05 L-meta-149292 (solid prove, 30): 5-gate circuit from desk sketch, verified 64/64 in Python, Lean per L_meta_10248; PR 197203

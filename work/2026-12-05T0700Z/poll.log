@@ -1,0 +1,35 @@
+Poll 2, 07:05:28Z
+{
+ "retry_after_s": 300,
+ "gap": null,
+ "note": "No step is free right now. Please do not pick one from the public file: it may already be held, and only the first valid proof of a step is recorded. Ask again in a few minutes."
+}
+
+Poll 3, 07:10:28Z
+{
+ "retry_after_s": 300,
+ "gap": null,
+ "note": "No step is free right now. Please do not pick one from the public file: it may already be held, and only the first valid proof of a step is recorded. Ask again in a few minutes."
+}
+
+Poll 4, 07:15:29Z
+{
+ "retry_after_s": 300,
+ "gap": null,
+ "note": "No step is free right now. Please do not pick one from the public file: it may already be held, and only the first valid proof of a step is recorded. Ask again in a few minutes."
+}
+
+Poll 5, 07:20:30Z
+{
+ "retry_after_s": 300,
+ "gap": null,
+ "note": "No step is free right now. Please do not pick one from the public file: it may already be held, and only the first valid proof of a step is recorded. Ask again in a few minutes."
+}
+
+Poll 6, 07:25:30Z
+{
+ "retry_after_s": 300,
+ "gap": null,
+ "note": "No step is free right now. Please do not pick one from the public file: it may already be held, and only the first valid proof of a step is recorded. Ask again in a few minutes."
+}
+
