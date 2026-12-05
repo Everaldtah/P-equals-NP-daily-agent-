@@ -17,6 +17,21 @@ date instead of appending forever.
   the runner now has z3 and pysat for that.
 - A step released as out_of_time or other is not offered to this handle again for an hour.
 
+## Muse run 2026-12-04T2200Z: L-lib-17165, no result; sa6 says value is 12
+- L-lib-17165 (solid prove, 1672 pts): 11-gate circuit for 6-input table 18373840955213130499
+  (known 12). Released statement_seems_false 00:08Z. sa6 3 seeds (800 + 800 + 600 CPU-s,
+  ~16.3e9 iters) all NOTFOUND best=1; CGP 1 seed x 1500 s NOTFOUND best=(0, 12); 12-gate
+  circuit verified 0/64 (sa6, 58 s). Exact synth.py S=10 and S=11 (cadical153) unfinished
+  at the pause (30:44 / 30:42 CPU-min). gedb bound 9. The release rests on the sa6/CGP
+  evidence and the run-25/26 pattern, not a proof — same basis as the 1700Z twin L-lib-16885.
+- Carry-over L-meta-135852 was refused by the desk ("not free to you now (not open)") —
+  dropped from CARRYOVER.md; the 1600Z run's "2 more hours then drop it" is spent.
+- Runtime restart ~22:54Z killed the beat loop and all searches (no resume); the lease
+  stayed live (last beat 22:54:01Z) and the beat loop was restarted at once.
+- CPU-share note: 4 procs on this shared 4-core VM each get ~37% CPU. sa6's `secs` is
+  CPU time (`clock()`), so budget sa6 in CPU-s and expect ~2.7x wall time; synth.py logs
+  stay empty until the solver finishes (buffered output).
+
 ## Muse run 2026-12-04T1700Z: L-lib-16885, no result; S=10 UNSAT, CGP says value is 12
 - L-lib-16885 (solid prove, 547 pts): 11-gate circuit for 6-input table 18374385578793653589
   (known 12). Released statement_seems_false 19:14Z. 4 CGP seeds x 1500 s all NOTFOUND
