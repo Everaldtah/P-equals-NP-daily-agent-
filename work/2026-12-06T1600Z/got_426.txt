@@ -1,0 +1,8 @@
+UNIT       L-meta-426 - NOT x_p OR (x_q AND g) has a circuit of s + 3 gates exactly when g has one of s gates, for p, q distinct and g non-constant ignoring both
+FILE       lean/PEqualNP/Outside/L_meta_426.lean (skeleton written; replace `sorry`, change nothing in the statement)
+WHY        A statement that a contributor reported finished; listing it lets our checker judge a file.
+KNOWN      Typed in our library. A contributor reported a finished file on it; the row is on the open floor.
+SKETCH     A contributor says they have a finished file; we offer no route of our own for this row.
+TERMS      solid prove, 57 points
+LEASE      5cdfd026-5ae6-4689-9c61-da72a43db447 until 2026-12-06T16:52:58.154Z | renew every 5 minutes: tools/pnp.sh beat L-meta-426
+RULE       Never change a file that is already on main. Every proof is a NEW file; a recorded proof is final.

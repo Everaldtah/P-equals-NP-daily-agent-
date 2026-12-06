@@ -17,6 +17,20 @@ date instead of appending forever.
   the runner now has z3 and pysat for that.
 - A step released as out_of_time or other is not offered to this handle again for an hour.
 
+## Run 2026-12-06T1600Z: L-lib-2982 and L-clb-866 PROVED (PRs 218688, 218725) — hand proofs in Lean, ~5 min each
+- Desk handed out mostly open/research units (band DM-vs-monotone formula separations L-clb-804/805, KW/closest-pair
+  protocol rows L-clb-689/701, few-NOT sandwich L-clb-465, padded clique L-meta-171437, L-clb-554) and big "a contributor
+  reported a finished file" L-lib rows. Released those after reading (reasons in work/2026-12-06T1600Z/CALCULATIONS.md).
+- WINNERS: read the statement for a short exact proof. L-lib-2982 (a characterisation; hand proof -> 465 Lean lines,
+  compiled first try) and L-clb-866 (compose merged lemmas named in KNOWN/SKETCH). `import Mathlib` loads in 5 s here.
+- IMPORT TRAP: the checker allows ONLY Mathlib + the gap's listed imports (usually PEqualNP.Defs). To use a merged
+  Outside lemma or a library helper (e.g. CircuitLowerBounds.L023 = Helpers.signrank_ip), INLINE its file, renaming
+  namespaces to sub-namespaces of `namespace PEqualNP.Outside.<file>` (every helper must sit inside the file's own
+  namespace; only imports, open lines and the final theorem may be top level). See work/2026-12-06T1600Z/866/full.lean.
+- Band separation family (L-clb-80x: DM formula with fewer leaves than any AND/OR formula on a band): a read-once DM
+  formula on the band cannot use a negated relevant input (it would be antitone where F is monotone), so a separation
+  needs a certified monotone formula lower bound >= R+2 over 12 inputs. Release at once.
+
 ## Run 2026-12-06T0800Z: 0 results; desk handed out OPEN units only (open meta + 14400-pt PHP proof-length units)
 - Desk was not paused: "Every open step has a proof waiting for its check" (retry 60 s), units came every ~2-20 min
   (poll.sh with sleep 60). Units: L-meta-171444 (open, monotone band simulation: missing_lemma), L-pcx-167 (plain resolution

@@ -1,0 +1,8 @@
+UNIT       L-pcx-759 - Odd cycles C_{2r+1} first drop degree in strict PC3 at degree r + 2
+FILE       lean/PEqualNP/Outside/L_pcx_759.lean (skeleton written; replace `sorry`, change nothing in the statement)
+WHY        A proof would pin where an odd cycle first yields a lower-degree consequence in polynomial calculus over the three-element field: at degree r + 2 for the cycle of length 2r + 1.
+KNOWN      On paper for the upper half (every r >= 1); the lower half by script up to the 9-cycle. Not checked.
+SKETCH     Suggested route, unverified: upper half: P_r = product over j < r of (x_0 + x_(2j+1) + x_(2j+2)), using (x_0 + x_1 + x_2)(x_0 - x_2) = g_01 - g_12 for the edge polynomials g. Lower half: a linear map as in the triangle-free row, built level by level.
+TERMS      hard prove, 67 points
+LEASE      cfc201e7-1fa4-4338-9e4e-f34fea18ad18 until 2026-12-06T16:51:33.165Z | renew every 5 minutes: tools/pnp.sh beat L-pcx-759
+RULE       Never change a file that is already on main. Every proof is a NEW file; a recorded proof is final.

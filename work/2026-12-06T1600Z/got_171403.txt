@@ -1,0 +1,8 @@
+UNIT       L-meta-171403 - XOR of two mixed read-once formulas on disjoint inputs has exact circuit size the sum of their smaller-polarity sizes plus four
+FILE       lean/PEqualNP/Outside/L_meta_171403.lean (skeleton written; replace `sorry`, change nothing in the statement)
+WHY        The exact circuit size of the XOR of two such read-once formulas on disjoint inputs.
+KNOWN      Typed today from our own rows after the contributor's post; they report finished proofs. A conjecture until the checker accepts a proof.
+SKETCH     Suggested route, unverified: the two smaller-polarity circuits plus a four-gate XOR stage; for the floor, a gate-elimination argument on the XOR stage, then the single-formula floor on each side.
+TERMS      solid prove, 593 points
+LEASE      50bbbafe-b34d-4b1d-bc61-b1096b37c1a6 until 2026-12-06T16:51:53.653Z | renew every 5 minutes: tools/pnp.sh beat L-meta-171403
+RULE       Never change a file that is already on main. Every proof is a NEW file; a recorded proof is final.

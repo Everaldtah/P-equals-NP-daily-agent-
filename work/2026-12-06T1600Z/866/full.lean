@@ -1,13 +1,15 @@
 import Mathlib
 import PEqualNP.Defs
 
+namespace PEqualNP.Outside.L_clb_866
+
 /-!
 Helpers for L-clb-016 (Lindsey's lemma): the sign matrix of inner product modulo two on
 `n + n` bits has orthogonal rows, so its sum over any rectangle `A × B` is at most
 `sqrt (|A| |B| 2 ^ n)` in absolute value.
 -/
 
-namespace PEqualNP.Outside.L_clb_866_sr
+namespace SR
 
 open Finset
 
@@ -75,7 +77,7 @@ theorem lindsey (n : ℕ) (A B : Finset (Fin n → Bool)) :
         apply mul_le_mul_of_nonneg_left (h2.trans h3.le) (by positivity)
     _ = (A.card : ℤ) * (B.card : ℤ) * 2 ^ n := by ring
 
-end PEqualNP.Outside.L_clb_866_sr
+end SR
 
 
 /-!
@@ -94,7 +96,7 @@ rows below the gap carry overwhelmingly larger weights, and they form a proper s
 is too large for its dimension, to which the induction hypothesis applies.
 -/
 
-namespace PEqualNP.Outside.L_clb_866_sr
+namespace SR
 
 open Finset Module
 
@@ -1157,10 +1159,10 @@ theorem signrank_ip (n m V : ℕ) (c : Fin m → ℤ) (t0 : ℤ) (a b : Fin m �
 
 end Top
 
-end PEqualNP.Outside.L_clb_866_sr
+end SR
 
 
-namespace PEqualNP.Outside.L_clb_866_e833
+namespace E833
 
 abbrev Q (b c : ℕ) := Fin b × Bool × (Fin c → Bool)
 abbrev V (b c : ℕ) := Bool ⊕ Q b c
@@ -1452,10 +1454,10 @@ lemma core (hb : 0 < b) :
 
 end core
 
-end PEqualNP.Outside.L_clb_866_e833
+end E833
 
-open PEqualNP.Outside.L_clb_866_e833 in
-theorem PEqualNP.Outside.L_clb_866_e833.main : (
+open PEqualNP.Outside.L_clb_866.E833 in
+theorem E833.main : (
   ∀ b c : ℕ, 1 ≤ b → 1 ≤ c → ∃ e : (Fin (b * c) → Bool) → (Fin (b * c) → Bool) → List Bool,
     (∀ (x y : Fin (b * c) → Bool), (e x y).length = Nat.choose (2 + b * 2 ^ (c + 1)) 2) ∧
     (∀ p : ℕ, (∀ (x x' y : Fin (b * c) → Bool), (e x y).getD p false = (e x' y).getD p false) ∨
@@ -1472,7 +1474,7 @@ theorem PEqualNP.Outside.L_clb_866_e833.main : (
   exact core x y (by omega)
 
 
-namespace PEqualNP.Outside.L_clb_866_aux
+namespace Aux
 
 def r (n : ℕ) : ℕ := n * (n - 1) / 2
 
@@ -1625,9 +1627,11 @@ theorem term_bounds (d : Prop) [Decidable d] (w : ℤ) (β : Bool) :
   · rw [min_eq_right h, abs_of_nonpos h]
     split_ifs <;> cases β <;> simp <;> omega
 
-end PEqualNP.Outside.L_clb_866_aux
+end Aux
 
-open PEqualNP.Outside.L_clb_866_aux in
+end PEqualNP.Outside.L_clb_866
+
+open PEqualNP.Outside.L_clb_866.Aux in
 theorem PEqualNP.Outside.L_clb_866 : (
   ∀ (b c u n s W : ℕ) (w : Fin s → Fin (n.choose 2) → ℤ) (t : Fin s → ℤ) (top : Fin s → ℤ) (t0 : ℤ),
     1 ≤ b → 1 ≤ c → 2 + b * 2 ^ (c + 1) + u ≤ n →
@@ -1641,7 +1645,7 @@ theorem PEqualNP.Outside.L_clb_866 : (
   ) := by
   classical
   intro b c u n s W w t top t0 hb hc hn hW hX
-  obtain ⟨e, _hlen, hind, hcl⟩ := PEqualNP.Outside.L_clb_866_e833.main b c hb hc
+  obtain ⟨e, _hlen, hind, hcl⟩ := PEqualNP.Outside.L_clb_866.E833.main b c hb hc
   let N0 := 2 + b * 2 ^ (c + 1)
   let g : (Fin (b * c) → Bool) → (Fin (b * c) → Bool) → ℕ → Bool := fun x y p =>
     if p < r N0 then (e x y).getD p false else decide (p < r (N0 + u))
@@ -1703,7 +1707,7 @@ theorem PEqualNP.Outside.L_clb_866 : (
     have := Finset.card_le_card hsub
     rw [Int.card_Icc] at this
     omega
-  apply PEqualNP.Outside.L_clb_866_sr.signrank_ip (b * c) s (W + 1) top t0 A Bf t hV
+  apply PEqualNP.Outside.L_clb_866.SR.signrank_ip (b * c) s (W + 1) top t0 A Bf t hV
   intro x y
   simp only [hsplit]
   exact ((hX (X x y)).symm.trans (hclique x y)).trans Nat.odd_iff
