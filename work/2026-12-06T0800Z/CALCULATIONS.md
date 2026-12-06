@@ -27,3 +27,13 @@ Known on main: ≤ 156 (L_pcx_724), ¬ ≤ 109 (L_pcx_162). For PHP 4 3: ≤ 59 
   conversion, min-cost AND/OR DAG by RC2 MaxSAT): PHP 3 2 cost 10, PHP 4 3 cost 36 (= 58 lines, 1 below main's 59;
   gen.py wrote d43.json, 58 lines). PHP 5 4: 3911 states, RC2 unfinished after 30 min; local search (ls.py, 2 seeds, ~5 min)
   stayed at 112. No ≤ 94-step refutation found. Released out_of_time 09:20Z.
+
+## L-pcx-177 (open prove, 14400 pts): ∃ Res(⊕) refutation of PHP 5 4 with ≤ 106 lines (desk: shortest is in [93, 157])
+- PHP 5 4 is minimally unsatisfiable (dropping any clause leaves a satisfiable set: e.g. drop ¬x_aj∨¬x_bj, put a, b in j
+  and the other 3 pigeons in the other 3 holes), so every refutation has all 45 axiom lines: ≤ 61 derived lines allowed.
+- Semantic view: a line ↔ its falsifying set, an affine subspace; resolution on f = split a subspace by f; weakening =
+  pass to a contained subspace (1 line). A refutation = parity decision DAG, leaves inside axiom sets
+  {x_i0=..=x_i3=0} (codim 4) or {x_aj=x_bj=1} (codim 2).
+- Clausal weakening cannot shorten plain resolution (weakening elimination), so the saving must come from parity forms.
+  Under the hole axioms y_h = Σ_i x_ih is the occupancy of hole h, but the contradiction is a count (5 > 4), not a parity;
+  no parity split found that shares the K-scheme's conversions (80 of its 112 steps). No search tool built in the time left.

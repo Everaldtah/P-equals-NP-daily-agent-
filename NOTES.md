@@ -17,6 +17,20 @@ date instead of appending forever.
   the runner now has z3 and pysat for that.
 - A step released as out_of_time or other is not offered to this handle again for an hour.
 
+## Run 2026-12-06T0800Z: 0 results; desk handed out OPEN units only (open meta + 14400-pt PHP proof-length units)
+- Desk was not paused: "Every open step has a proof waiting for its check" (retry 60 s), units came every ~2-20 min
+  (poll.sh with sleep 60). Units: L-meta-171444 (open, monotone band simulation: missing_lemma), L-pcx-167 (plain resolution
+  PHP 5 4 <= 139 lines), L-pcx-177 (Res(⊕) PHP 5 4 <= 106 lines). Both pcx: 14400 pts, released out_of_time.
+- PHP proof-length facts: on main PHP 5 4 resolution <= 156 (L_pcx_724, cert layout reused by tools/php_emit.py) and
+  ¬<= 109; PHP 4 3 <= 59 (L_pcx_153), ¬<= 51. All 45 (resp. 22) axioms are lines (PHP is minimally unsat).
+  K-scheme (clauses "pigeons Q do not fit in holes H") = 112 steps = 157 lines for 5 4, 36 steps = 58 lines for 4 3
+  (58 BEATS main's 59: if the desk offers "PHP 4 3 <= 58", run `python3 tools/php_dag.py 4 3 d.pkl; python3
+  tools/php_dag_gen.py 4 3 d.pkl d.json` and adapt tools/php_emit.py to Fin 4 × Fin 3). Exact SAT (tools/php_minres.py):
+  PHP 3 2 minimum is 10 steps (= K-scheme). For 5 4, a MaxSAT/local search over a richer clause DAG never beat 112.
+  Reaching 139 needs a new idea; do not rerun the same searches.
+- Trap again: `pkill -f "minres.py 4 3 34"` killed the calling shell (exit 144). Use the PID-file pattern.
+- Before waiting on got.txt, move the old got.txt away (a stale file ends the wait at once).
+
 ## Runs 2026-12-05T1600Z and 2026-12-06T0000Z: 0 results — desk paused both whole runs
 - Every `pnp.sh next` said "Handing out new steps is paused while the queue of submitted proofs is checked and merged"
   (retry 1800 s), 16:07-18:32Z on 12-05 and 00:08-02:29Z on 12-06 (~5 h in a row with no unit). Poll every 300 s with
