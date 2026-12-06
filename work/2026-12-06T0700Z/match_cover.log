@@ -1,0 +1,4 @@
+large non-split independent set T, |T| = 122
+T verified independent
+matching-cover failures over 462 splits: 0 []
+worst deficit (|T\F| - matching): (0, 0, 122, 122)

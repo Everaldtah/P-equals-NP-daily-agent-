@@ -1,0 +1,11 @@
+graph built, n = 11550
+S150 ok
+addable vertices to S150: 0
+(1,2)-swaps from S150: 0 []
+ILS best: 150 time 3s
+greedy clique: 18
+clique trial 0 -> 19
+clique trial 2 -> 21
+clique trial 10 -> 22
+clique trial 94 -> 23
+best clique: 23 => averaging bound alpha <= 502.17391304347825

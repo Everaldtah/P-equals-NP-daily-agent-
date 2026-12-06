@@ -1,0 +1,15 @@
+vertices: 11550
+meet1 size per set: 140
+adj built in 1.1s
+degree min/max: 7448 7448
+split construction size: 150
+split construction independent: True
+greedy identity order: 35
+trial 0 greedy improved: 42
+trial 3 greedy improved: 80
+trial 6 greedy improved: 81
+trial 17 greedy improved: 90
+best greedy over 200 restarts: 90
+after local improve: 90
+independent check: True
+saved best_is.txt, size 90

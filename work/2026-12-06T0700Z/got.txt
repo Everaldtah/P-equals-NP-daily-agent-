@@ -1,0 +1,8 @@
+UNIT       L-clb-709 - Every set S of yes-pairs (x ⊆ y ⊆ {0..10}, |x| = 4, |y| = 7) with no p, q in S having |p.1\q.2| = 1 has |S| < 151
+FILE       lean/PEqualNP/Outside/L_clb_709.lean (skeleton written; replace `sorry`, change nothing in the statement)
+WHY        A proof would show every independent set there has fewer than 151 members.
+KNOWN      PAIR with L-clb-698 (exact negation); whichever file the checker accepts is the result. The source report expects L-clb-698 (belief 60%).
+SKETCH     Suggested route, unverified: an exact maximum independent set computation on the conflict graph of yes-pairs on {0..10}, certified by an LP or clique-cover bound checked in Lean.
+TERMS      solid prove, 42 points
+LEASE      7d184b08-80d3-4ef7-9fc9-7c90953dac09 until 2026-12-06T07:24:46.445Z | renew every 5 minutes: tools/pnp.sh beat L-clb-709
+RULE       Never change a file that is already on main. Every proof is a NEW file; a recorded proof is final.

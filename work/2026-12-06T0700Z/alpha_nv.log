@@ -1,0 +1,59 @@
+graph built
+|N(v)| = 7448
+local adjacency built
+greedy: 35
+trial 1 -> 40
+trial 3 -> 49
+trial 17 -> 122
+best greedy over 300 restarts: 122
+after local improve: 122
+ILS best alpha(N(v)) >= 122
+clique cover: 10 cliques, remaining 7258 (0s)
+clique cover: 20 cliques, remaining 7072 (0s)
+clique cover: 30 cliques, remaining 6888 (0s)
+clique cover: 40 cliques, remaining 6712 (0s)
+clique cover: 50 cliques, remaining 6530 (0s)
+clique cover: 60 cliques, remaining 6345 (0s)
+clique cover: 70 cliques, remaining 6163 (0s)
+clique cover: 80 cliques, remaining 5980 (0s)
+clique cover: 90 cliques, remaining 5797 (0s)
+clique cover: 100 cliques, remaining 5618 (0s)
+clique cover: 110 cliques, remaining 5433 (0s)
+clique cover: 120 cliques, remaining 5251 (0s)
+clique cover: 130 cliques, remaining 5072 (0s)
+clique cover: 140 cliques, remaining 4891 (0s)
+clique cover: 150 cliques, remaining 4715 (0s)
+clique cover: 160 cliques, remaining 4539 (0s)
+clique cover: 170 cliques, remaining 4369 (0s)
+clique cover: 180 cliques, remaining 4185 (0s)
+clique cover: 190 cliques, remaining 4012 (0s)
+clique cover: 200 cliques, remaining 3832 (0s)
+clique cover: 210 cliques, remaining 3653 (0s)
+clique cover: 220 cliques, remaining 3477 (0s)
+clique cover: 230 cliques, remaining 3301 (0s)
+clique cover: 240 cliques, remaining 3123 (0s)
+clique cover: 250 cliques, remaining 2947 (0s)
+clique cover: 260 cliques, remaining 2770 (0s)
+clique cover: 270 cliques, remaining 2608 (0s)
+clique cover: 280 cliques, remaining 2443 (0s)
+clique cover: 290 cliques, remaining 2287 (0s)
+clique cover: 300 cliques, remaining 2134 (0s)
+clique cover: 310 cliques, remaining 1976 (0s)
+clique cover: 320 cliques, remaining 1825 (0s)
+clique cover: 330 cliques, remaining 1671 (0s)
+clique cover: 340 cliques, remaining 1514 (0s)
+clique cover: 350 cliques, remaining 1365 (0s)
+clique cover: 360 cliques, remaining 1222 (0s)
+clique cover: 370 cliques, remaining 1086 (0s)
+clique cover: 380 cliques, remaining 950 (0s)
+clique cover: 390 cliques, remaining 806 (0s)
+clique cover: 400 cliques, remaining 690 (0s)
+clique cover: 410 cliques, remaining 568 (0s)
+clique cover: 420 cliques, remaining 452 (0s)
+clique cover: 430 cliques, remaining 347 (0s)
+clique cover: 440 cliques, remaining 241 (0s)
+clique cover: 450 cliques, remaining 152 (0s)
+clique cover: 460 cliques, remaining 79 (0s)
+clique cover: 470 cliques, remaining 35 (0s)
+clique cover: 480 cliques, remaining 3 (0s)
+greedy clique cover of N(v): 482 cliques => alpha(N(v)) <= 482

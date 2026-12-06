@@ -1,0 +1,20 @@
+k=0: degrees F0\F1 -> F1\F0: [(50, 100)]
+k=0: degrees F1\F0 -> F0\F1: [(50, 100)]
+k=2: degrees F0\F1 -> F1\F0: [(85, 12), (100, 18), (107, 54), (108, 54), (126, 12)]
+k=2: degrees F1\F0 -> F0\F1: [(85, 12), (100, 18), (107, 54), (108, 54), (126, 12)]
+k=4: degrees F0\F1 -> F1\F0: [(50, 40), (75, 20), (85, 80)]
+k=4: degrees F1\F0 -> F0\F1: [(50, 40), (75, 20), (85, 80)]
+testing matching-cover for random greedy independent sets T vs splits F
+trial 0: |T|=47, |T\F|=47, |F\T|=150, matching=47, covers=True
+trial 1: |T|=14, |T\F|=14, |F\T|=150, matching=14, covers=True
+trial 2: |T|=18, |T\F|=18, |F\T|=150, matching=18, covers=True
+trial 3: |T|=26, |T\F|=26, |F\T|=150, matching=26, covers=True
+trial 4: |T|=38, |T\F|=38, |F\T|=150, matching=38, covers=True
+trial 5: |T|=53, |T\F|=52, |F\T|=149, matching=52, covers=True
+trial 6: |T|=32, |T\F|=32, |F\T|=150, matching=32, covers=True
+trial 7: |T|=31, |T\F|=31, |F\T|=150, matching=31, covers=True
+trial 8: |T|=23, |T\F|=23, |F\T|=150, matching=23, covers=True
+trial 9: |T|=32, |T\F|=32, |F\T|=150, matching=32, covers=True
+trial 10: |T|=46, |T\F|=46, |F\T|=150, matching=46, covers=True
+trial 11: |T|=29, |T\F|=29, |F\T|=150, matching=29, covers=True
+matching-cover failures: 0 of 12

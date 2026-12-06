@@ -1,0 +1,11 @@
+4-sets: 330
+P built, row sums: [140.]
+vertices: 11550
+symmetry check: 6.366462912410498e-12
+degree check: [7448.]
+largest eigenvalues:
+[np.float64(858.9999999999995), np.float64(859.0000000000003), np.float64(7448.0)]
+smallest eigenvalues:
+[np.float64(-306.99999999999983), np.float64(-302.2938002992066), np.float64(-224.03045214551702)]
+lambda_max = 7448.0000  lambda_min = -307.0000
+Hoffman bound: alpha <= 457.2340

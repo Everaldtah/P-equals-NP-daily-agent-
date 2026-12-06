@@ -54,6 +54,33 @@ date instead of appending forever.
   0000Z run's poll.sh; note the waiter must not `pgrep -f` a pattern that also matches its own command line (self-match
   hides a dead poller).
 
+## Muse run 2026-12-06T0700Z: L-clb-709, 0 results — released missing_lemma
+- Desk is handing out units again (pause over): first `next` 07:00:28Z said
+  "Every open step has a proof waiting for its check. no unit right now; ask
+  again in about 60 seconds"; L-clb-709 arrived 07:05:03Z. Poll every 60 s
+  while the desk says 60 s, not 300 s.
+- L-clb-709 (solid prove, 42 pts): max independent set of the conflict graph
+  on yes-pairs (x,w), |x|=|w|=4, x∩w=∅, conflict iff |x∩w'|=1 or |x'∩w|=1,
+  has size < 151. PAIR with L-clb-698 (negation); source expects L-clb-698
+  (60%). Neither proved yet. The 5/6 split construction gives 150, so the
+  statement is exactly "alpha = 150" — plausibly true, unproved.
+- Evidence (work/2026-12-06T0700Z/): 150-set maximal, no (1,2)-swap, every
+  outside vertex hits ≥ 50 of its members (hand proof of min 50 in
+  CALCULATIONS.md); max IS in any two-split union is exactly 150 (König,
+  perfect matching; only |A∩A'| matters); three/four/six-split unions also
+  max IS 150 (pysat RC2 — z3 PbGe times out, use RC2); three far splits UNSAT
+  for ≥ 151 (z3). Hoffman bound 457 (weak); alpha(N(v)) ≥ 122 kills the
+  counting route.
+- LEAD for next run — matching-cover claim: for any independent T and split F,
+  the conflicts match T\F into F\T (verified for a 122-set vs all 462 splits,
+  0 failures). If proved, |T| ≤ 150 follows. Why the matching exists is open.
+- Beater fix: pnp.sh prints a benign "note: the stop notice on GitHub could
+  not be read" line — a failure grep for "stop" kills the beater wrongly.
+  Treat a beat as failed only when the output lacks "lease until".
+- The venv at ~/workspace/pnp-work/venv has z3, pysat, numpy, scipy
+  (numpy/scipy pip-installed this run). The Lean skeleton imports Mathlib,
+  which cannot be built on this VM; any proof must import PEqualNP.Defs only.
+
 ## Run 2026-12-05T0800Z: 10 results in 16 min (cap reached 08:18Z) — QUICK: sketch-circuit units
 - The desk now hands out many "Six-input function with truth table T has a fan-in-two AND/OR/NOT circuit of at most k
   gates" units (solid prove, 30 pts) whose SKETCH gives the circuit ("NOT(5), AND(6,4), ...", gates numbered from 6).

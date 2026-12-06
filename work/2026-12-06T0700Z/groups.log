@@ -1,0 +1,5 @@
+|N_S| distribution: [(50, 600), (70, 300), (75, 200), (85, 2400), (100, 1200), (107, 3600), (108, 2700), (126, 400)]
+number of distinct N_S masks: 9012
+largest groups (size, |mask|): [(50, 50), (50, 50), (50, 50), (50, 50), (50, 50), (50, 50), (50, 50), (50, 50), (50, 50), (50, 50), (50, 50), (50, 50), (4, 85), (4, 85), (4, 85)]
+best independent set inside a single N_S=9 group: 0
+=> a (9,10)-swap needs an independent 10-set in one such group: not found
