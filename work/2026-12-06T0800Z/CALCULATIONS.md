@@ -15,3 +15,15 @@ threshold on all inputs with e ≤ #edges ≤ e + (log₂ N)^c.
   Neither equals f on the band; no width-w simulation found. This is the open part (and the Tardos-type candidate
   ⌈θ(complement)⌉ satisfies (1)-(6), so (7)+(8) cannot be ruled out from the laws alone without such a simulation).
 - No Lean attempt: the needed lemma (monotone band simulation, formalised for all N) is far beyond one run.
+
+## L-pcx-167 (open prove, 14400 pts): ∃ resolution refutation of PHP 5 4 (no weakening, axioms count as lines) with ≤ 139 lines
+Known on main: ≤ 156 (L_pcx_724), ¬ ≤ 109 (L_pcx_162). For PHP 4 3: ≤ 59 (L_pcx_153), ¬ ≤ 51 (L_pcx_150).
+- PHP is minimally unsatisfiable, so all 45 axioms are lines: ≤ 139 needs ≤ 94 resolution steps.
+- Classic K-scheme: K(Q,H) = ∨_{i∈Q, j∉H} x_ij ("Q does not fit in H"), |Q| = |H|+1, Q initial segments; node cost k(k+1)
+  (k conversions of k steps + k resolutions with A_q). Levels |Q|=2..5: 4·2 + 6·6 + 4·12 + 1·20 = 112 steps → 157 lines.
+- Exact SAT (pcx167/minres.py m n L, cadical 1.9, axioms free): PHP 3 2: L=8 UNSAT, L=9 UNSAT, L=10 SAT → minimum 10 steps
+  = 19 lines (equals the K-scheme). PHP 4 3 L=36 and L=34: unfinished after ~30 min (killed).
+- State-DAG model (pcx167/dag.py: clauses (Q, listed holes O, side literals S), rules pigeon-split with shared A_q prefixes and
+  conversion, min-cost AND/OR DAG by RC2 MaxSAT): PHP 3 2 cost 10, PHP 4 3 cost 36 (= 58 lines, 1 below main's 59;
+  gen.py wrote d43.json, 58 lines). PHP 5 4: 3911 states, RC2 unfinished after 30 min; local search (ls.py, 2 seeds, ~5 min)
+  stayed at 112. No ≤ 94-step refutation found. Released out_of_time 09:20Z.

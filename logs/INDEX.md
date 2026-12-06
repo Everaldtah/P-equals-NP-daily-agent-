@@ -373,3 +373,4 @@
 - 2026-12-05 run 1600Z: desk paused all run (16:07-18:32Z, 29 asks); no unit taken, 0 results
 - 2026-12-06 run 0000Z: 0 results; desk paused (merge queue) for the whole run, 00:08-02:29Z, no unit handed out
 - 2026-12-06 L-meta-171444: released missing_lemma (open band-simulation statement)
+- 2026-12-06 L-pcx-167: released out_of_time (PHP 5 4 ≤ 139 lines; best 157 by K-scheme)
