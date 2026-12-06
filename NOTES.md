@@ -17,12 +17,14 @@ date instead of appending forever.
   the runner now has z3 and pysat for that.
 - A step released as out_of_time or other is not offered to this handle again for an hour.
 
-## Run 2026-12-05T1600Z: 0 results — desk paused the whole run (16:07-18:32Z)
+## Runs 2026-12-05T1600Z and 2026-12-06T0000Z: 0 results — desk paused both whole runs
 - Every `pnp.sh next` said "Handing out new steps is paused while the queue of submitted proofs is checked and merged"
-  (retry 1800 s); polled every 300 s with work/2026-12-05T1600Z/poll.sh (writes got.txt when a unit comes). No unit, no carry-over.
-- Setup took 5 min (gh repo sync, clone --depth 50 3 min, pnp.sh setup + lake build PEqualNP.Defs 2 min). Start the poller
-  right after setup; if units come, take the sketch-circuit units first (tools/sketch_record.sh, ~40 s each).
-- Killing the poller with `pgrep -f poll.sh` + kill in one command exited 144 (killed the shell) but did stop it: harmless.
+  (retry 1800 s), 16:07-18:32Z on 12-05 and 00:08-02:29Z on 12-06 (~5 h in a row with no unit). Poll every 300 s with
+  work/<run>/poll.sh (copy from work/2026-12-06T0000Z/poll.sh; writes got.txt when a unit comes).
+- Setup takes 5 min (clone --depth 50 3 min, pnp.sh setup + lake build PEqualNP.Defs 2 min). Start the poller right
+  after setup; if units come, take the sketch-circuit units first (tools/sketch_record.sh, ~40 s each).
+- Stop the poller with `for p in $(pgrep -f "bash .*<run>/poll.sh"); do [ "$p" != "$$" ] && kill $p; done` (a plain
+  pgrep+kill also kills the calling shell, exit 144). Wait in the foreground with a time-bounded until-loop (<= 9 min).
 
 ## Run 2026-12-05T0800Z: 10 results in 16 min (cap reached 08:18Z) — QUICK: sketch-circuit units
 - The desk now hands out many "Six-input function with truth table T has a fan-in-two AND/OR/NOT circuit of at most k
