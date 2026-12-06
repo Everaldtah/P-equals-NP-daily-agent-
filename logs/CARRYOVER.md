@@ -2,4 +2,20 @@
 
 Units a run paused on, for the next run to continue (AGENT.md, Continuing in the next run).
 
-(none — L-meta-135852 was refused by the desk on 2026-12-04T2200Z and dropped.)
+## L-pcx-121 (open prove, 14400 pts) — paused 2026-12-06T1600Z at 18:35Z, released out_of_time
+Statement (lean/PEqualNP/Outside/L_pcx_121.lean):
+`∃ π : List (PEqualNP.ProofComplexity.LinClause (Fin 4 × Fin 3)), PEqualNP.ProofComplexity.IsLinRefutation (PEqualNP.ProofComplexity.PHP 4 3) π ∧ π.length ≤ 55`
+(Res(⊕) per Defs/ProofComplexityLin.lean: lines NEWEST FIRST; each line is an axiom (linOfClause of a PHP clause), a
+resolvent on a linear form f ((f,false) ∈ C, (f,true) ∈ D), or a SEMANTIC weakening of a later line; ∅ ∈ π.)
+Done:
+- Route: a parity decision tree (find a falsified clause) with L leaves using A distinct axioms gives a refutation of
+  A + 2L − 1 lines (leaf: axiom, then weaken to the clause of negated path equations; node: resolve the children).
+  Need A + 2L − 1 ≤ 55.
+- Minimum ORDINARY decision tree: 43 leaves (work/2026-12-06T1600Z/pcx121/dt.py, exact DP, 2 s): too many.
+- `python3 work/2026-12-06T1600Z/pcx121/pdt.py 2` (exact min parity-DT leaves, queries = sums of ≤ 2 variables, memo on
+  point sets, budgets 4,5,...): see pdt2.log for how far it got.
+Next step: (1) search for a short DAG-like refutation directly (DAG sharing + weakening; e.g. SAT-encode a ≤ 55-line
+Res(⊕) proof with clauses over forms of small support, or derive "pigeon i in hole k" lemmas as shared lines);
+(2) if found, the Lean file: π explicit, prove IsLinDerivation step by step (membership via `decide`, weakening
+side conditions by `decide` over Fin 4 × Fin 3 → Bool = 4096 assignments; check that the kernel copes).
+If the 55 bound looks unreachable, the twin row (no refutation ≤ 55) is a hard lower bound: drop it then.

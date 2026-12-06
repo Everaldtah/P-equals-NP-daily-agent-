@@ -300,3 +300,72 @@ Statement: N = [[1,9],[2,11],[3,4],[4,12],[5,14],[6,7],[7,15],[0,8],[0,17],[1,10
 - C port `28798/search.c` (`/tmp/search28798 3 5 4 12 6 7 14 13 15 0 8 16 1 9 17 2 11 10`): ~18k nodes/s, reaches
   depth 17 within the first 1M nodes; the tree is far too big for the remaining time.
 - Result at 18:01Z: 8.4M nodes in 508 s, no counterexample, unfinished. Released out_of_time.
+
+## L-meta-20928 (solid prove, 90 pts) — released statement_seems_false
+Statement: RepSizeAtMost (fun (u : Fin 4) (v : Fin 5) => (40447).testBit (5u+v)) 6 (AND/OR fan-in ≤ 2, ≤ 6 gates).
+`MONO=1 python3 tools/promise_sat.py rep 4 5 40447 S` (cadical153, <1 s each): S=4 UNSAT, S=5 UNSAT, S=6 UNSAT.
+(Constants/fan-in-1 gates never help a non-constant table; 40447 is neither 0 nor all 20 bits.) Statement false.
+
+## L-clb-772 (open prove, 1998 pts) — released missing_lemma
+Closest-pair protocol of depth D + C(g + log n) from per-level depth-D formulas ("max, not sum"); open, the report
+expects the twin L-clb-774. Not attempted (no route; the known replay gives only the sum bound).
+
+## L-lib-25876 (open prove, 1255 pts) — released statement_seems_false
+Statement: the given 37-variable, 53-clause NAE list has a fold Cp (vars = clauses, NAE-unsat, minimal, maps onto the
+list by a literal map f) with ≤ 55 clauses.
+- `python3 25876/fold.py 0` (cadical153 on the NAE→CNF encoding): the list is unsat, 37 vars, 53 clauses, minimal
+  (every clause deletion SAT). Every single occurrence split (159) gives SAT; splits are monotone (more splitting is
+  weaker), so no fold with 0 extra clauses.
+- `python3 25876/fold2.py seed 200` for seeds 1-4 (800 trials: add 1-2 copies of given clauses, then random greedy
+  splits keeping unsat): best = 55 clauses, 43 vars (deficiency 12; a fold needs 0). <1 min.
+Heuristic evidence only (greedy), but the gap is 12 variables.
+
+## L-clb-702 (open prove, 363 pts) — released missing_lemma
+Closest-pair depth lower bound C(g + log² m) for perfect matching on a band; research lower bound (twin L-clb-691
+expected at 55%). Large g is no shortcut: the trivial protocol fits when g ~ m². Not attempted.
+
+## L-clb-691 (open prove, 3567 pts) — released missing_lemma
+Twin of L-clb-702: closest-pair protocol of depth C(g + log² m) for perfect matching on a band. Open; near the
+Raz–Wigderson monotone-matching depth bound territory. Not attempted.
+
+## L-gct-219 (solid prove, 14400 pts) — released missing_lemma
+Statement: no 7-dim linear space of 4×5 complex matrices on which P(X) = Σ_{injections σ} Π_i (1 + x_{iσ(i)}) ≡ 120.
+Hand calculation: homogeneous parts of P − 120: degree 1 = 24·Σ_{ij} x_ij (each entry lies in 4·3·2 = 24
+injections); degree 2 = 6·Σ_{i<i', j≠j'} x_ij x_i'j' = 3·[(Σx)² − Σ_i r_i² − Σ_j c_j² + Σ x_ij²]; degree 3, 4 =
+(multiples of) sums of 3×3 / 4×4 sub-permanents. The degree-1 zero set is a 19-dim hyperplane, and any quadratic form on
+ℂ^19 has a totally isotropic subspace of dim ≥ ⌊19/2⌋ = 9 ≥ 7. So the suggested degree-1+2 route cannot rule
+out dimension 7; the cubic/quartic permanent parts are needed (research-level). Not attempted further.
+
+## L-pcx-134 (again, 18:05Z) — released missing_lemma (Res(⊕) BPHP 5→4 length lower bound 127; see earlier entry)
+
+## L-clb-465 (again, 18:05Z) — released missing_lemma (same reason as the earlier entry; 30 min left)
+
+## L-meta-171456 (again, 18:05Z) — released missing_lemma (a P ≠ NP step; same as the earlier entry)
+
+## L-clb-809 (solid prove, 165 pts) — released missing_lemma
+Band 4-6 of 12 vars, sum-mod-3 function: every DM formula has an AND/OR formula at most as large. Needs certified exact
+formula-size minima on 2,211 band points (the computation the desk itself lists as to be done). Not feasible in 29 min.
+
+## L-lib-28632 (solid prove, 53 pts) — released statement_seems_false
+Statement: Cls(Ring 8 22) 0 11 has a resolution refutation with ≤ 5 literals a clause.
+New C port tools/width_sat.c (gcc -O2 -o /tmp/ws/width_sat; usage: width_sat k m w s t). Checks: Ring 8x22 w4 s0 t1
+SATURATED 18,476 clauses (Python: 17,946; counts depend on order), Ring 9x20 w4 0 10 SATURATED 13,436 (Python 13,316);
+Ring 2x4 w4 0 2 EMPTY, Ring 2x6 w4 0 3 EMPTY.
+`/tmp/ws/width_sat 8 22 5 0 11`: SATURATED without empty clause, 294,236 clauses, 273 s. No width-5 refutation.
+
+## L-clb-611 (open prove, 515 pts) — released missing_lemma
+Superpolynomial NOT-free formula lower bound for a threshold function on log n + 1 middle levels; research-level.
+
+## L-clb-553 (open prove, 634 pts) — released missing_lemma
+Twin of L-clb-611. Likely TRUE via the literature: monotone weighted threshold functions have polynomial-size
+monotone formulas (Beimel–Weinreb 2006, from memory, unchecked); restricting to the band only helps. Formalizing that
+construction is far beyond the 24 min left.
+
+## L-pcx-121 (open prove, 14400 pts) — held at the pause, released out_of_time, in logs/CARRYOVER.md
+Statement: ∃ π, IsLinRefutation (PHP 4 3) π ∧ π.length ≤ 55 (Res(⊕), lines = axioms + resolvents + SEMANTIC
+weakenings, Defs/ProofComplexityLin.lean).
+Reduction: a parity decision tree for "find a falsified clause" with L leaves using A distinct axioms gives a
+refutation of A + 2L − 1 lines (each leaf: axiom line, then weaken to the clause of negated path equations; each
+internal node querying f: resolve the two children on (f,false)/(f,true)). Need A + 2L − 1 ≤ 55 (L ≤ 17 if A = 22).
+`python3 pcx121/dt.py`: minimum ORDINARY decision tree for PHP(4,3) has 43 leaves (DP over 3^12 states, 2 s) -> ≥ 107
+lines by this route; ordinary trees are not enough. Parity trees / DAG sharing not searched yet.

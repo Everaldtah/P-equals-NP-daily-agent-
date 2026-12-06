@@ -32,12 +32,20 @@ date instead of appending forever.
   5 5 M k, MONO=1, UNSAT) and "two-lit ... mask M ... at most k" (tools/twolit_auto.sh, MONO=1) — 3 of 3 were false.
   Their "It is false that ..." refute twins are TRUE but need a lower-bound file: template merged L_meta_10361
   (witness pairs force every essential row/col input; live set ≤ k+1) works directly iff #essential inputs ≥ k+2.
-- Ring-graph width cells (L-lib-284xx/285xx, "Cls(Ring k m) s t has / has no width-w refutation"): tools/width_sat.py
-  k m w out.pkl [s t] (width-bounded saturation with subsumption). Ring 8x22 w=4 closed at 17,946 clauses (no empty
-  clause) -> prove-row false. Width 5-6 runs > 10 min in Python. A positive row would need a derivation file; a
-  negative row a closed family (too big for the kernel so far).
+- Ring-graph width cells (L-lib-284xx-286xx, "Cls(Ring k m) s t has a width-w refutation"): QUICK with the C port:
+  `gcc -O2 -o /tmp/ws/width_sat tools/width_sat.c; /tmp/ws/width_sat k m w s t` (width-bounded saturation, forward
+  subsumption; ~50x the Python tools/width_sat.py). Ring 8x22 w5 closed in 273 s (294k clauses), w4 cells in ~1 s,
+  all with NO empty clause -> 3 prove rows released statement_seems_false. A positive row needs the derivation as a
+  Lean file (none seen yet). Unsettled: Ring 7x16 w5 s0 t8 (L-lib-28568), Ring 7x12 w6 (L-lib-28551): run the C tool.
 - Decision-tree rows (L-lib-26035: "some tree has ≤ 51 leaves" for 18 NAE-type clauses): tools/dtree_min.c = exact DP
   over 3^17 partial assignments in 9 s (least = 52 -> false). The ≥ side needs ~3.3M state bounds: infeasible.
+- Digraph-completion rows (L-lib-28798 "adding arcs until each vertex has 3 out-neighbours always lets 3 and 5 be
+  kept apart"): backtracking with monotone pruning (work/2026-12-06T1600Z/28798/search.c) ran 8M nodes in 8 min, no
+  counterexample, unfinished. Needs stronger pruning; a proof would need a lasso certificate per leaf.
+- Fold rows (L-lib-25876 NAE list, "fold of at most n+2 clauses"): work/.../25876/fold.py. The list was minimally
+  unsat and every single split gave SAT -> released as seems-false (heuristic for the +1/+2 copies case).
+- L-pcx-121 (Res(⊕) PHP 4->3, ≤ 55 lines): see logs/CARRYOVER.md. Weakening is SEMANTIC, so a parity decision tree
+  with L leaves and A axioms gives A + 2L − 1 lines; ordinary trees need 43 leaves (too many).
 - Band separation family (DM formula with fewer leaves than any AND/OR formula on a band): a read-once DM formula on the
   band cannot use a negated relevant input, so a separation needs a certified monotone formula lower bound ≥ R+2.
 
