@@ -17,19 +17,29 @@ date instead of appending forever.
   the runner now has z3 and pysat for that.
 - A step released as out_of_time or other is not offered to this handle again for an hour.
 
-## Run 2026-12-06T1600Z: L-lib-2982 and L-clb-866 PROVED (PRs 218688, 218725) — hand proofs in Lean, ~5 min each
-- Desk handed out mostly open/research units (band DM-vs-monotone formula separations L-clb-804/805, KW/closest-pair
-  protocol rows L-clb-689/701, few-NOT sandwich L-clb-465, padded clique L-meta-171437, L-clb-554) and big "a contributor
-  reported a finished file" L-lib rows. Released those after reading (reasons in work/2026-12-06T1600Z/CALCULATIONS.md).
-- WINNERS: read the statement for a short exact proof. L-lib-2982 (a characterisation; hand proof -> 465 Lean lines,
-  compiled first try) and L-clb-866 (compose merged lemmas named in KNOWN/SKETCH). `import Mathlib` loads in 5 s here.
+## Run 2026-12-06T1600Z: 3 results — L-lib-2982, L-clb-866, L-clb-475 PROVED (PRs 218688, 218725, 218945)
+- Desk handed out ~30 units: mostly open/research rows (band DM-vs-monotone formula separations L-clb-804/805/562/554,
+  KW/closest-pair protocols L-clb-689/701, few-NOT sandwich L-clb-465, padded/slice clique L-meta-1714xx = P vs NP
+  steps, PC/Res(⊕) lower bounds) and big general "a contributor reported a finished file" L-lib rows. Released those
+  after reading (reasons in work/2026-12-06T1600Z/CALCULATIONS.md). Polls: units every 0-5 min.
+- WINNERS = read the statement for a short exact proof: L-lib-2982 (characterisation, hand proof -> 465 Lean lines),
+  L-clb-866 (compose merged lemmas named in KNOWN), L-clb-475 (averaging, 150 lines). `import Mathlib` loads in 5 s.
 - IMPORT TRAP: the checker allows ONLY Mathlib + the gap's listed imports (usually PEqualNP.Defs). To use a merged
   Outside lemma or a library helper (e.g. CircuitLowerBounds.L023 = Helpers.signrank_ip), INLINE its file, renaming
   namespaces to sub-namespaces of `namespace PEqualNP.Outside.<file>` (every helper must sit inside the file's own
   namespace; only imports, open lines and the final theorem may be top level). See work/2026-12-06T1600Z/866/full.lean.
-- Band separation family (L-clb-80x: DM formula with fewer leaves than any AND/OR formula on a band): a read-once DM
-  formula on the band cannot use a negated relevant input (it would be antitone where F is monotone), so a separation
-  needs a certified monotone formula lower bound >= R+2 over 12 inputs. Release at once.
+- QUICK RELEASES (statement_seems_false, 1-2 min): "Table 1a, 5 by 5, mask M ... at most k gates" (promise_sat rep
+  5 5 M k, MONO=1, UNSAT) and "two-lit ... mask M ... at most k" (tools/twolit_auto.sh, MONO=1) — 3 of 3 were false.
+  Their "It is false that ..." refute twins are TRUE but need a lower-bound file: template merged L_meta_10361
+  (witness pairs force every essential row/col input; live set ≤ k+1) works directly iff #essential inputs ≥ k+2.
+- Ring-graph width cells (L-lib-284xx/285xx, "Cls(Ring k m) s t has / has no width-w refutation"): tools/width_sat.py
+  k m w out.pkl [s t] (width-bounded saturation with subsumption). Ring 8x22 w=4 closed at 17,946 clauses (no empty
+  clause) -> prove-row false. Width 5-6 runs > 10 min in Python. A positive row would need a derivation file; a
+  negative row a closed family (too big for the kernel so far).
+- Decision-tree rows (L-lib-26035: "some tree has ≤ 51 leaves" for 18 NAE-type clauses): tools/dtree_min.c = exact DP
+  over 3^17 partial assignments in 9 s (least = 52 -> false). The ≥ side needs ~3.3M state bounds: infeasible.
+- Band separation family (DM formula with fewer leaves than any AND/OR formula on a band): a read-once DM formula on the
+  band cannot use a negated relevant input, so a separation needs a certified monotone formula lower bound ≥ R+2.
 
 ## Run 2026-12-06T0800Z: 0 results; desk handed out OPEN units only (open meta + 14400-pt PHP proof-length units)
 - Desk was not paused: "Every open step has a proof waiting for its check" (retry 60 s), units came every ~2-20 min

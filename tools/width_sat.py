@@ -1,6 +1,6 @@
 # L-lib-28442: width-4 resolution saturation for Cls(Ring k m) s t; prints derivation if empty clause found
 import sys, time, pickle
-k,m,w=int(sys.argv[1]),int(sys.argv[2]),int(sys.argv[3]); s,t=0,1
+k,m,w=int(sys.argv[1]),int(sys.argv[2]),int(sys.argv[3]); s,t=(int(sys.argv[5]),int(sys.argv[6])) if len(sys.argv)>6 else (0,1)
 N=[]
 for v in range(k*m):
     l=[(v//m)*m+(v%m+1)%m]

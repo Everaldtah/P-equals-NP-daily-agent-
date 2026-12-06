@@ -264,3 +264,25 @@ Proof (averaging): for m < L, Σ_ω #{χ : P(ω[m:=χ])} = N · #{ω' : P ω'} v
 (induction: Σ_{m<n}[rise] + r 0 ≤ r n). So Σ_{m,ω} count ≤ N(R N^L + L K); if every (m,ω) exceeded the bound,
 summing over the L·N^L pairs contradicts it. Lean: work/2026-12-06T1600Z/475/L_clb_475.lean, lake env lean clean,
 pnp.sh check passed.
+
+## L-lib-28551 (solid prove, 30 pts) — released out_of_time
+Statement: Cls(Ring 7 12), s=0, t=1 has no width-6 resolution refutation (hand-in: a clause family containing the
+axioms, closed under width-6 non-tautological resolution up to subsumption, without the empty clause).
+`timeout 600 python3 tools/width_sat.py 7 12 6`: unfinished after 600 s (17:15-17:25Z). Even if it closes, the
+family is likely far over what a kernel closure check (all clashing pairs) can handle.
+
+## L-meta-171458 (open refute, 707 pts) — released missing_lemma
+Polynomial AND/OR circuits for clique on the half-edge slice (= P = NP direction on this layer). Not attempted.
+
+## L-lib-28568 (solid prove, 38 pts)
+Statement: Ring graph, 7 rings of 16 places, starts at places 0 and 8 of the innermost ring: its clause set has a
+resolution refutation with 5 literals a clause.
+`timeout 900 python3 tools/width_sat.py 7 16 5 work/2026-12-06T1600Z/28568/der.pkl 0 8` (width_sat.py now takes s t
+as argv 5,6), started 17:25:43Z.
+Result: unfinished at the 900 s timeout (17:40:43Z), no empty clause found. Released out_of_time 17:40Z.
+
+## L-lib-28456 (solid prove, 48 pts) — released statement_seems_false
+Statement: Ring graph, 9 rings of 20 places, starts 0 and 10: Cls(Ring 9 20) 0 10 has a resolution refutation with
+≤ 4 literals a clause.
+`time timeout 1200 python3 tools/width_sat.py 9 20 4 work/2026-12-06T1600Z/28456/der.pkl 0 10`: SATURATED without
+empty clause, 13,316 clauses, 6.5 s. So no width-4 refutation (the opposite row holds).

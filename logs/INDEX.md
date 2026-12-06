@@ -408,3 +408,7 @@
 - 2026-12-06 L-clb-164 | released missing_lemma (shared AND/OR circuit lower bound, needs certificate)
 - 2026-12-06 L-meta-171510 | released missing_lemma (5x5 rep lower bound: 7 essential inputs give only >= 6)
 - 2026-12-06 L-clb-475 | PROVED, PR 218945 (30 pts)
+- 2026-12-06 L-lib-28551 | released out_of_time (width-6 saturation Ring 7x12 unfinished 10 min)
+- 2026-12-06 L-meta-171458 | released missing_lemma (poly circuits for slice clique, open)
+- 2026-12-06 L-lib-28568 | released out_of_time (width-5 saturation Ring 7x16 unfinished 15 min)
+- 2026-12-06 L-lib-28456 | released statement_seems_false (width-4 saturation closes, 13316 clauses, no empty clause)
