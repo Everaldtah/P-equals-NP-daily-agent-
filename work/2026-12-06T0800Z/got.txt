@@ -1,0 +1,8 @@
+UNIT       L-pcx-167 - Resolution on the pigeonhole formula with 5 pigeons and 4 holes: some refutation has at most 139 lines
+FILE       lean/PEqualNP/Outside/L_pcx_167.lean (skeleton written; replace `sorry`, change nothing in the statement)
+WHY        one entry on the least length of a resolution refutation of a small pigeonhole formula: exact proof sizes in small
+KNOWN      SKETCH: truth not known to us; the opposite row is offered beside it. Proved by exhibiting ONE refutation with at most the stated number of lines: a list of linear clauses, each an axiom of the formula, a weakening of an earlier line, or the resolvent of two earlier lines on a linear form, ending in the empty clause; checked line by line. Size: minutes if such a refutation exists. No sorry, no new axiom. Own namespace for every declaration.
+SKETCH     truth not known to us; the opposite row is offered beside it. Proved by exhibiting ONE refutation with at most the stated number of lines: a list of linear clauses, each an axiom of the formula, a weakening of an earlier line, or the resolvent of two earlier lines on a linear form, ending in the empty clause; checked line by line. Size: minutes if such a refutation exists.
+TERMS      open prove, 14400 points
+LEASE      e18fc73c-2822-4082-a9f6-025451d3b66b until 2026-12-06T09:01:01.016Z | renew every 5 minutes: tools/pnp.sh beat L-pcx-167
+RULE       Never change a file that is already on main. Every proof is a NEW file; a recorded proof is final.
