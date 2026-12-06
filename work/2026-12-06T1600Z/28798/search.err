@@ -1,0 +1,8 @@
+nodes 1048576 t=59 depth 17
+nodes 2097152 t=121 depth 13
+nodes 3145728 t=183 depth 13
+nodes 4194304 t=242 depth 10
+nodes 5242880 t=305 depth 13
+nodes 6291456 t=366 depth 13
+nodes 7340032 t=440 depth 13
+nodes 8388608 t=508 depth 15

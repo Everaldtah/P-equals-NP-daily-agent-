@@ -286,3 +286,17 @@ Statement: Ring graph, 9 rings of 20 places, starts 0 and 10: Cls(Ring 9 20) 0 1
 ≤ 4 literals a clause.
 `time timeout 1200 python3 tools/width_sat.py 9 20 4 work/2026-12-06T1600Z/28456/der.pkl 0 10`: SATURATED without
 empty clause, 13,316 clauses, 6.5 s. So no width-4 refutation (the opposite row holds).
+
+## L-lib-28798 (solid prove, 30 pts)
+Statement: N = [[1,9],[2,11],[3,4],[4,12],[5,14],[6,7],[7,15],[0,8],[0,17],[1,10],[1,2],[2,3],[4,13],[4,5],[5,6],
+[7,16],[7,8],[0,1]] (18 vertices, 36 arcs); every M ⊇ N with each vertex having ≥ 3 distinct out-neighbours (no loops,
+< 18) has infinite walks from 3 and from 5 with disjoint vertex sets.
+- `python3 28798/check.py`: the desk's base (N + 0>2,1>3,2>14,3>5,5>3,7>3,8>1,9>2,10>4,11>12,12>0,13>0,14>12,15>8,
+  16>12,17>12) has no disjoint walks; all 15×15 completions of vertices 4 and 6 DO have disjoint walks (0 counterexamples,
+  1 s). Test = vertex-disjoint lassos (DFS over simple paths from 3; for each lasso set S, sink-peeling decides
+  whether 5 reaches a cycle avoiding S).
+- `python3 28798/search.py` (full backtracking, one added arc per vertex, BFS order from 3,5; prune when the partial
+  graph already has disjoint walks, which is monotone): no output in 600 s (17:42-17:52Z).
+- C port `28798/search.c` (`/tmp/search28798 3 5 4 12 6 7 14 13 15 0 8 16 1 9 17 2 11 10`): ~18k nodes/s, reaches
+  depth 17 within the first 1M nodes; the tree is far too big for the remaining time.
+- Result at 18:01Z: 8.4M nodes in 508 s, no counterexample, unfinished. Released out_of_time.
