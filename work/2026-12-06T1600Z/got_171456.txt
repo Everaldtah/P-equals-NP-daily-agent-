@@ -1,0 +1,8 @@
+UNIT       L-meta-171456 - Clique on v div 16 vertices, on graphs with exactly C(v,2) div 2 edges: for every c, at infinitely many v no circuit of at most v^c two-input AND/OR gates is true exactly on that slice
+FILE       lean/PEqualNP/Outside/L_meta_171456.lean (skeleton written; replace `sorry`, change nothing in the statement)
+WHY        A proof would, through the chain rows, give P is not equal to NP; a refutation would give polynomial AND/OR circuits for clique on that layer of graphs at all large v.
+KNOWN      This is the statement our side is missing, for the one family every other choice of layer reduces to on paper. Checked rows carry it to clique circuits with NOT gates; the chain rows on the desk beside it would carry it to the final statement. On one layer AND/OR circuits and circuits with NOT differ by a polynomial at most, so this asks as much as a floor for all circuits on that layer. Open in both directions; it is offered with its exact negation as one unit, and an accepted file for either row is the answer.
+SKETCH     Suggested route, unverified, and no method of ours reaches it. Arguments that compare graphs with different edge counts do not apply on one layer. A proof must use the clique function itself: look for a measure of AND/OR circuits on the slice that small circuits keep small and that the slice function makes large, and test it first on the easy regimes named in our reports, where it must fail.
+TERMS      open prove, 207 points
+LEASE      f4bba909-2649-4ede-a170-74c99a1d7c0d until 2026-12-06T17:06:46.718Z | renew every 5 minutes: tools/pnp.sh beat L-meta-171456
+RULE       Never change a file that is already on main. Every proof is a NEW file; a recorded proof is final.

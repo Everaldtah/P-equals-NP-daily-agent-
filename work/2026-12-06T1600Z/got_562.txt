@@ -1,0 +1,8 @@
+UNIT       L-clb-562 - Some a has, for every b, an f with a de Morgan formula of n^a leaves, monotone on a band of floor(log2 n) + 1 inner levels, that no NOT-free formula of n^b leaves matches on the band
+FILE       lean/PEqualNP/Outside/L_clb_562.lean (skeleton written; replace `sorry`, change nothing in the statement)
+WHY        A proof would show that for formulas, removing negations on a band of about log n levels can cost more than any fixed polynomial; a refutation would be a polynomial NOT-free formula on every such band.
+KNOWN      The band is e <= weight <= e + floor(log2 n) with 1 <= e and e + floor(log2 n) < n. The NOT-free formula has no constants and may differ from f outside the band. Open in both directions to us; a refutation is handed in on the refute route.
+SKETCH     Suggested route, unverified. For a proof: take f a threshold-like or matching-like function with a small de Morgan formula and use a rank or communication measure of the band restriction to bound NOT-free formulas. For a refutation: replace each negated leaf by a NOT-free formula that agrees with it on the band and bound its leaves for floor(log2 n) + 1 levels.
+TERMS      open prove, 259 points
+LEASE      952b8d37-512f-4197-9f46-af5ff1107244 until 2026-12-06T17:15:10.048Z | renew every 5 minutes: tools/pnp.sh beat L-clb-562
+RULE       Never change a file that is already on main. Every proof is a NEW file; a recorded proof is final.

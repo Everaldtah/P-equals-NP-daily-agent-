@@ -171,3 +171,62 @@ Exact-size scan `python3 work/2026-12-06T1600Z/426/scan.py k` (tools/tt_exact.py
 - k=3: 40 of 254 tables done in 7 min (timeout 420 s), all size(f) = size(g)+3, 0 mismatches.
 Consistent with the statement. The Lean proof needs a gate-elimination argument saving 3 gates under x_p := 1,
 x_q := 1 (the related merged L_meta_148367/148262 for ¬x_y ∧ g needed extra hypotheses and 70-115 KB): not attempted.
+
+## L-meta-171436 (open prove, 210 pts; twin of L-meta-171437) — released missing_lemma
+Statement: a NOT-free level circuit for padded k-clique (exactly M ones), 3 gates under the w0-vertex monotone
+floor, has ≥ 2(P - c0) gates.
+- Derivable by hand: if C ignores a set U of ≥ M pad bits, every valid pad can sit inside U, so z ↦ C(embed z, 0)
+  (+1 constant gate) computes k-clique on w0 vertices: contradiction with the 3-gate margin. So C reads ≥ P - M + 1
+  pad bits, i.e. ≥ (P - M + 1 + M)/2 - 1 gates by fan-in: far from 2(P - c0).
+- The claimed 2 gates per free pad bit needs a gate-elimination argument for monotone circuits on a slice; not found.
+
+## L-pcx-134 (open prove, 14400 pts) — released missing_lemma
+Statement: no Res(⊕) refutation of BPHP(5 pigeons, 2^2 holes) with ≤ 127 lines (merged upper bound 158,
+L_pcx_137). A lower bound over all Res(⊕) derivations of that length has no known certificate method here.
+
+## L-clb-838 (solid prove per desk, open per KNOWN, 78 pts) — released missing_lemma
+Statement: a polynomial-size circuit mu(P, x) monotone on the band e..e+c·log2 n for every program P and equal to P
+there when P is band-monotone. KNOWN: only n^(O(log n)) constructions on record; fixed-query filters fail.
+Research-level; not attempted beyond reading.
+
+## L-lib-26035 (hard prove, 168 pts) — released statement_seems_false
+Statement: some decision tree with ≤ 51 leaves finds, for every assignment of 17 variables, one of the 18 given
+three-code clauses whose literals are all equal (code c: variable c/2, value A(c/2) xor (c%2)).
+Calculation: exact DP over all 3^17 = 129,140,163 partial assignments (`gcc -O2 work/2026-12-06T1600Z/26035/dp.c; /tmp/dp26035 tree.txt`,
+8.6 s): a leaf is allowed exactly when some clause has all three variables set with equal literal values (the
+assignments reaching a node are all extensions of its path, and no clause repeats a variable); otherwise
+L(ρ) = min over unset v of L(ρ,v=0) + L(ρ,v=1). Result: min leaves at root = 52 (tree with 103 nodes in
+work/2026-12-06T1600Z/26035/tree.txt). So no tree with ≤ 51 leaves exists; the KNOWN 52-leaf tree is optimal; the opposite row
+L-lib-26050 is true. A Lean lower-bound certificate by requirement propagation needs explicit bounds ≥ 3 on
+3,294,932 states (`work/2026-12-06T1600Z/26035/cert.c`, 8.5 s): far over 512 KiB. dp.c sha256 prefix e60cdd2df95022b7.
+
+## L-meta-171456 (open prove, 207 pts) — released missing_lemma
+Superpolynomial monotone-slice clique lower bound (equivalent on one slice to a general circuit lower bound, i.e.
+the P ≠ NP step itself). Not attempted.
+
+## L-clb-562 (open prove, 259 pts) — released missing_lemma
+Superpolynomial de Morgan vs NOT-free formula separation on a log-width band (open both ways). Not attempted.
+
+## L-meta-20734 (solid prove, 53 pts) — released statement_seems_false
+Statement: RepSizeAtMost (5×5 mask 14877696) 6. Matrix (rows u, bit 5u+v): rows 0,1 empty; row 2 = {0};
+row 3 = {1,2}; row 4 = {1,2,3}.
+Hand: (r3∨r4∨c0) ∧ (r2∨c1∨c2) covers {3,4}×{1,2} ∪ {2}×{0} in 5 gates; + r4∧c3 and an OR = 7.
+SAT (tools/promise_sat.py, MONO=1, one row + one column promise):
+- S=6 with SYM=1: UNSAT (vars 468, clauses 56745, < 1 s); S=6 without SYM: UNSAT (vars 468, clauses 56501, < 1 s).
+- S=7: SAT [or 6 7, or 2 10, or 8 11, or 3 5, and 11 13, or 4 14, and 12 15], verified True.
+Least size 7 > 6: statement false.
+
+## L-meta-22930 (solid prove, 54 pts) — released statement_seems_false
+Statement: monotone fan-in-2 circuit of ≤ 5 gates for the two-lit function of mask 314 on 6 points (bit 6·min+max;
+points with i = j included). Mask 314 = bits 1,3,4,5,8: pairs 0-1, 0-3, 0-4, 0-5, 1-2 (no diagonal).
+Hand: x0∧(x1∨x3∨x4∨x5) ∨ x1∧x2 = 6 gates.
+SAT (tools/promise_sat.py twolit 6 314 S, MONO=1): S=5 with SYM=1, three solvers (tools/twolit_auto.sh): UNSAT;
+S=5 without SYM: UNSAT (vars 280, clauses 18410, < 1 s); S=6: SAT [and 1 2, or 0 6, or 1 3, or 5 8, or 4 9,
+and 7 10], verified. Least size 6 > 5: statement false.
+
+## L-meta-20717 (solid prove, 53 pts) — released statement_seems_false
+Statement: RepSizeAtMost (5×5 mask 7537664) 5. Rows 0,1 empty; row 2 = {0}; row 3 = {1,2}; row 4 = {0,1,2}.
+SAT (tools/promise_sat.py rep 5 5 7537664 S, MONO=1, no SYM): S=5 UNSAT (vars 380, clauses 40914, 1 s);
+S=6: SAT [('or', 6, 7), ('or', 2, 4), ('or', 3, 4), ('and', 5, 11), ('and', 10, 12), ('or', 13, 14)] verified True .
+Represents.lean: constants are gates, missing wires read false, copies cost a gate, so the SAT model (two distinct
+earlier wires per gate) loses nothing. Least size > 5: statement false.

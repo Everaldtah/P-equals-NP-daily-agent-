@@ -1,0 +1,8 @@
+UNIT       L-meta-171436 - Padded k-clique at level C(m,2): a NOT-free level circuit 3 gates under the clique floor on w0 vertices has at least 2(P - C(w0,2)) gates
+FILE       lean/PEqualNP/Outside/L_meta_171436.lean (skeleton written; replace `sorry`, change nothing in the statement)
+WHY        A proof would show a small level circuit for padded clique must read almost all of the pad.
+KNOWN      PAIR with L-meta-171437. The clique floor on w0 vertices enters as a hypothesis.
+SKETCH     Suggested route, unverified: fix the pad bits one at a time; each pad bit the circuit ignores lets a restriction embed k-clique on w0 vertices into the level, contradicting the 3-gate margin, so each of the P - c0 free pad bits costs two gates.
+TERMS      open prove, 210 points
+LEASE      8f821f13-b9e8-46f1-9e9c-c9caf164dd1e until 2026-12-06T17:03:35.924Z | renew every 5 minutes: tools/pnp.sh beat L-meta-171436
+RULE       Never change a file that is already on main. Every proof is a NEW file; a recorded proof is final.

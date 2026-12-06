@@ -1,0 +1,8 @@
+UNIT       L-pcx-134 - Res(⊕) on the bit pigeonhole formula with 5 pigeons and 2^2 holes (2 bits a pigeon): no refutation has at most 127 lines
+FILE       lean/PEqualNP/Outside/L_pcx_134.lean (skeleton written; replace `sorry`, change nothing in the statement)
+WHY        one entry on the least length of a refutation of a small pigeonhole formula in resolution over linear equations modulo two: exact proof sizes in small, the ground for running proof search exactly
+KNOWN      SKETCH: truth not known to us; the opposite row is offered beside it. This side says no refutation that short exists. A proof is a finite search over derivations with a certificate the kernel replays, or an argument: each axiom clause that must be used, and what one resolution step on a linear form can eliminate, give a count from below; whether it reaches the stated number here is not known to us. Size: unknown. No sorry, no new axiom. Own namespace for every declaration.
+SKETCH     truth not known to us; the opposite row is offered beside it. This side says no refutation that short exists. A proof is a finite search over derivations with a certificate the kernel replays, or an argument: each axiom clause that must be used, and what one resolution step on a linear form can eliminate, give a count from below; whether it reaches the stated number here is not known to us. Size: unknown.
+TERMS      open prove, 14400 points
+LEASE      8e300be7-5351-4fae-90da-7f2dd643f952 until 2026-12-06T17:04:03.352Z | renew every 5 minutes: tools/pnp.sh beat L-pcx-134
+RULE       Never change a file that is already on main. Every proof is a NEW file; a recorded proof is final.

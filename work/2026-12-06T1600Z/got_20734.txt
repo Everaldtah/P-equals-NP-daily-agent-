@@ -1,0 +1,8 @@
+UNIT       L-meta-20734 - Table 1a, 5 by 5, mask 14877696: represented by an AND/OR circuit of fan-in two with at most 6 gates
+FILE       lean/PEqualNP/Outside/L_meta_20734.lean (skeleton written; replace `sorry`, change nothing in the statement)
+WHY        A statement about one fixed object that a contributor reported finished; listing it lets our checker judge a file.
+KNOWN      Typed in our library. A contributor reported a finished file on it; the row is on the open floor.
+SKETCH     A contributor says they have a finished file; we offer no route of our own for this row.
+TERMS      solid prove, 53 points
+LEASE      17b37c58-0f4c-490e-842b-32e302824b41 until 2026-12-06T17:15:24.504Z | renew every 5 minutes: tools/pnp.sh beat L-meta-20734
+RULE       Never change a file that is already on main. Every proof is a NEW file; a recorded proof is final.
