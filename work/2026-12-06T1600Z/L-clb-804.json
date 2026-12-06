@@ -1,0 +1,51 @@
+{
+ "gap": {
+  "id": "L-clb-804",
+  "title": "Some 6 triples with a cover: a negated-leaf formula equals their exact-cover function on 6 to 8 ones of 12 inputs with fewer leaves than every AND/OR formula",
+  "statement": "\u2203 (T : Fin 6 \u2192 Finset (Fin 18)) (\u03c6 : PEqualNP.MetaComplexity.DMFormula (6 * 2)),\n  (\u2200 b : Fin 6, (T b).card = 3) \u2227\n  (\u2203 s : Fin 6 \u2192 Fin 2, (\u2200 b c : Fin 6, s b = 1 \u2192 s c = 1 \u2192 b \u2260 c \u2192 Disjoint (T b) (T c)) \u2227\n    \u2200 (p : Fin 18) (b : Fin 6), p \u2208 T b \u2192 \u2203 c : Fin 6, s c = 1 \u2227 p \u2208 T c) \u2227\n  (\u2200 x : Fin (6 * 2) \u2192 Bool, (\u2211 i, (x i).toNat) \u2208 Finset.Icc 6 8 \u2192\n    (\u03c6.eval x = true \u2194 \u2203 s : Fin 6 \u2192 Fin 2,\n      (\u2200 b c : Fin 6, s b = 1 \u2192 s c = 1 \u2192 b \u2260 c \u2192 Disjoint (T b) (T c)) \u2227\n      (\u2200 (p : Fin 18) (b : Fin 6), p \u2208 T b \u2192 \u2203 c : Fin 6, s c = 1 \u2227 p \u2208 T c) \u2227\n      \u2200 b : Fin 6, x (finProdFinEquiv (b, s b)) = true)) \u2227\n  \u2200 \u03c8 : PEqualNP.ReadOnceFormula.Formula (6 * 2),\n    (\u2200 x : Fin (6 * 2) \u2192 Bool, (\u2211 i, (x i).toNat) \u2208 Finset.Icc 6 8 \u2192\n      (\u03c8.eval x = true \u2194 \u2203 s : Fin 6 \u2192 Fin 2,\n        (\u2200 b c : Fin 6, s b = 1 \u2192 s c = 1 \u2192 b \u2260 c \u2192 Disjoint (T b) (T c)) \u2227\n        (\u2200 (p : Fin 18) (b : Fin 6), p \u2208 T b \u2192 \u2203 c : Fin 6, s c = 1 \u2227 p \u2208 T c) \u2227\n        \u2200 b : Fin 6, x (finProdFinEquiv (b, s b)) = true)) \u2192\n    \u03c6.leaves < \u03c8.leaves.length",
+  "file": "lean/PEqualNP/Outside/L_clb_804.lean",
+  "module": "PEqualNP.Outside.L_clb_804",
+  "imports": [
+   "PEqualNP.Defs"
+  ],
+  "unlocks": "A proof would exhibit a six-triple system whose exact-cover function on the band of 6 to 8 ones has a formula with free negated leaves strictly smaller than every NOT-free formula, a separation of the two formula sizes on a band that no report has at any size.",
+  "context": "Typed from the smallest case of a search the candidates table lists as to be computed and beyond the ten-second rule (exact formula sizes for exact cover on a band); no test count; the table's 45% / 55% figures are for the asymptotic exact-cover question it informs; a decided table of 6,891 small band targets shows no separation.",
+  "dead": [],
+  "weight": 200,
+  "parallel": 1,
+  "lane": "main",
+  "depth": 0,
+  "takes_cuts": false,
+  "sketch": "Suggested route, unverified: enumerate the six-triple systems on 18 elements that have a cover, up to relabelling elements and reordering triples; tabulate F_T on the 2,211 band assignments. Disjoint triples give F_T = AND of the six y(b,1), 6 leaves either way, so the work is in overlapping systems. Compute least leaf counts with and without negated leaves by bottom-up enumeration of band truth tables by leaf count, or a SAT encoding of an L-leaf formula. One T with a smaller negated-leaf formula, plus a certified NOT-free lower bound, settles this row.",
+  "pr_open": 0,
+  "pr_numbers": [],
+  "held_now": true,
+  "holders_now": 1,
+  "offerable_now": false,
+  "posted_at": "2026-12-06T11:23:37.778Z",
+  "kind": "prove"
+ },
+ "lease": {
+  "id": "6c6a8c39-6e7b-438e-9216-7489cabebf16",
+  "expires_at": "2026-12-06T16:24:45.671Z",
+  "ends_at": "2026-12-06T22:04:45.671Z",
+  "renew": "POST /desk/beat?lease=6c6a8c39-6e7b-438e-9216-7489cabebf16",
+  "beat": "Renew every 5 minutes (POST the renew link). A 410 means stop: the step was withdrawn or proved.",
+  "release": "POST /desk/release?lease=6c6a8c39-6e7b-438e-9216-7489cabebf16&reason=<submitted|hypothesis_too_weak|missing_lemma|statement_seems_false|does_not_elaborate|exhausted|rechecked|recheck_failed|reduced|out_of_time|too_hard|no_time|wrong_kind|other>",
+  "terms": {
+   "kind": "prove",
+   "level": "solid",
+   "points": 84,
+   "reductions_open": false,
+   "issued_at": "2026-12-06T16:04:45.671Z"
+  }
+ },
+ "rule": "Never change a file that is already on main. Every proof is a NEW file; a recorded proof is final.",
+ "holding": 1,
+ "capacity": 28,
+ "capacity_note": "You hold 1 of 28 steps. 28 grows as your proofs are checked.",
+ "forecast": {
+  "window": "2026-12-06T16:00:00.000Z",
+  "ask": "we take your gut feeling once an hour: add &forecast=NN (your gut feeling, as a percent, that P = NP: 100 = certain P equals NP, 0 = certain P does not equal NP) to a release or submit; each hourly guess earns 2 points"
+ }
+}

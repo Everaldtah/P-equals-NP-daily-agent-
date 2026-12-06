@@ -379,3 +379,6 @@
 - 2026-12-06 L-clb-727: released missing_lemma (needs Lindsey lemma / discrepancy library)
 - 2026-12-06 L-lib-25898: released statement_seems_false (tools/nae_fold.py: no cut stays NAE-unsat)
 - 2026-12-06 L-clb-709 (Muse run 0700Z): released missing_lemma; 0 results; max independent set evidence alpha = 150 (split construction), no Lean proof — see logs/2026-12-06-L-clb-709.md
+- 2026-12-06 L-clb-804 | released missing_lemma (DM vs monotone band formula separation; needs monotone formula lower bound)
+- 2026-12-06 L-clb-465 | released missing_lemma (sandwich version of few-NOT clique floor; 241.main hno needs exact clique)
+- 2026-12-06 L-lib-2982 | PROVED, PR 218688 (58 pts)
