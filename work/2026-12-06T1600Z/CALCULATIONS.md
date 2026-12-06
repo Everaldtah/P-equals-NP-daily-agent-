@@ -230,3 +230,37 @@ SAT (tools/promise_sat.py rep 5 5 7537664 S, MONO=1, no SYM): S=5 UNSAT (vars 38
 S=6: SAT [('or', 6, 7), ('or', 2, 4), ('or', 3, 4), ('and', 5, 11), ('and', 10, 12), ('or', 13, 14)] verified True .
 Represents.lean: constants are gates, missing wires read false, copies cost a gate, so the SAT model (two distinct
 earlier wires per gate) loses nothing. Least size > 5: statement false.
+
+## L-lib-28442 (solid prove, 33 pts) — released statement_seems_false
+Statement: the clause set Cls(Ring 8 22) with s = 0, t = 1 (unit x0, unit ¬x1; for each vertex w: ¬x_w ∨ OR x_succ and
+x_w ∨ OR ¬x_succ) has a resolution refutation with every resolvent non-tautological and of ≤ 4 literals.
+- `python3 work/2026-12-06T1600Z/28442/issat.py` (cadical153): UNSAT (the set is unsatisfiable).
+- `python3 work/2026-12-06T1600Z/28442/sat4.py 8 22 4`: width-4 saturation (all non-tautological resolvents of ≤ 4 literals, forward
+  subsumption, which keeps width-bounded refutation complete) ends after 12 s with 17,946 clauses and NO empty clause.
+  So no width-4 refutation exists: statement false (the opposite row holds; its hand-in would be this closed set,
+  ~18k clauses, likely too heavy for a kernel check).
+- Width 5: saturation unfinished after 300 s.
+
+## L-lib-3368 (solid prove, 38 pts) — released missing_lemma
+General sharp crossing-deletion bounds (all q, n, m, both an upper statement and a construction) for list propagation from a transversal clique; desk says reserved for the contributor who reported a file. Not attempted.
+
+## L-clb-164 (solid refute, 14400 pts) — released missing_lemma
+Rule out a shared AND/OR circuit of <= 15 gates for 4x4 mask 857 and its complement: a lower bound needing an exhaustive-search certificate (earlier runs: such certificates are hundreds of KB). Not attempted.
+
+## L-meta-171510 (solid refute, 31 pts) — released missing_lemma
+Statement: ¬ RepSizeAtMost (5×5 mask 11770880) 6. Matrix: rows 0,1 empty; rows 2,3 = {0,1,2}; row 4 = {0,1,3}.
+- promise_sat rep MONO=1 S=6: UNSAT (true statement; value ≥ 7).
+- Template: merged L_meta_10361 (¬ ≤ 10 for mask 3257437): witness pairs (p,q) per input (goal p=1,q=0, only that
+  input separates) force every essential input into the live set; live_card gives |live| ≤ k+1.
+- Essential inputs here: r2, r3, r4, c0, c1, c2, c3 (7) → only k ≥ 6. Ruling out k = 6 needs the equality case
+  (6 gates, 12 slots, 7 inputs + 5 gates each used once ⇒ read-once formula on the 7 inputs) plus a check that no
+  read-once monotone formula matches the 25 points, or a kernel search like 10361's Small part. Not finished in time.
+
+## L-clb-475 (solid prove, 30 pts) — PROVED, PR https://github.com/open-goat/pequalnp-proofs/pull/218945
+Statement: ranks r m ω non-decreasing in m < L, r L ≤ R, |E| ≤ K ⇒ some m < L and ω with
+#{χ : rise at m or E, block m := χ} · L · N^L ≤ (R·N^L + L·K)·N, N = c^q.
+Proof (averaging): for m < L, Σ_ω #{χ : P(ω[m:=χ])} = N · #{ω' : P ω'} via the involution
+(ω, χ) ↦ (ω[m:=χ], ω_m) on Ω × blocks (Equiv.sum_comp). Σ_m #{rise_m} = Σ_ω #rises ≤ Σ_ω (r L ω - r 0 ω) ≤ R·N^L
+(induction: Σ_{m<n}[rise] + r 0 ≤ r n). So Σ_{m,ω} count ≤ N(R N^L + L K); if every (m,ω) exceeded the bound,
+summing over the L·N^L pairs contradicts it. Lean: work/2026-12-06T1600Z/475/L_clb_475.lean, lake env lean clean,
+pnp.sh check passed.

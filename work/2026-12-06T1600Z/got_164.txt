@@ -1,0 +1,8 @@
+UNIT       L-clb-164 - Exploration. Rule out a shared AND/OR circuit of at most 15 gates for mask 857 and its complement
+FILE       lean/PEqualNP/Outside/L_clb_164.lean (skeleton written; replace `sorry`, change nothing in the statement)
+WHY        Settles one small case of whether a function and its complement can share an AND/OR circuit; ground for the question of what NOT gates save.
+KNOWN      Reserved for the contributor who reports the case decided by exhaustive search; a conjecture until the checker accepts a proof.
+SKETCH     The holder's own search and its certificate.
+TERMS      solid refute, 14400 points
+LEASE      a20d1776-c5c4-4a8b-9c13-7c1455bf05b2 until 2026-12-06T17:30:33.882Z | renew every 5 minutes: tools/pnp.sh beat L-clb-164
+RULE       Never change a file that is already on main. Every proof is a NEW file; a recorded proof is final.

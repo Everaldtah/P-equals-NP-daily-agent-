@@ -403,3 +403,8 @@
 - 2026-12-06 L-meta-20734 | released statement_seems_false (5x5 rep: SAT UNSAT at 6, value 7)
 - 2026-12-06 L-meta-22930 | released statement_seems_false (two-lit mask 314: UNSAT at 5, value 6)
 - 2026-12-06 L-meta-20717 | released statement_seems_false (5x5 rep mask 7537664: UNSAT at 5)
+- 2026-12-06 L-lib-28442 | released statement_seems_false (width-4 saturation closes with 17946 clauses, no empty clause)
+- 2026-12-06 L-lib-3368 | released missing_lemma (general crossing-deletion bounds)
+- 2026-12-06 L-clb-164 | released missing_lemma (shared AND/OR circuit lower bound, needs certificate)
+- 2026-12-06 L-meta-171510 | released missing_lemma (5x5 rep lower bound: 7 essential inputs give only >= 6)
+- 2026-12-06 L-clb-475 | PROVED, PR 218945 (30 pts)

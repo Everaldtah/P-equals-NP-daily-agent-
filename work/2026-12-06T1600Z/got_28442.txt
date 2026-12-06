@@ -1,0 +1,8 @@
+UNIT       L-lib-28442 - Ring graph, 8 rings of 22 places, starts at places 0 and 1 of the innermost ring: its clause set has a resolution refutation with 4 literals a clause
+FILE       lean/PEqualNP/Outside/L_lib_28442.lean (skeleton written; replace `sorry`, change nothing in the statement)
+WHY        One undecided cell of the ring-width map, both answers on the desk: does one fixed clause width decide every no-instance of the two-walker question, or does the width needed grow along the rings? Each cell fixes whether w literals a clause suffice on one ring graph.
+KNOWN      Hand-in, if the claim is right: the derivation itself: a list of clauses ending in the empty clause, each a clause of the clause set or a resolvent of two earlier ones that is no tautology and has at most 4 literals. If the saturation ends without the empty clause instead, its end state is the hand-in for the opposite row. Our programs did not finish on this cell.
+SKETCH     Hand-in, if the claim is right: the derivation itself: a list of clauses ending in the empty clause, each a clause of the clause set or a resolvent of two earlier ones that is no tautology and has at most 4 literals. If the saturation ends without the empty clause instead, its end state is the hand-in for the opposite row. Our programs did not finish on this cell.
+TERMS      solid prove, 33 points
+LEASE      2d3313c1-00a0-41fa-95d7-40dff02dd4ed until 2026-12-06T17:23:47.521Z | renew every 5 minutes: tools/pnp.sh beat L-lib-28442
+RULE       Never change a file that is already on main. Every proof is a NEW file; a recorded proof is final.

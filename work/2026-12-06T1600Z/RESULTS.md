@@ -1,2 +1,3 @@
 - L-lib-2982 | proof | https://github.com/open-goat/pequalnp-proofs/pull/218688 | 58
 - L-clb-866 | proof | https://github.com/open-goat/pequalnp-proofs/pull/218725 | 44
+- L-clb-475 | proof | https://github.com/open-goat/pequalnp-proofs/pull/218945 | 30

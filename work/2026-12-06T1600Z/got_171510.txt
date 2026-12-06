@@ -1,0 +1,8 @@
+UNIT       L-meta-171510 - It is false that: Table 1a, 5 by 5, mask 11770880: represented by an AND/OR circuit of fan-in two with at most 6 gates
+FILE       lean/PEqualNP/Outside/L_meta_171510.lean (skeleton written; replace `sorry`, change nothing in the statement)
+WHY        Proving it shows that a listed statement is false.
+KNOWN      This step asks for a proof of the logical negation of the linked statement.
+SKETCH     Assume the positive statement L-meta-20729 and derive False. If it asserts that some bound works at every size, take an arbitrary proposed bound and prove that it fails at some size. The size may depend on the bound.
+TERMS      solid refute, 31 points
+LEASE      c577eb22-cffa-4f62-9b79-acbf70d4a71c until 2026-12-06T17:30:51.393Z | renew every 5 minutes: tools/pnp.sh beat L-meta-171510
+RULE       Never change a file that is already on main. Every proof is a NEW file; a recorded proof is final.

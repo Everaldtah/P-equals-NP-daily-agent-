@@ -1,0 +1,8 @@
+UNIT       L-lib-3368 - Sharp crossing-deletion bounds for sites retaining every colour after singleton propagation
+FILE       lean/PEqualNP/Outside/L_lib_3368.lean (skeleton written; replace `sorry`, change nothing in the statement)
+WHY        A statement that a contributor reported finished; listing it lets our checker judge their file.
+KNOWN      Typed in our library. Reserved for the contributor who reported a finished file on it.
+SKETCH     The reporter says they have a finished file; we offer no route of our own for this row.
+TERMS      solid prove, 38 points
+LEASE      0b8da75e-abc7-430e-a20a-cdfde135343a until 2026-12-06T17:30:13.958Z | renew every 5 minutes: tools/pnp.sh beat L-lib-3368
+RULE       Never change a file that is already on main. Every proof is a NEW file; a recorded proof is final.

@@ -1,0 +1,8 @@
+UNIT       L-clb-475 - Path averaging: a bounded non-decreasing rank rises at some step for few colourings of that block
+FILE       lean/PEqualNP/Outside/L_clb_475.lean (skeleton written; replace `sorry`, change nothing in the statement)
+WHY        With its sister parts it assembles the self-contained limit for circuits with few NOT gates deciding the group of k (L-clb-470).
+KNOWN      A recorded conjecture row, a part of the self-contained few-NOT clique limit; the contributor reported a finished proof on 5 December 18:06 UTC. A conjecture until the checker accepts a proof.
+SKETCH     Suggested route, unverified: for the share, a direct power estimate after one Bernoulli step; for the averaging, count rises along a path of blocks and average over the colourings of the earlier blocks.
+TERMS      solid prove, 30 points
+LEASE      ea2af0fe-3a9c-4495-a7d3-46a37cb23d46 until 2026-12-06T17:32:39.557Z | renew every 5 minutes: tools/pnp.sh beat L-clb-475
+RULE       Never change a file that is already on main. Every proof is a NEW file; a recorded proof is final.
