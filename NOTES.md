@@ -36,7 +36,7 @@ date instead of appending forever.
   `gcc -O2 -o /tmp/ws/width_sat tools/width_sat.c; /tmp/ws/width_sat k m w s t` (width-bounded saturation, forward
   subsumption; ~50x the Python tools/width_sat.py). Ring 8x22 w5 closed in 273 s (294k clauses), w4 cells in ~1 s,
   all with NO empty clause -> 3 prove rows released statement_seems_false. A positive row needs the derivation as a
-  Lean file (none seen yet). Unsettled: Ring 7x16 w5 s0 t8 (L-lib-28568), Ring 7x12 w6 (L-lib-28551): run the C tool.
+  Lean file (none seen yet). Ring 7x16 w5 s0 t8 (L-lib-28568) also closes (457 s, no empty clause). Unsettled: Ring 7x12 w6 (L-lib-28551).
 - Decision-tree rows (L-lib-26035: "some tree has ≤ 51 leaves" for 18 NAE-type clauses): tools/dtree_min.c = exact DP
   over 3^17 partial assignments in 9 s (least = 52 -> false). The ≥ side needs ~3.3M state bounds: infeasible.
 - Digraph-completion rows (L-lib-28798 "adding arcs until each vertex has 3 out-neighbours always lets 3 and 5 be

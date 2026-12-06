@@ -369,3 +369,8 @@ refutation of A + 2L − 1 lines (each leaf: axiom line, then weaken to the clau
 internal node querying f: resolve the two children on (f,false)/(f,true)). Need A + 2L − 1 ≤ 55 (L ≤ 17 if A = 22).
 `python3 pcx121/dt.py`: minimum ORDINARY decision tree for PHP(4,3) has 43 leaves (DP over 3^12 states, 2 s) -> ≥ 107
 lines by this route; ordinary trees are not enough. Parity trees / DAG sharing not searched yet.
+
+## L-lib-28568 follow-up (after release, 18:23-18:31Z)
+`/tmp/ws/width_sat 7 16 5 0 8` (C port): SATURATED without empty clause, 300,078 clauses, 457 s. So the prove row
+(width-5 refutation of Cls(Ring 7 16) 0 8) is FALSE; the unit was already released out_of_time at 17:40Z.
+L-pcx-121: pdt.py 2 reached budget 6 (> 6 leaves) by 18:23Z; killed at the pause. Released out_of_time 18:31Z (CARRYOVER written).
