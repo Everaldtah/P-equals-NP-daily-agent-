@@ -375,3 +375,6 @@
 - 2026-12-06 L-meta-171444: released missing_lemma (open band-simulation statement)
 - 2026-12-06 L-pcx-167: released out_of_time (PHP 5 4 ≤ 139 lines; best 157 by K-scheme)
 - 2026-12-06 L-pcx-177: released out_of_time (Res(⊕) PHP 5 4 ≤ 106 lines; open)
+- 2026-12-06 L-lib-25911: released statement_seems_false (no cut of Cl stays NAE-unsat)
+- 2026-12-06 L-clb-727: released missing_lemma (needs Lindsey lemma / discrepancy library)
+- 2026-12-06 L-lib-25898: released statement_seems_false (tools/nae_fold.py: no cut stays NAE-unsat)

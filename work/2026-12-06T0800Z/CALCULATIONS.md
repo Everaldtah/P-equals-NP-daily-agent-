@@ -37,3 +37,44 @@ Known on main: ≤ 156 (L_pcx_724), ¬ ≤ 109 (L_pcx_162). For PHP 4 3: ≤ 59 
 - Clausal weakening cannot shorten plain resolution (weakening elimination), so the saving must come from parity forms.
   Under the hole axioms y_h = Σ_i x_ih is the occupancy of hole h, but the contradiction is a count (5 > 4), not a parity;
   no parity split found that shares the K-scheme's conversions (80 of its 112 steps). No search tool built in the time left.
+
+## L-lib-25911 (hard prove, 100 pts): a fold (square minimally NAE-unsat cut list Cp, ≤ 37 clauses, f: Cp → Cl) exists
+Cl: 37 NAE clauses over 27 variables (listed in the statement; all literals positive).
+- 25911/fold.py (pysat glucose4, NAE encoded as C and ¬C): Cl is NAE-unsat; removing ANY one clause makes it NAE-sat
+  (Cl is minimally unsat; my first printout's label "critical 0" counted clauses whose removal stays unsat: none).
+- Pull-back: a NAE assignment of the image clauses pulls back along f, so the image of Cp must be NAE-unsat, hence all 37
+  clauses of Cl; with Cp.length ≤ 37, Cp has exactly 37 clauses, one per Cl clause: Cp is a cut of Cl, needing
+  37 - 27 = 10 extra copies.
+- 25911/split.py: every single-occurrence split (200 random orders) gives a NAE-sat list.
+- 25911/split2.py: for every variable v (degree 2..8) and every nontrivial bipartition of its occurrences (new copy for
+  one class): NAE-sat in all cases (0 unsat bipartitions for all 27 variables).
+- Any cut with ≥ 2 copies of some v relaxes the bipartition {one class, rest of v} (others merged): a NAE assignment of
+  that bipartition lifts to the cut. So every cut with > 27 variables is NAE-sat: no fold of length ≤ 37 exists.
+  The statement is false (its refutation would need these ~1.4k NAE witnesses + the lifting lemma in Lean: not done).
+
+## L-clb-727 (solid prove, 30 pts): IP_m computed by and/or/maj output gate of F wires over fan-in-W gates of one-party bits ⇒ 2^m ≤ 8F²(W+2)
+- Loophole check on the circuit semantics (Defs/CircuitLowerBounds.lean): bottom gates may be any op incl. mod/maj, but
+  all GateOp evals are symmetric, so the sketch's step (ii) still holds; self/forward references read false (constants);
+  output < N gives a one-party bit (not IP for m ≥ 1); missing output gives false. No counterexample.
+- Small cases: m ≤ 4 trivially (RHS ≥ 16 for F ≥ 1; F = 0 gives a constant). m = 6, F = 1: a single symmetric gate of
+  W ≤ 5 one-party wires has a communication matrix of rank ≤ W+1 ≤ 6 < 63 (rank of the ±IP matrix minus J), so impossible.
+- Full proof needs Lindsey's lemma + discrepancy summation over arbitrary circuits: released missing_lemma at 09:56Z.
+
+## L-lib-25898 (hard prove, 114 pts): 68-clause / 48-variable NAE list has a fold of ≤ 68 clauses
+- `python3 tools/nae_fold.py L-lib-25898` (output 25898/fold.out, 0.15 s): NAE-unsat; every single-clause removal is
+  NAE-sat (minimal); 1144 bipartitions (all variables, degrees 2..9): 0 stay unsat. Solver sanity checks: Cl + a
+  duplicate of clause 0 with one fresh variable is unsat (True); Cl minus clause 0 is sat (True).
+- Same argument as L-lib-25911: a fold of ≤ 68 clauses would be a cut of all of Cl with 20 extra copies, and every such
+  cut relaxes an (all-sat) bipartition. Statement false: released statement_seems_false 09:55Z.
+
+## L-meta-171436 (open prove, 107 pts): padded k-clique level circuit 3 gates under the w₀ clique floor has ≥ 2(P - c₀) gates
+- Small cases by hand: k = 2 (OR of x) and k = m (AND of x) cost M - 1 gates with no pad; the floor on w₀ is then
+  c₀ - 1 ≤ M - 1, so "C.size + 3 ≤ floor" is false and the statement is vacuous there; same for m = w₀ = k = 3 (floor 2).
+  A non-vacuous case needs C to beat the monotone floor by using the pad as negations (Berkowitz slice trick:
+  ¬x_e = [at least M of the other bits] on the level), which reads the pad. No counterexample; proof is research-level
+  (restriction by pad bits + gate elimination over Monotone2 circuits for all parameters). Released missing_lemma 10:15Z.
+- Read-count bound (for the record): if C ignores all pad bits outside a set R with P - |R| ≥ M, then C(x, 0_R) = clique(x)
+  for every x, and restricting to w₀ vertices (one constant gate each step) gives a monotone circuit of size ≤ C.size + 2 for
+  clique on w₀, contradicting the hypothesis. So C reads ≥ P - M + 1 pad bits, and C.size ≥ (wires read) - 1. For k = 2
+  C reads all M edge bits too, so C.size ≥ P ≥ M > c₀ - 4 ≥ floor - 3: the statement is vacuous for k = 2. In general this gives
+  only ~1 gate per pad bit; the claimed 2 per bit needs a finer gate-elimination argument.

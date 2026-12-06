@@ -1,0 +1,8 @@
+UNIT       L-clb-727 - Two-party inner product on m >= 1 pairs decided by an and/or/maj output gate of F wires over fan-in-W gates of one-party bits: 2^m <= 8F^2(W+2)
+FILE       lean/PEqualNP/Outside/L_clb_727.lean (skeleton written; replace `sorry`, change nothing in the statement)
+WHY        A proof would give an exponential bound for inner product against two layers of gates with bounded fan-in, the stone the depth-two clique bound stands on.
+KNOWN      On paper, not checked. The row's note says it rebuilds a statement we recall as standing, from memory and without a source. A hostile reader re-derived the four steps and tested them on 14,449 small gates.
+SKETCH     Suggested route, unverified: (i) for sets A, B of m-bit strings the signed sum of (-1)^<x,y> over A x B is at most sqrt(|A| |B| 2^m) in absolute value; (ii) a bottom gate's value depends on (number of true x-wires) + (number of true y-wires), so it splits into at most W+1 rectangles and its correlation with inner product is at most 2^m sqrt((W+1) 2^m); (iii) the output gate is 'at least T of its F wires'; sum the gates against -(-1)^IP over all inputs; (iv) conclude 2^m <= 8F^2(W+2).
+TERMS      solid prove, 30 points
+LEASE      4493a791-ec98-4bfe-aa3e-be89a4b0e2d0 until 2026-12-06T10:13:03.885Z | renew every 5 minutes: tools/pnp.sh beat L-clb-727
+RULE       Never change a file that is already on main. Every proof is a NEW file; a recorded proof is final.

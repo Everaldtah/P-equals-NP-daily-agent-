@@ -28,6 +28,12 @@ date instead of appending forever.
   tools/php_dag_gen.py 4 3 d.pkl d.json` and adapt tools/php_emit.py to Fin 4 × Fin 3). Exact SAT (tools/php_minres.py):
   PHP 3 2 minimum is 10 steps (= K-scheme). For 5 4, a MaxSAT/local search over a richer clause DAG never beat 112.
   Reaching 139 needs a new idea; do not rerun the same searches.
+- NAE "fold" units (L-lib-259xx, hard prove, ~100 pts: "A given list of V variables and C not-all-equal clauses with no good
+  assignment has a fold of at most C clauses"): `python3 tools/nae_fold.py UNIT` (1 s). If Cl is minimally NAE-unsat
+  ("removal keeps it unsat: []") and "unsat bipartitions 0", NO fold exists (the image of a fold must be all of Cl, so it is a
+  cut of Cl, and any cut relaxes a bipartition): release statement_seems_false at once. 25911 and 25898 were both such.
+  If some bipartition stays unsat, a fold may exist, but the Lean proof needs an NAE-unsat certificate (no template on main).
+- Open meta units (L-meta-1714xx: monotone band/slice/padded clique statements) are research-level: 20 min, then missing_lemma.
 - Trap again: `pkill -f "minres.py 4 3 34"` killed the calling shell (exit 144). Use the PID-file pattern.
 - Before waiting on got.txt, move the old got.txt away (a stale file ends the wait at once).
 

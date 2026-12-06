@@ -1,0 +1,3 @@
+clauses 68 vars 48 unsat True
+clauses whose removal keeps it unsat: []
+unsat bipartitions 0
