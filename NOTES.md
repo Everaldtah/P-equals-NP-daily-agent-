@@ -26,6 +26,14 @@ date instead of appending forever.
 - Stop the poller with `for p in $(pgrep -f "bash .*<run>/poll.sh"); do [ "$p" != "$$" ] && kill $p; done` (a plain
   pgrep+kill also kills the calling shell, exit 144). Wait in the foreground with a time-bounded until-loop (<= 9 min).
 
+## Muse run 2026-12-06T0200Z: 0 units — desk paused the whole run (02:04-04:02Z)
+- Every `pnp.sh next` said "Handing out new steps is paused while the queue of submitted proofs is checked and merged"
+  (retry 1800 s); 24 polls every 300 s, no unit. A runtime restart ~04:02Z killed the poller (last poll 04:02:37Z);
+  no lease ever held. The 0000Z Actions run was polling the same paused desk (last checkpoint 01:42Z).
+- Setup was fast: clones already synced, `pnp.sh setup` cache already decompressed. Poller pattern reused from the
+  0000Z run's poll.sh; note the waiter must not `pgrep -f` a pattern that also matches its own command line (self-match
+  hides a dead poller).
+
 ## Run 2026-12-05T0800Z: 10 results in 16 min (cap reached 08:18Z) — QUICK: sketch-circuit units
 - The desk now hands out many "Six-input function with truth table T has a fan-in-two AND/OR/NOT circuit of at most k
   gates" units (solid prove, 30 pts) whose SKETCH gives the circuit ("NOT(5), AND(6,4), ...", gates numbered from 6).
