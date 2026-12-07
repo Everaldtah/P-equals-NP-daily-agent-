@@ -1,0 +1,67 @@
+# SAT: read-once branching program with 3 roots (states T_k: b_k=c_k=d_k=0) over vars b,c,d x holes 1..3,
+# sinks = Pb,Pc,Pd + 9 hole axioms; N internal nodes (roots are nodes 0,1,2). usage: tbp.py N [solver]
+import sys, itertools, time
+from pysat.solvers import Solver
+N = int(sys.argv[1]); SOLV = sys.argv[2] if len(sys.argv) > 2 else 'cadical153'
+P = 3; H = 3; nv = 9; var = lambda i, k: i * H + k
+AX = []
+for i in range(P): AX.append([(var(i, k), 1) for k in range(H)])
+for k in range(H):
+    for i in range(P):
+        for j in range(i + 1, P): AX.append([(var(i, k), 0), (var(j, k), 0)])
+A = len(AX)
+def fals(p, a): return all(((p >> v) & 1) != s for v, s in AX[a])
+cnt = [0]
+def new():
+    cnt[0] += 1; return cnt[0]
+S = Solver(name=SOLV)
+add = S.add_clause
+def amo(xs):
+    for a, b in itertools.combinations(xs, 2): add([-a, -b])
+q = [[new() for j in range(nv)] for v in range(N)]
+T = lambda v: list(range(max(v + 1, 3), N)) + [N + a for a in range(A)]
+c = [[{t: new() for t in T(v)} for b in range(2)] for v in range(N)]
+anc = [[new() for j in range(nv)] for v in range(N)]
+for v in range(N):
+    add(q[v]); amo(q[v])
+    for b in range(2): add(list(c[v][b].values())); amo(list(c[v][b].values()))
+    for j in range(nv): add([-anc[v][j], -q[v][j]])
+    for t in T(v): add([-c[v][0][t], -c[v][1][t]])
+for k in range(3):
+    for i in range(P): add([anc[k][var(i, k)]])
+for u in range(N):
+    for t in T(u):
+        if t >= N: continue
+        for b in range(2):
+            for j in range(nv):
+                add([-c[u][b][t], -q[u][j], anc[t][j]]); add([-c[u][b][t], -anc[u][j], anc[t][j]])
+add([q[0][var(2, 1)]])  # symmetry: root T_1 queries d2
+for t in range(3, N): add([c[u][b][t] for u in range(t) for b in range(2) if t in c[u][b]])
+def addpt(p, root):
+    r = [new() for v in range(N)]; val = [new() for v in range(N)]
+    add([r[root]])
+    for v in range(N):
+        ones = [q[v][j] for j in range(nv) if (p >> j) & 1]; zeros = [q[v][j] for j in range(nv) if not (p >> j) & 1]
+        add([-val[v]] + ones)
+        for z in zeros: add([-val[v], -z])
+        for o in ones: add([val[v], -o])
+        for t in T(v):
+            for b in range(2):
+                lit = val[v] if b == 0 else -val[v]
+                if t < N: add([-r[v], lit, -c[v][b][t], r[t]])
+                elif not fals(p, t - N): add([-r[v], lit, -c[v][b][t]])
+npts = 0
+for k in range(3):
+    for p in range(1 << nv):
+        if all(not (p >> var(i, k)) & 1 for i in range(P)): addpt(p, k); npts += 1
+t0 = time.time(); ok = S.solve()
+print('N', N, 'pts', npts, 'SAT' if ok else 'UNSAT', f'{time.time()-t0:.0f}s', flush=True)
+if ok:
+    M = set(z for z in S.get_model() if z > 0)
+    nm = lambda v: 'bcd'[v // H] + str(v % H + 1)
+    sk = ['Pb', 'Pc', 'Pd'] + ['H%d%s%s' % (k + 1, 'bcd'[i], 'bcd'[j]) for k in range(H) for i in range(P) for j in range(i + 1, P)]
+    def tn(t): return 'n%d' % t if t < N else sk[t - N]
+    for v in range(N):
+        j = [j for j in range(nv) if q[v][j] in M][0]
+        ch = [[t for t in T(v) if c[v][b][t] in M][0] for b in range(2)]
+        print('n%d: %s? 0->%s 1->%s' % (v, nm(j), tn(ch[0]), tn(ch[1])))
