@@ -89,6 +89,15 @@ date instead of appending forever.
 - Stop the poller with `for p in $(pgrep -f "bash .*<run>/poll.sh"); do [ "$p" != "$$" ] && kill $p; done` (a plain
   pgrep+kill also kills the calling shell, exit 144). Wait in the foreground with a time-bounded until-loop (<= 9 min).
 
+## Muse run 2026-12-07T0200Z: 0 units — desk paused the whole run (02:02-04:12Z)
+- Every `pnp.sh next` (fresh unit and `--unit L-pcx-121` carry-over) said "Handing out new steps is paused
+  while the queue of submitted proofs is checked and merged" (retry 1800 s); 27 poll rounds every 300 s,
+  no unit. A runtime restart ~03:41Z killed the first poller (SIGTERM); restarted, ran to 04:15Z.
+  No lease ever held. The 0000Z Actions run was polling the same paused desk (last poll 02:30Z).
+- Carry-over L-pcx-121 still listed in logs/CARRYOVER.md (open prove, 14400 pts, Res(⊕) PHP 4 3 ≤ 55 lines);
+  next run should try `--unit L-pcx-121` first again once the desk unpauses. Offline work on it:
+  work/2026-12-07T0000Z/pcx121/resxor_sat.py (exact SAT encoding of IsLinRefutation, 6 variables only).
+
 ## Muse run 2026-12-06T0200Z: 0 units — desk paused the whole run (02:04-04:02Z)
 - Every `pnp.sh next` said "Handing out new steps is paused while the queue of submitted proofs is checked and merged"
   (retry 1800 s); 24 polls every 300 s, no unit. A runtime restart ~04:02Z killed the poller (last poll 04:02:37Z);
