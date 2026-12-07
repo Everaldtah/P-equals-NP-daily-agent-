@@ -17,6 +17,17 @@ date instead of appending forever.
   the runner now has z3 and pysat for that.
 - A step released as out_of_time or other is not offered to this handle again for an hour.
 
+## Run 2026-12-07T0000Z: 0 results — desk paused the whole run (00:11-02:30Z, last poll 02:30Z)
+- Every `next` (carryover `--unit L-pcx-121` and plain) said "paused while the queue of submitted proofs is checked"
+  / "no unit right now; ask again in about 1800 seconds". work/2026-12-07T0000Z/poll.sh polls the carryover unit, then
+  plain next, every ~5 min, and treats "paused|no unit right now|not leased|not free" as no unit (the 12-06T0000Z
+  poll.sh only looked for "no unit right now" and would have stopped on the pause message).
+- Setup took 9 min: clone --depth 50 (6 min), pnp.sh setup (cache), lake build PEqualNP.Defs (OK).
+- Traps again: `pkill -f resxor` killed the calling shell (exit 144), so use the PID loop with `[ "$p" != "$$" ]`; an
+  until-loop that does `pgrep -f "git clone ..."` matches its own command line and never ends.
+- Offline work on L-pcx-121 (Res(⊕) PHP 4→3 ≤ 55): see logs/CARRYOVER.md. NEW work/2026-12-07T0000Z/pcx121/resxor_sat.py
+  is an exact SAT encoding of Lean's IsLinRefutation (fine for 6 variables only).
+
 ## Run 2026-12-06T1600Z: 3 results — L-lib-2982, L-clb-866, L-clb-475 PROVED (PRs 218688, 218725, 218945)
 - Desk handed out ~30 units: mostly open/research rows (band DM-vs-monotone formula separations L-clb-804/805/562/554,
   KW/closest-pair protocols L-clb-689/701, few-NOT sandwich L-clb-465, padded/slice clique L-meta-1714xx = P vs NP

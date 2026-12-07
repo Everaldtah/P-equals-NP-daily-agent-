@@ -427,3 +427,4 @@
 - 2026-12-06 L-clb-611 | released missing_lemma (superpolynomial band formula lower bound)
 - 2026-12-06 L-clb-553 | released missing_lemma (likely true via Beimel-Weinreb; formalization too long)
 - 2026-12-06 L-pcx-121 | released out_of_time at the pause (in CARRYOVER: parity-DT/DAG search for a ≤55-line Res(⊕) refutation)
+- 2026-12-07 L-pcx-121 | not leased (desk paused 00:11-02:30Z); offline: PHP 3→2 Res(⊕) ≥ 18 lines (SAT), 18 unfinished

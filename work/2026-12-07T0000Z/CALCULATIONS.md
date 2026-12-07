@@ -19,3 +19,10 @@ Hand facts:
 Exact SAT (work/2026-12-07T0000Z/pcx121/resxor_sat.py n m N: lines = axioms in order, then res (syntactic, pivot any
 linear form over all 2^6−1 forms) or semantic weakening; last line empty; pysat cadical153):
 - PHP 3→2, N = 19: SAT in ~5 min (a plain resolution proof, see sat32_19.log).  N = 17: UNSAT (~28 min).
+- PHP 3→2, N = 18: UNFINISHED. cadical153 ran 00:22-02:24Z (2 h 2 min), glucose4 01:26-02:24Z (58 min); both killed
+  at the pause with no answer. So the Res(⊕) minimum for PHP 3→2 is 18 or 19 lines (plain resolution: 19).
+- No 4→3 search was run: a direct encoding (4096 points x 55 lines x 8190 equations) is far too large.
+
+## Desk state at the end
+- Every poll 00:12-02:30Z (`next --unit L-pcx-121` and plain `next`, ~5 min apart, then manual polls at 02:24Z and
+  02:30Z) said paused / "no unit right now; ask again in about 1800 seconds". No lease was held during the run. 0 results.

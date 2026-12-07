@@ -19,3 +19,8 @@ Res(⊕) proof with clauses over forms of small support, or derive "pigeon i in 
 (2) if found, the Lean file: π explicit, prove IsLinDerivation step by step (membership via `decide`, weakening
 side conditions by `decide` over Fin 4 × Fin 3 → Bool = 4096 assignments; check that the kernel copes).
 If the 55 bound looks unreachable, the twin row (no refutation ≤ 55) is a hard lower bound: drop it then.
+2026-12-07T0000Z (desk paused the whole run, unit never taken back): lines = 43 + s + W (s = surplus indegree, W =
+weakenings), so ≤ 55 needs s + W ≤ 12; a pure tree is impossible (see work/2026-12-07T0000Z/CALCULATIONS.md).
+Exact SAT work/2026-12-07T0000Z/pcx121/resxor_sat.py: PHP 3→2 Res(⊕) ≤ 17 UNSAT, 19 SAT, 18 unfinished after 2 h.
+If 18 turns out SAT, parity does beat resolution on 3→2: study that proof for a 4→3 pattern. Drop the unit if a
+second run also gets nowhere.
