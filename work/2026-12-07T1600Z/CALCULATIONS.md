@@ -30,3 +30,7 @@
    ⇒ PHP 3→2: Res(⊕) minimum = resolution minimum = 19 lines. The 18-line searches of earlier runs can stop.
 5. Same count for PHP 4→3: lines = 43 + s + w (A = 22), so ≤ 55 needs s + w ≤ 12, and a parity pivot needs both
    parents to descend from weakenings (two weakenings, or one shared weakening = surplus).
+- NEW tools/php_tpart_dag.py K: exact SAT, rotation-symmetric GENERAL-DAG (not necessarily regular) plain-resolution
+  T-part: 12 axioms over pigeons b,c,d, 3K resolution lines in K orbits of the hole rotation, some line ⊆ T_1.
+  K = 8 (24 lines): SAT in 0.6 s (log pcx121/dag_8.log, a 24-line T-part found). K = 7 (21 lines): UNSAT in 4 min 4 s
+  (742 vars, 11825 clauses, cadical153; pcx121/dag_7.log). So no orbit-only symmetric T-part reaches 21.

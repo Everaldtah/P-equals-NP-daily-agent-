@@ -1,0 +1,38 @@
+K 8 lines 24 vars 872 clauses 14978
+SAT
+0 ax b1 v b2 v b3
+1 ax c1 v c2 v c3
+2 ax d1 v d2 v d3
+3 ax ~b1 v ~c1
+4 ax ~b1 v ~d1
+5 ax ~c1 v ~d1
+6 ax ~b2 v ~c2
+7 ax ~b2 v ~d2
+8 ax ~c2 v ~d2
+9 ax ~b3 v ~c3
+10 ax ~b3 v ~d3
+11 ax ~c3 v ~d3
+12 res 0 6 on b2 b1 v b3 v ~c2
+13 rot of 12 b1 v b2 v ~c3
+14 rot of 13 b2 v b3 v ~c1
+15 res 2 10 on d3 ~b3 v d1 v d2
+16 rot of 15 ~b1 v d2 v d3
+17 rot of 16 ~b2 v d1 v d3
+18 res 15 5 on d1 ~b3 v ~c1 v d2
+19 rot of 18 ~b1 v ~c2 v d3
+20 rot of 19 ~b2 v ~c3 v d1
+21 res 12 19 on b1 b3 v ~c2 v d3
+22 rot of 21 b1 v ~c3 v d1
+23 rot of 22 b2 v ~c1 v d2
+24 res 1 22 on c3 b1 v c1 v c2 v d1
+25 rot of 24 b2 v c2 v c3 v d2
+26 rot of 25 b3 v c1 v c3 v d3
+27 res 14 17 on b2 b3 v ~c1 v d1 v d3
+28 rot of 27 b1 v ~c2 v d1 v d2
+29 rot of 28 b2 v ~c3 v d2 v d3
+30 res 29 11 on d3 b2 v ~c3 v d2
+31 rot of 30 b3 v ~c1 v d3
+32 rot of 31 b1 v ~c2 v d1
+33 res 24 32 on c2 b1 v c1 v d1
+34 rot of 33 b2 v c2 v d2
+35 rot of 34 b3 v c3 v d3
