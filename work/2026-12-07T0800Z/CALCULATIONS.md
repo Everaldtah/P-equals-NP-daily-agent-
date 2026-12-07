@@ -38,3 +38,15 @@ Structure of merged L_pcx_141 (58 lines, plain resolution, no weakening; parsed 
   K-states of 2 nodes). `python3 tsym.py 21` (7 orbits): unanswered in 10 min (timeout 600); restarted 08:58Z in the
   background (tsym_21.log).
 - 08:59Z killed robp.py 4 3 36 (41 CPU-min, no answer) and tbp.py 24 (16 CPU-min, no answer).
+- `python3 tsym.py 21` (cadical153): **UNSAT in 322 s**. So no hole-rotation-invariant regular (read-once) T-part with
+  21 nodes; with the 12-node a-part, a rotation-invariant regular resolution proof of PHP 4→3 in this layout has ≥ 58 lines.
+  (Root query d2 is WLOG: pigeon permutations commute with the rotation; the 2↔3 reflection normalises it.)
+- tlin.py N = tsym.py with linear-form queries (pool: 9 singletons, 9 row pairs, 9 column pairs, 3 row triples, 3 column
+  triples) and only point-wise correctness: N = 21 SAT in 25 s, but the program merges T_1∧d3=1 with T_2∧d1=0 (node n5)
+  and then reaches Pd on d1+d3=0, where d2 is free on the T_1 side: NOT a Res(⊕) proof. Point-wise correctness is too weak.
+  Correct condition (every Res(⊕) DAG gives it): falsifying subspaces S_v with S_v ∩ {f_v = b} ⊆ S_child; the least
+  choice is S_child = aff(∪ over parents of S_p ∩ {f_p = b}); sinks need S ⊆ the axiom's falsifying cube.
+- tlin2.py N = tlin.py with points shared across roots (512 points × nodes) and lazy affine-closure clauses
+  (∧ r[w][u] over a small generating set W → r[x][u], for every node u) until the least labels pass: a lower-bound model
+  for the number of resolution lines in a rotation-invariant Res(⊕) T-part (weakening lines not counted).
+  Started for N = 21 at 09:18Z (iteration 1: 47 s, 924 closure points added).
