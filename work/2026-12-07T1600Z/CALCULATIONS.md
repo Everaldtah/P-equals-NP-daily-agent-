@@ -34,3 +34,10 @@
   T-part: 12 axioms over pigeons b,c,d, 3K resolution lines in K orbits of the hole rotation, some line ⊆ T_1.
   K = 8 (24 lines): SAT in 0.6 s (log pcx121/dag_8.log, a 24-line T-part found). K = 7 (21 lines): UNSAT in 4 min 4 s
   (742 vars, 11825 clauses, cadical153; pcx121/dag_7.log). So no orbit-only symmetric T-part reaches 21.
+- tools/php_tpart_dag.py K cadical153 fixed:21 (K slots, each an orbit of 3 lines or one rotation-invariant line, total
+  ≤ 21 lines): K = 9 (≥ 3 fixed: 6 orbits + 3 fixed) UNSAT ~1 min; K = 11 (5+6) UNSAT ~1 min; K = 13 (4+9) UNSAT 2.4 s;
+  K = 15, 17, 19, 21 UNSAT < 1 s each (logs pcx121/dagf_K.log). With K = 7 (orbit-only) UNSAT above:
+  ⇒ NO rotation-symmetric plain-resolution T-part (general DAG, any mix of orbits and invariant lines) has ≤ 21 lines.
+  (Non-symmetric `php_tpart_dag.py 24 cadical153 nosym` did not even find the known 24-line one in 300 s.)
+- NEW tools/php_full_sym.py n K T B: whole PHP n→3 plain-resolution refutation = K symmetric slots + free tail of
+  T lines, ≤ B derived lines. Sanity run `php_full_sym.py 4 11 3 36` (should be SAT: 58-line layout) started 16:39Z.

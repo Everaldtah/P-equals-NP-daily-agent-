@@ -1,4 +1,6 @@
 # Exact SAT: rotation-symmetric general-DAG resolution T-part for PHP 4->3.
+# env UNIT=1: instead use all 22 axioms of PHP 4->3 (pigeons a,b,c,d) and require a line within {~a1}
+# (then P_a with ~a1, ~a2, ~a3 ends the refutation in 3 more lines).
 # From the 12 axioms over pigeons b,c,d (P_b, P_c, P_d, 9 hole clauses), derive with N = 3*K resolution lines
 # (K orbits under the hole rotation k -> k+1) a line whose literals lie within T_1 = b1 v c1 v d1 (then its
 # rotations give T_2, T_3).  Lines need not be regular; weakening is not used (a subclause is allowed as output).
@@ -6,7 +8,8 @@
 # rotation-invariant line (1 line), total lines <= B)
 # python3 php_tpart_dag.py K [solver] [nosym]   (nosym: K = number of lines, no rotation symmetry; needs
 # lines within T_1, T_2 and T_3)
-import sys, itertools
+import sys, itertools, os
+UNIT = os.environ.get('UNIT') == '1'
 from pysat.formula import IDPool
 from pysat.solvers import Solver
 from pysat.card import CardEnc
@@ -14,7 +17,7 @@ K = int(sys.argv[1]); SOLV = sys.argv[2] if len(sys.argv) > 2 else 'cadical153'
 NOSYM = len(sys.argv) > 3 and sys.argv[3] == 'nosym'
 G = 1 if NOSYM else 3  # lines per orbit
 FIXB = int(sys.argv[3].split(':')[1]) if len(sys.argv) > 3 and sys.argv[3].startswith('fixed') else None
-P, H = 3, 3; NV = 9
+P, H = (4, 3) if UNIT else (3, 3); NV = 3 * P
 var = lambda p, k: 3 * p + k
 sig = lambda v: 3 * (v // 3) + (v % 3 + 1) % 3
 LITS = [(v, s) for v in range(NV) for s in (0, 1)]  # s=1 positive
@@ -61,7 +64,7 @@ for o in range(K):
     # no tautologies (never useful)
     for v in range(NV): cl.append([-pool.id(('x', o, (v, 0))), -pool.id(('x', o, (v, 1)))])
 for k in (range(3) if NOSYM else range(1)):
-    T1 = {(var(p, k), 1) for p in range(P)}
+    T1 = {(var(0, 0), 0)} if UNIT else {(var(p, k), 1) for p in range(P)}
     outs = []
     for o in range(K):
         u = pool.id(('out', o, k)); outs.append(u)
@@ -83,7 +86,7 @@ S = Solver(name=SOLV, bootstrap_with=cl)
 r = S.solve(); print('SAT' if r else 'UNSAT', flush=True)
 if r:
     m = set(x for x in S.get_model() if x > 0)
-    name = lambda l: ('' if l[1] else '~') + 'bcd'[l[0] // 3] + str(l[0] % 3 + 1)
+    name = lambda l: ('' if l[1] else '~') + ('abcd' if UNIT else 'bcd')[l[0] // 3] + str(l[0] % 3 + 1)
     def line(i):
         if i < A: return sorted(AX[i])
         return sorted(l for l in LITS if (lambda x: x is True or (x is not False and x in m))(X(i, l)))
