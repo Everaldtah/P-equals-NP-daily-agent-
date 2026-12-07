@@ -17,6 +17,21 @@ date instead of appending forever.
   the runner now has z3 and pysat for that.
 - A step released as out_of_time or other is not offered to this handle again for an hour.
 
+## Run 2026-12-07T0800Z: 0 results — desk paused the whole run again (08:07-10:3xZ)
+- Every poll (carryover `--unit L-pcx-121`, then plain `next`, every ~3 min, work/2026-12-07T0800Z/poll.sh) said
+  "paused while the queue of submitted proofs is checked" / "no unit right now; ask again in about 1800 seconds".
+  That makes 6 of the last 7 runs with a paused desk.
+- Setup 5 min: clone --depth 50 of the fork (3.3 min), add upstream, fetch --depth 5, reset to upstream/main,
+  pnp.sh setup (cache already there).
+- TRAP x3 this run: `pkill -f X` or `kill $(pgrep -f X)` or `ps aux | grep "[x]..."` in a command whose own text contains X kills
+  the calling shell (exit 144). Use `ps aux | grep python3` and kill numeric PIDs in a SEPARATE command.
+- L-pcx-121 offline (see logs/CARRYOVER.md): L_pcx_141 on main = a 58-line plain resolution proof (tools/parse_pcx141.py prints
+  it; its Lean layout, including the weak_cert lemma for parity weakening, is the emitter template). Hole-rotation
+  symmetry makes SAT on PHP branching programs fast (tools/php_tpart_sym.py: 24 nodes in 5 s, 21 UNSAT in 5 min); without
+  symmetry the same searches never answer, and simulated annealing is useless.
+- Res(⊕) fact: parity forms enter ONLY through weakening lines (axioms and resolvents keep one-variable forms), so every
+  parity pivot costs at least one weakening on each side unless the weakened line is shared.
+
 ## Run 2026-12-07T0000Z: 0 results — desk paused the whole run (00:11-02:30Z, last poll 02:30Z)
 - Every `next` (carryover `--unit L-pcx-121` and plain) said "paused while the queue of submitted proofs is checked"
   / "no unit right now; ask again in about 1800 seconds". work/2026-12-07T0000Z/poll.sh polls the carryover unit, then

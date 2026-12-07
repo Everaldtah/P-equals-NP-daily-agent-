@@ -24,3 +24,11 @@ weakenings), so ≤ 55 needs s + W ≤ 12; a pure tree is impossible (see work/2
 Exact SAT work/2026-12-07T0000Z/pcx121/resxor_sat.py: PHP 3→2 Res(⊕) ≤ 17 UNSAT, 19 SAT, 18 unfinished after 2 h.
 If 18 turns out SAT, parity does beat resolution on 3→2: study that proof for a 4→3 pattern. Drop the unit if a
 second run also gets nowhere.
+2026-12-07T0800Z (desk paused again, never taken back): merged L_pcx_141 is a 58-line plain resolution proof = a-part
+(12 steps, tight) + T-part (24 steps deriving T_k = b_k ∨ c_k ∨ d_k). ≤ 55 in that layout ⇔ T-part ≤ 21 lines.
+Rotation-invariant regular T-part with 21 nodes: UNSAT (tools/php_tpart_sym.py 21, 322 s). Exact parity model
+tools/php_tpart_lin.py N (affine-subspace labels, CEGAR closure; weakening lines NOT counted, so a 21-node answer
+using parity would still cost ≥ 24) unfinished at N = 21 (5+ iterations, ~1 h) and N = 18 at 10:3xZ. PHP 3→2 Res(⊕) = 19.
+Next run: if the desk is paused again, run `python3 tools/php_tpart_lin.py 18` (exact lower-bound question for the
+parity T-part, needs > 1 h) and the non-symmetric `work/2026-12-07T0800Z/pcx121/tbp.py 21` (regular T-part, no
+symmetry). If both give nothing, DROP the unit: three runs have found no idea that beats 58.
