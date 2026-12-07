@@ -35,6 +35,7 @@ for u in range(N):
         for b in range(2):
             for j in range(nv):
                 add([-c[u][b][t], -q[u][j], anc[t][j]]); add([-c[u][b][t], -anc[u][j], anc[t][j]])
+add([q[0][var(2, 1)]])  # symmetry: root T_1 queries d2
 for t in range(3, N): add([c[u][b][t] for u in range(t) for b in range(2) if t in c[u][b]])
 def addpt(p, root):
     r = [new() for v in range(N)]; val = [new() for v in range(N)]
