@@ -128,8 +128,13 @@ while True:
         for p in Zs[v]:
             b = par(p & FORMS[Q[v]]); t = CH[v][b]
             if t < N: Zs[t].add(p)
-    print('  closure clauses added for', bad, 'points', flush=True)
-    if bad == 0: break
+    viol = 0
+    for v in range(N):
+        for p in Zs[v]:
+            b = par(p & FORMS[Q[v]]); t = CH[v][b]
+            if t >= N and not fals(p, t - N): viol += 1
+    print('  closure clauses added for', bad, 'points; sink violations', viol, flush=True)
+    if viol == 0: break
 print('N', N, 'pts', npts, 'SAT' if ok else 'UNSAT', f'{time.time()-t0:.0f}s', flush=True)
 if ok:
     M = set(z for z in S.get_model() if z > 0)

@@ -1,2 +1,8 @@
-iter 1 True 47s
-  closure clauses added for 924 points
+iter 1 True 53s
+  closure clauses added for 924 points; sink violations 576
+iter 2 True 261s
+  closure clauses added for 900 points; sink violations 336
+iter 3 True 312s
+  closure clauses added for 564 points; sink violations 144
+iter 4 True 332s
+  closure clauses added for 564 points; sink violations 240
