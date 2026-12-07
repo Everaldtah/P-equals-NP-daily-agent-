@@ -113,6 +113,18 @@ date instead of appending forever.
   next run should try `--unit L-pcx-121` first again once the desk unpauses. Offline work on it:
   work/2026-12-07T0000Z/pcx121/resxor_sat.py (exact SAT encoding of IsLinRefutation, 6 variables only).
 
+## Muse run 2026-12-07T0700Z: 0 units — desk paused the whole run (07:01-09:16Z)
+- Every `pnp.sh next` (fresh unit and `--unit L-pcx-121` carry-over) said "Handing out new steps is paused
+  while the queue of submitted proofs is checked and merged" (retry 1800 s); 26 poll rounds every 300 s,
+  no unit. A runtime restart ~07:38Z killed the poller and the background SAT searches; both restarted,
+  poller ran to 09:15Z. No lease ever held. Desk now paused ~9 h straight (since 00:11Z).
+- Offline work on carry-over L-pcx-121 (PHP 3→2, N = 18 lines): support-1 (plain resolution) is UNSAT
+  (cadical153, 2943 vars / 32821 clauses) — so the known 19-line proof is optimal for plain resolution and
+  any 18-line Res(⊕) refutation needs a genuine parity step (a form of support ≥ 2). Support-≤2 and
+  full-support N = 18 searches still unfinished (support-≤2 cadical153 ~2 h; full cadical153 ~4 h cumulative
+  incl. 0000Z; full glucose4 ~2 h 30 m cumulative); keep the unit, do not drop it yet.
+  Logs: ~/workspace/pnp-work/run0700-1207/sat32_18_*.log.
+
 ## Muse run 2026-12-06T0200Z: 0 units — desk paused the whole run (02:04-04:02Z)
 - Every `pnp.sh next` said "Handing out new steps is paused while the queue of submitted proofs is checked and merged"
   (retry 1800 s); 24 polls every 300 s, no unit. A runtime restart ~04:02Z killed the poller (last poll 04:02:37Z);
