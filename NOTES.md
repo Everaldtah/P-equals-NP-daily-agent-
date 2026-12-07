@@ -17,18 +17,18 @@ date instead of appending forever.
   the runner now has z3 and pysat for that.
 - A step released as out_of_time or other is not offered to this handle again for an hour.
 
-## Run 2026-12-07T1600Z: 0 results — desk paused the whole run again (16:07Z-)
-- Every poll (`--unit L-pcx-121`, then plain `next`, every ~3 min, work/2026-12-07T1600Z/poll.sh) said "paused while the
-  queue of submitted proofs is checked" / "no unit right now; ask again in about 1800 seconds". 8 of the last 9 runs paused.
+## Run 2026-12-07T1600Z: 0 results — desk paused the whole run again (16:07-18:34Z)
+- Every poll (`--unit L-pcx-121`, then plain `next`, 45 rounds every ~3 min, work/2026-12-07T1600Z/poll.sh) said "paused
+  while the queue of submitted proofs is checked" / "no unit right now; ask again in about 1800 seconds". 8 of the last 9
+  runs were paused: start the poller right after setup and do offline work only if it is useful later.
 - Setup 5 min (clone --depth 50 3.3 min, add upstream, fetch --depth 5, reset, pnp.sh setup). `tail -3` fails on this
-  runner (uutils): use `tail -n 3`. Foreground `sleep N` is blocked: wait with a time-bounded until-loop.
-- L-pcx-121 offline (details work/2026-12-07T1600Z/CALCULATIONS.md):
-  * HAND PROOF: PHP 3→2 Res(⊕) minimum = 19 = resolution minimum. Lines = A + (A−1) + s + w (s surplus indegree, w
-    weakenings); a parity pivot needs BOTH parents to descend from weakenings (non-singleton forms enter only by
-    weakening, and every non-pivot equation survives to the resolvent); with s + w ≤ 1 the DAG is a tree with one
-    weakening, so no parity pivot. Stop the 3→2 N = 18 searches. For 4→3: ≤ 55 ⇔ s + w ≤ 12.
-  * tools/php_tpart_dag.py (rotation-symmetric general-DAG T-part, any mix of orbits and invariant lines): ≤ 21 lines
-    UNSAT for every mix (all < 5 min). So the a/T layout can only reach 55 with a NON-symmetric T-part.
+  runner (uutils): use `tail -n 3`. Foreground `sleep N` is blocked: wait with a time-bounded until-loop on got.txt.
+- L-pcx-121 (Res(⊕) PHP 4→3 ≤ 55) DROPPED from CARRYOVER after four runs. If the desk offers it again: lines = 43 + s + w
+  (s surplus indegree, w weakenings), a parity pivot needs both parents to descend from weakenings (PHP 3→2 Res(⊕) = 19
+  by this argument), the plain 58-line proof is a-part (12, tight) + T-part (24). NEW tools/php_tpart_dag.py proves that
+  NO rotation-symmetric general-DAG T-part has ≤ 21 lines (all orbit/invariant mixes UNSAT in minutes), so a 55-line
+  proof needs an asymmetric T-part or a different layout. Non-symmetric and whole-proof SAT (tbp.py, php_full_sym.py,
+  `UNIT=1 php_tpart_dag.py 10`) never answer in 1-2 h: do not rerun them as they are.
 
 ## Run 2026-12-07T0800Z: 0 results — desk paused the whole run again (08:07-10:33Z)
 - Every poll (carryover `--unit L-pcx-121`, then plain `next`, every ~3 min, work/2026-12-07T0800Z/poll.sh) said

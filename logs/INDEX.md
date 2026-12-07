@@ -429,3 +429,4 @@
 - 2026-12-06 L-pcx-121 | released out_of_time at the pause (in CARRYOVER: parity-DT/DAG search for a ≤55-line Res(⊕) refutation)
 - 2026-12-07 L-pcx-121 | not leased (desk paused 00:11-02:30Z); offline: PHP 3→2 Res(⊕) ≥ 18 lines (SAT), 18 unfinished
 - 2026-12-07 L-pcx-121 | not leased (desk paused 08:07-10:28Z); offline: PHP 3→2 Res(⊕) = 19; rotation-invariant regular T-part ≤ 21 UNSAT
+- 2026-12-07 L-pcx-121 | not leased (desk paused 16:07-18:34Z); offline: symmetric general-DAG T-part ≤ 21 UNSAT (tools/php_tpart_dag.py); dropped from CARRYOVER

@@ -49,3 +49,12 @@
 - 17:28Z killed `php_tpart_lin.py 18` after 80 CPU-min with no output (unfinished, as in earlier runs).
 - php_tpart_dag.py env USEFUL=1 adds "every non-final orbit and every axiom orbit is a parent of some later line":
   T-part K = 8 SAT 1.2 s, K = 7 UNSAT 53 s (agrees). `UNIT=1 USEFUL=1 php_tpart_dag.py 10` started 17:28Z (unitU_10.log).
+- 18:26Z all searches stopped, all UNFINISHED: `tbp.py 21` (non-symmetric regular T-part, 136 CPU-min, no output),
+  `php_full_sym.py 4 10 3 33` (95 CPU-min), `UNIT=1 php_tpart_dag.py 10` (77 CPU-min), `UNIT=1 USEFUL=1 php_tpart_dag.py 10`
+  (57 CPU-min). No answer either way for a symmetric 30-line derivation of ¬a1.
+
+## Desk summary
+- 16:07Z-18:25Z: 45 poll rounds (poll.log), every answer "paused while the queue of submitted proofs is checked and merged" or
+  "no unit right now; ask again in about 1800 seconds". No lease held, nothing submitted or released. 0 results.
+- 18:26Z final `pnp.sh next`: still paused.
+- 18:26-18:34Z four more `pnp.sh next` polls (18:26:46, 18:29:21, 18:31:52, 18:34:23): still paused / no unit. Pause point reached holding no unit.
