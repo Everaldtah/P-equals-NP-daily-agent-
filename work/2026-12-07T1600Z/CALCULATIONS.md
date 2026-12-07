@@ -41,3 +41,8 @@
   (Non-symmetric `php_tpart_dag.py 24 cadical153 nosym` did not even find the known 24-line one in 300 s.)
 - NEW tools/php_full_sym.py n K T B: whole PHP n→3 plain-resolution refutation = K symmetric slots + free tail of
   T lines, ≤ B derived lines. Sanity run `php_full_sym.py 4 11 3 36` (should be SAT: 58-line layout) started 16:39Z.
+- `php_full_sym.py 4 11 3 36` (sanity, known SAT): no answer in 15 min (timeout 900) — too slow. `php_full_sym.py 4 10 3 33`
+  (the ≤ 55 question for symmetric body + 3-line tail) started 16:49Z.
+- tools/php_tpart_dag.py with env UNIT=1: all 22 axioms, symmetric slots, target a line ⊆ {¬a1} (then P_a + ¬a1,¬a2,¬a3
+  = 3 tail lines). `UNIT=1 php_tpart_dag.py 11` (33 lines, known SAT via the 58-line proof): no answer in 500 s.
+  `UNIT=1 php_tpart_dag.py 10` (30 lines: would give 22 + 30 + 3 = 55) started 17:07Z.
