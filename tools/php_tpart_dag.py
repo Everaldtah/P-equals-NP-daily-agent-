@@ -80,6 +80,18 @@ if FIXB is not None:
         enc = CardEnc.atleast(lits=fx, bound=need, top_id=pool.top); cl.extend(enc.clauses)
         pool.occupy(pool.top + 1, enc.nv)
     print('fixed slots needed', need, flush=True)
+if os.environ.get('USEFUL') == '1' and not NOSYM and FIXB is None:
+    # every orbit except the last is a parent of a later orbit rep; every axiom orbit is used
+    def orb_members(i):
+        if i < A: return [j for j in range(A) if AX[j] in (AX[i], frozenset(map(sigl, AX[i])), frozenset(map(lambda l: sigl(sigl(l)), AX[i])))]
+        o = (i - A) // 3; return [A + 3 * o + r for r in range(3)]
+    groups = [orb_members(i) for i in range(A)] + [orb_members(A + 3 * o) for o in range(K - 1)]
+    seen = set()
+    for g in groups:
+        if tuple(g) in seen: continue
+        seen.add(tuple(g))
+        uses = [pool.id((p, o2, j)) for o2 in range(K) for j in g if j < A + 3 * o2 for p in ('p1', 'p2')]
+        cl.append(uses)
 if not NOSYM: cl.append([pool.id(('out', K - 1, 0))])  # symmetry breaking: the output is the last orbit
 print('K', K, 'lines', N, 'vars', pool.top, 'clauses', len(cl), flush=True)
 S = Solver(name=SOLV, bootstrap_with=cl)

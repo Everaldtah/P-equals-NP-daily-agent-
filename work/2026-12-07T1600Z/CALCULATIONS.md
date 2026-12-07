@@ -46,3 +46,6 @@
 - tools/php_tpart_dag.py with env UNIT=1: all 22 axioms, symmetric slots, target a line ⊆ {¬a1} (then P_a + ¬a1,¬a2,¬a3
   = 3 tail lines). `UNIT=1 php_tpart_dag.py 11` (33 lines, known SAT via the 58-line proof): no answer in 500 s.
   `UNIT=1 php_tpart_dag.py 10` (30 lines: would give 22 + 30 + 3 = 55) started 17:07Z.
+- 17:28Z killed `php_tpart_lin.py 18` after 80 CPU-min with no output (unfinished, as in earlier runs).
+- php_tpart_dag.py env USEFUL=1 adds "every non-final orbit and every axiom orbit is a parent of some later line":
+  T-part K = 8 SAT 1.2 s, K = 7 UNSAT 53 s (agrees). `UNIT=1 USEFUL=1 php_tpart_dag.py 10` started 17:28Z (unitU_10.log).
