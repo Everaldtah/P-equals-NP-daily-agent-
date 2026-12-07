@@ -17,7 +17,7 @@ date instead of appending forever.
   the runner now has z3 and pysat for that.
 - A step released as out_of_time or other is not offered to this handle again for an hour.
 
-## Run 2026-12-07T0800Z: 0 results — desk paused the whole run again (08:07-10:3xZ)
+## Run 2026-12-07T0800Z: 0 results — desk paused the whole run again (08:07-10:33Z)
 - Every poll (carryover `--unit L-pcx-121`, then plain `next`, every ~3 min, work/2026-12-07T0800Z/poll.sh) said
   "paused while the queue of submitted proofs is checked" / "no unit right now; ask again in about 1800 seconds".
   That makes 6 of the last 7 runs with a paused desk.

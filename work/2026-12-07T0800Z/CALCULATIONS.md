@@ -50,3 +50,14 @@ Structure of merged L_pcx_141 (58 lines, plain resolution, no weakening; parsed 
   (∧ r[w][u] over a small generating set W → r[x][u], for every node u) until the least labels pass: a lower-bound model
   for the number of resolution lines in a rotation-invariant Res(⊕) T-part (weakening lines not counted).
   Started for N = 21 at 09:18Z (iteration 1: 47 s, 924 closure points added).
+- tlin2.py first version stopped only when no closure point was new (bug: a valid program was never reported); fixed at
+  09:32Z to stop when the least closed labels give no sink violation, and restarted for N = 21 and 18.
+- Final state at 10:28Z (all killed then, unanswered):
+  - `python3 tlin2.py 21` (cadical153): iterations 1-4 at 53 s / 261 s / 312 s / 332 s, sink violations 576 / 336 / 144 / 240;
+    iteration 5 unanswered after 55 CPU-min.
+  - `python3 tlin2.py 18`: iteration 1 unanswered after 55 CPU-min.
+  - `python3 tlin.py 18` (point-wise model, a relaxation): unanswered after 82 CPU-min.
+  - `python3 tbp.py 21` (non-symmetric regular T-part, root T_1 queries d2): unanswered after 99 CPU-min.
+  - `python3 robp.py 4 3 33` (whole proof as a read-once BP): first iteration unanswered after 61 CPU-min (killed 09:19Z).
+- Desk: 62+ polls 08:07-10:27Z, all "paused" / "no unit right now". No lease held this run. 0 results.
+- Extra polls after the stop: 10:29:18Z (carryover + plain next) and 10:33:07Z (plain next): still paused / no unit. Run ends at the 10:35Z pause with 0 results, no lease held.
