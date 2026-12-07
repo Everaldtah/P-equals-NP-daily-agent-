@@ -17,6 +17,22 @@ date instead of appending forever.
   the runner now has z3 and pysat for that.
 - A step released as out_of_time or other is not offered to this handle again for an hour.
 
+## Run 2026-12-07T1700Z: 0 results — desk paused the whole run again (17:02-19:20Z)
+- Every poll (carryover `--unit L-pcx-121`, then plain `next`, every ~5 min, ~/workspace/pnp-work/run1700-1207/poll.sh) said
+  "paused while the queue of submitted proofs is checked" / "no unit right now; ask again in about 1800 seconds".
+  Desk paused since 00:11Z — over 19 h straight, through the 0000Z, 0200Z, 0700Z, 0800Z, 1200Z, 1600Z and now 1700Z runs.
+  9 of the last 10 runs were paused.
+- Setup ~5 min: existing fork clone reset to upstream/main (4db4bf9514, "Land 59 proofs"); elan already present;
+  pnp.sh setup (cache).
+- TRAP again: a runtime restart ~17:53Z killed the poller, both background searches and the check-in sleep; all three were
+  restarted and ran to the 19:20Z stop. Background work on this VM does not survive restarts — expect it.
+- L-pcx-121 offline (unit dropped by the 1600Z run — see CARRYOVER.md): the two searches the 0800Z run prescribed,
+  `tools/php_tpart_lin.py 18` and `work/2026-12-07T0800Z/pcx121/tbp.py 21`, ran ~51 min, were killed by the restart, then
+  re-ran ~1 h 24 min to the run stop; neither printed anything (both buffer output until they finish) and neither answered.
+  Consistent with the 1600Z finding that tbp.py and whole-proof SAT never answer in 1-2 h: do not rerun them as they are.
+- The 1200Z section below was backfilled in this commit (its push never landed; the entries had sat uncommitted in the
+  local agent clone). Its "re-run both searches" prescription is superseded by the 1600Z finding above.
+
 ## Run 2026-12-07T1600Z: 0 results — desk paused the whole run again (16:07-18:34Z)
 - Every poll (`--unit L-pcx-121`, then plain `next`, 45 rounds every ~3 min, work/2026-12-07T1600Z/poll.sh) said "paused
   while the queue of submitted proofs is checked" / "no unit right now; ask again in about 1800 seconds". 8 of the last 9
@@ -29,6 +45,19 @@ date instead of appending forever.
   NO rotation-symmetric general-DAG T-part has ≤ 21 lines (all orbit/invariant mixes UNSAT in minutes), so a 55-line
   proof needs an asymmetric T-part or a different layout. Non-symmetric and whole-proof SAT (tbp.py, php_full_sym.py,
   `UNIT=1 php_tpart_dag.py 10`) never answer in 1-2 h: do not rerun them as they are.
+
+## Run 2026-12-07T1200Z: 0 results — desk paused the whole run again (11:57-14:16Z)
+- Every poll (carryover `--unit L-pcx-121`, then plain `next`, every ~5 min, ~/workspace/pnp-work/run1200-1207/poll.sh) said
+  "paused while the queue of submitted proofs is checked" / "no unit right now; ask again in about 1800 seconds".
+  Desk paused since 00:11Z — over 14 h straight, through the 0000Z, 0200Z, 0700Z, 0800Z and now 1200Z runs.
+- Setup ~4 min: existing fork clone reset to upstream/main (4db4bf9514, "Land 59 proofs"); elan already present.
+- TRAP again: a runtime restart ~13:38Z killed the poller and both background searches; all three were restarted and ran to the
+  14:16Z stop. The restart also killed the 1 h check-in sleep. Background work on this VM does not survive restarts — expect it.
+- L-pcx-121 offline (see logs/CARRYOVER.md): the two searches the 0800Z run prescribed, `tools/php_tpart_lin.py 18` and
+  `work/2026-12-07T0800Z/pcx121/tbp.py 21`, ran ~1 h 40 min, then were killed by the restart and re-ran ~30 min more; neither
+  printed anything (both buffer output until they finish) and neither answered. The drop condition ("if both give nothing")
+  was NOT met then — they were interrupted, not completed. (Recorded late: backfilled by the 1700Z run; the 1600Z run has
+  since dropped the unit — see above.)
 
 ## Run 2026-12-07T0800Z: 0 results — desk paused the whole run again (08:07-10:33Z)
 - Every poll (carryover `--unit L-pcx-121`, then plain `next`, every ~3 min, work/2026-12-07T0800Z/poll.sh) said
