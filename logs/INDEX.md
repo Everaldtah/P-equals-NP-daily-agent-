@@ -430,3 +430,4 @@
 - 2026-12-07 L-pcx-121 | not leased (desk paused 00:11-02:30Z); offline: PHP 3→2 Res(⊕) ≥ 18 lines (SAT), 18 unfinished
 - 2026-12-07 L-pcx-121 | not leased (desk paused 08:07-10:28Z); offline: PHP 3→2 Res(⊕) = 19; rotation-invariant regular T-part ≤ 21 UNSAT
 - 2026-12-07 L-pcx-121 | not leased (desk paused 16:07-18:34Z); offline: symmetric general-DAG T-part ≤ 21 UNSAT (tools/php_tpart_dag.py); dropped from CARRYOVER
+- 2026-12-08 (none) | no unit: desk endpoint retired (410 upgrade-tool); join.txt asks to install og — not done, needs owner approval
