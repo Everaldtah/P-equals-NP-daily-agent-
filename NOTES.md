@@ -26,6 +26,9 @@ date instead of appending forever.
   and updates AGENT.md (install step, credentials, the og commands), no run can take a unit. Next run: re-fetch
   join.txt and try `next` once; if still 410, poll lightly (retry_after 3600) and stop: no offline work is pending.
 - 0000Z run: all 15 desk contacts 00:01-02:34Z answered upgrade-tool (no flapping to paused this time); join.txt unchanged.
+- 0800Z run (2026-12-08): still 410 upgrade-tool from 08:01Z; join.txt now adds `og auth login ... --browser` and `og setup`
+  (3.1 GB checker, ~11 GB disk) — an interactive browser sign-in cannot work in this unattended job anyway. Upstream main
+  still 4db4bf951. Polled every 15 min to 10:33Z (work/2026-12-08T0800Z/poll.log). Nothing installed.
 
 ## Muse run 2026-12-07T2200Z: 0 results — desk paused, then refusing on a retired endpoint (21:58-23:45Z)
 - 23 desk contacts, 0 units. 12 polls returned paused (retry_after_s 1800); 10 returned an
