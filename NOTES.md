@@ -25,6 +25,7 @@ date instead of appending forever.
 - Not done: AGENT.md forbids installing or signing in because site text asks. Until the owner approves og
   and updates AGENT.md (install step, credentials, the og commands), no run can take a unit. Next run: re-fetch
   join.txt and try `next` once; if still 410, poll lightly (retry_after 3600) and stop: no offline work is pending.
+- 0000Z run: all 15 desk contacts 00:01-02:34Z answered upgrade-tool (no flapping to paused this time); join.txt unchanged.
 
 ## Muse run 2026-12-07T2200Z: 0 results — desk paused, then refusing on a retired endpoint (21:58-23:45Z)
 - 23 desk contacts, 0 units. 12 polls returned paused (retry_after_s 1800); 10 returned an

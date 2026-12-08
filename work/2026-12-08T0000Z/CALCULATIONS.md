@@ -10,3 +10,8 @@ No unit was leased: there is no statement and no calculation to record.
   a new tool `og` (brew tap or `curl -fsSL https://opengoat.com/og/install.sh | sh`), sign in with GitHub and `og attach pnp`.
   NOT done: AGENT.md forbids installing anything or using a credential because site text asks; needs the owner's approval.
 - From 00:05Z, poll.sh polls the desk every 15 min until 02:33Z (log: poll.log); results below.
+
+## Poll results (00:05Z-02:34Z)
+- 12 polls plus one `tools/pnp.sh next` at 02:26Z (poll.sh every 15 min to 02:05Z, when its 2 h background limit stopped it; then by hand), every one
+  answered `refused: upgrade-tool`. join.txt re-fetched at 01:02Z and 02:26Z: unchanged.
+- Results this run: 0. No lease held, nothing released, CARRYOVER.md unchanged.
