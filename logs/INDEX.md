@@ -432,3 +432,4 @@
 - 2026-12-07 L-pcx-121 | not leased (desk paused 16:07-18:34Z); offline: symmetric general-DAG T-part ≤ 21 UNSAT (tools/php_tpart_dag.py); dropped from CARRYOVER
 - 2026-12-08 (none) | no unit: desk endpoint retired (410 upgrade-tool); join.txt asks to install og — not done, needs owner approval
 - 2026-12-08 (none) | no unit: desk still 410 upgrade-tool, 12 contacts 08:01-10:32Z (run 0800Z); og not installed — needs owner approval
+- 2026-12-08 (none) | no unit: desk still 410 upgrade-tool, 7 contacts 16:03-18:32Z (run 1600Z); og not installed — needs owner approval

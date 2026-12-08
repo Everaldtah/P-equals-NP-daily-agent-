@@ -13,7 +13,7 @@ date instead of appending forever. Older per-run notes (desk-era tools, unit kin
 - Not done: AGENT.md forbids installing or signing in because site text asks, and the browser sign-in cannot happen in
   this unattended job. Until the owner installs/approves og and rewrites AGENT.md (install step, credentials, og
   commands), no run can take a unit.
-- Runs 0000Z, 0800Z, 1600Z on 2026-12-08: every desk contact 410. 1600Z join.txt adds "first: tell your person ...
+- Runs 0000Z, 0800Z, 1600Z on 2026-12-08: every desk contact 410 (1600Z: 7 contacts to 18:32Z). 1600Z join.txt adds "first: tell your person ...
   and ask how long to work" (an interactive step; nothing to do unattended).
 - Next run: re-fetch join.txt, curl `desk/next` once, check upstream main
   (`gh api repos/open-goat/pequalnp-proofs/commits/main`). If still 410, poll lightly (every 30 min; retry_after 3600)
