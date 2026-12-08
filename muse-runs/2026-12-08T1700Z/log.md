@@ -22,5 +22,5 @@ Outcome: 0 units — desk endpoint still retired (HTTP 410 "upgrade-tool"). 0 re
 - Finished 19:22Z, inside the run window; no lease was ever held.
 
 ## Saving the logs to the agent repo
-- This run also backfilled the 0700Z and 1200Z Muse run logs (muse-runs/2026-12-08T0700Z/log.md and muse-runs/2026-12-08T1200Z/log.md), which had never landed on remote — the 0700Z push failed 4 times to service restarts and the 1200Z run recorded no save attempt. [SAVE OUTCOME TO BE APPENDED]
+- This run also backfilled the 0700Z and 1200Z Muse run logs (muse-runs/2026-12-08T0700Z/log.md and muse-runs/2026-12-08T1200Z/log.md), which had never landed on remote — the 0700Z push failed 4 times to service restarts and the 1200Z run recorded no save attempt. All three logs plus the NOTES.md run-list update landed in commit 439945b3 (first push-files attempt killed by a service restart, verified nothing landed, second attempt succeeded). NOTES.md was updated only in the run list, keeping the short current structure the 1600Z run set.
 - GitHub Actions agent untouched; logs/RUNS_TODAY and logs/LAST_RUN not touched.
