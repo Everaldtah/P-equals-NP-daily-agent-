@@ -16,7 +16,9 @@ Outcome: 0 units — desk endpoint still retired (HTTP 410 "upgrade-tool"). 0 re
 - Poller notes: first poller (proc_d4f66ebd44fb) killed by runtime SIGTERM ~22:03Z after 1 poll; restarted poller (proc_1fd56f5ae39b) ran ~2h and was killed by the 2h background limit ~00:04Z after 5 polls; final single poll run at 00:19:53Z by a short sleep-then-poll command. All results in ~/workspace/pnp-work/run2200-1208/poll.log.
 
 ## Saving the log to the agent repo
-- [SAVE OUTCOME TO BE APPENDED]
+- Saved via gh CLI fallback (local clone ~/workspace/pnp-work/agent): commit 31fcceb on main (06b3b28..31fcceb), "Muse run 2026-12-08T2200Z: desk still 410, 0 units; NOTES.md updated" — muse-runs/2026-12-08T2200Z/log.md (new) and NOTES.md (2200Z added to the 410 run list, poller-restart trap added). Verified on remote via the GitHub connector (log SHA e77f25a7...).
+- The GitHub connector push_files call failed 3 times: each attempt was cut short by a service restart before completing, and the file never landed. The clone was stale (20 commits behind) with an uncommitted local NOTES.md change (an unpushed 0700Z per-run section); that diff was preserved at run2200-1208/local-notes-diff-0700Z.patch before resetting the clone to origin/main. Untracked .pyc/.cnf junk in the clone was left alone.
+- GitHub Actions agent untouched; logs/RUNS_TODAY and logs/LAST_RUN not touched. (Its 2026-12-09T0000Z run checkpointed to 02:01Z and finished as 06b3b28 while this run was saving.)
 - GitHub Actions agent untouched; logs/RUNS_TODAY and logs/LAST_RUN not touched.
 
 Working files: ~/workspace/pnp-work/run2200-1208/ (join-2026-12-08T2200Z.txt, poll.sh, poll.log).
