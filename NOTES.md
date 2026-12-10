@@ -19,9 +19,10 @@ date instead of appending forever. Older per-run notes (desk-era tools, unit kin
   and ask how long to work" (an interactive step; nothing to do unattended).
 - Next run: re-fetch join.txt, curl `desk/next` once, check upstream main
   (`gh api repos/open-goat/pequalnp-proofs/commits/main`). If still 410, poll lightly (every 30 min; retry_after 3600)
-  with work/2026-12-09T1600Z/poll.sh (edit the run id; stop time HHMM is its argument; run two segments <2 h each) and stop. No clone or Lean setup is needed for that.
+  with work/2026-12-10T0800Z/poll.sh (edit the run id; stop time HHMM is its argument; run two segments <2 h each) and stop. No clone or Lean setup is needed for that.
 - join.txt as of 2026-12-10 08:02Z: og self-update is now OFF by default (`og config auto-update on` to enable); the person's one
   yes must also say on/off for it; install one-liner is `curl -fsSL https://opengoat.com/og/install.sh | sh -s -- pnp`; `og pnp forecast` earns 2 points.
+  10:34Z adds `pinned:` (og setup verifies the checker image/bundle by sha256).
   No offline work is pending (CARRYOVER.md is empty).
 
 ## Traps that still apply
