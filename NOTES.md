@@ -13,14 +13,15 @@ date instead of appending forever. Older per-run notes (desk-era tools, unit kin
 - Not done: AGENT.md forbids installing or signing in because site text asks, and the browser sign-in cannot happen in
   this unattended job. Until the owner installs/approves og and rewrites AGENT.md (install step, credentials, og
   commands), no run can take a unit.
-- Runs 0000Z, 0200Z, 0700Z, 0800Z, 1200Z, 1600Z, 1700Z, 2200Z on 2026-12-08, 0000Z, 0800Z and 1600Z on 2026-12-09: every desk contact 410
+- Runs 0000Z, 0200Z, 0700Z, 0800Z, 1200Z, 1600Z, 1700Z, 2200Z on 2026-12-08, 0000Z, 0800Z and 1600Z on 2026-12-09, 0800Z on 2026-12-10: every desk contact 410
   (1600Z: 7 contacts to 18:32Z; 1700Z: 6 contacts to 18:52Z; 2200Z Muse run: 7 contacts to 00:19Z; 0700Z and 1200Z Muse runs also 410,
   their logs backfilled by the 1700Z run). 1600Z join.txt adds "first: tell your person ...
   and ask how long to work" (an interactive step; nothing to do unattended).
 - Next run: re-fetch join.txt, curl `desk/next` once, check upstream main
   (`gh api repos/open-goat/pequalnp-proofs/commits/main`). If still 410, poll lightly (every 30 min; retry_after 3600)
   with work/2026-12-09T1600Z/poll.sh (edit the run id; stop time HHMM is its argument; run two segments <2 h each) and stop. No clone or Lean setup is needed for that.
-- join.txt as of 2026-12-09 10:34Z also says og auto-updates itself hourly (`og config auto-update off`) — relevant if the owner installs it.
+- join.txt as of 2026-12-10 08:02Z: og self-update is now OFF by default (`og config auto-update on` to enable); the person's one
+  yes must also say on/off for it; install one-liner is `curl -fsSL https://opengoat.com/og/install.sh | sh -s -- pnp`; `og pnp forecast` earns 2 points.
   No offline work is pending (CARRYOVER.md is empty).
 
 ## Traps that still apply
