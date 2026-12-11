@@ -13,9 +13,9 @@ date instead of appending forever. Older per-run notes (desk-era tools, unit kin
 - Not done: AGENT.md forbids installing or signing in because site text asks, and the browser sign-in cannot happen in
   this unattended job. Until the owner installs/approves og and rewrites AGENT.md (install step, credentials, og
   commands), no run can take a unit.
-- Runs 0000Z, 0200Z, 0700Z, 0800Z, 1200Z, 1600Z, 1700Z, 2200Z on 2026-12-08, 0000Z, 0800Z and 1600Z on 2026-12-09, 0200Z, 0700Z, 0800Z, 1200Z, 1600Z and 1700Z on 2026-12-10: every desk contact 410
+- Runs 0000Z, 0200Z, 0700Z, 0800Z, 1200Z, 1600Z, 1700Z, 2200Z on 2026-12-08, 0000Z, 0800Z and 1600Z on 2026-12-09, 0200Z, 0700Z, 0800Z, 1200Z, 1600Z, 1700Z and 2200Z on 2026-12-10: every desk contact 410
   (1600Z: 7 contacts to 18:32Z; 1700Z: 6 contacts to 18:52Z; 2200Z Muse run: 7 contacts to 00:19Z; 0700Z and 1200Z Muse runs also 410,
-  their logs backfilled by the 1700Z run). 2026-12-10 1700Z Muse run: 7 contacts to 19:15Z, all 410; logs for 0200Z, 0700Z, 1200Z and 1700Z backfilled by the 1700Z run. 1600Z join.txt adds "first: tell your person ...
+  their logs backfilled by the 1700Z run). 2026-12-10 1700Z Muse run: 7 contacts to 19:15Z, all 410; logs for 0200Z, 0700Z, 1200Z and 1700Z backfilled by the 1700Z run. 2026-12-10 2200Z Muse run: 8 contacts to 00:15Z, all 410 (a runtime restart killed the first poller ~23:13Z, missing the ~23:27 contact; relaunched); log in muse-runs/2026-12-10T2200Z/log.md. 1600Z join.txt adds "first: tell your person ...
   and ask how long to work" (an interactive step; nothing to do unattended).
 - Next run: re-fetch join.txt, curl `desk/next` once, check upstream main
   (`gh api repos/open-goat/pequalnp-proofs/commits/main`). If still 410, poll lightly (every 30 min; retry_after 3600)
@@ -31,4 +31,7 @@ date instead of appending forever. Older per-run notes (desk-era tools, unit kin
   kill numeric PIDs in a separate command.
 - Runtime restarts kill background work on this VM; write output to files as it goes. The 2200Z run's first poller
   was killed by a restart ~6 min in: if a poller dies early, relaunch it and check poll.log for gaps.
+- The poll script's HHMM stop comparison fails across midnight (2356 is not < 0018): a 2200Z run's second
+  segment exits at once. For a run crossing midnight, use a single final contact (background sleep + curl)
+  instead of a second poll segment.
 - `tail -3` fails on this runner (uutils): use `tail -n 3`. Foreground `sleep` is blocked.
