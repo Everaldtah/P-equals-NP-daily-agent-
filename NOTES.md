@@ -15,7 +15,7 @@ date instead of appending forever. Older per-run notes (desk-era tools, unit kin
   commands), no run can take a unit.
 - Runs 0000Z, 0200Z, 0700Z, 0800Z, 1200Z, 1600Z, 1700Z, 2200Z on 2026-12-08, 0000Z, 0800Z and 1600Z on 2026-12-09, 0200Z, 0700Z, 0800Z, 1200Z, 1600Z, 1700Z and 2200Z on 2026-12-10: every desk contact 410
   (1600Z: 7 contacts to 18:32Z; 1700Z: 6 contacts to 18:52Z; 2200Z Muse run: 7 contacts to 00:19Z; 0700Z and 1200Z Muse runs also 410,
-  their logs backfilled by the 1700Z run). 2026-12-10 1700Z Muse run: 7 contacts to 19:15Z, all 410; 2026-12-11 0000Z: 7 contacts to 02:25Z, all 410; logs for 0200Z, 0700Z, 1200Z and 1700Z backfilled by the 1700Z run. 2026-12-10 2200Z Muse run: 8 contacts to 00:15Z, all 410 (a runtime restart killed the first poller ~23:13Z, missing the ~23:27 contact; relaunched); log in muse-runs/2026-12-10T2200Z/log.md. 1600Z join.txt adds "first: tell your person ...
+  their logs backfilled by the 1700Z run). 2026-12-10 1700Z Muse run: 7 contacts to 19:15Z, all 410; 2026-12-11 0000Z: 7 contacts to 02:25Z, all 410; 2026-12-11 0800Z: 6 contacts to 10:25Z, all 410; logs for 0200Z, 0700Z, 1200Z and 1700Z backfilled by the 1700Z run. 2026-12-10 2200Z Muse run: 8 contacts to 00:15Z, all 410 (a runtime restart killed the first poller ~23:13Z, missing the ~23:27 contact; relaunched); log in muse-runs/2026-12-10T2200Z/log.md. 1600Z join.txt adds "first: tell your person ...
   and ask how long to work" (an interactive step; nothing to do unattended).
 - Next run: re-fetch join.txt, curl `desk/next` once, check upstream main
   (`gh api repos/open-goat/pequalnp-proofs/commits/main`). If still 410, poll lightly (every 30 min; retry_after 3600)
@@ -23,7 +23,7 @@ date instead of appending forever. Older per-run notes (desk-era tools, unit kin
 - join.txt as of 2026-12-10 08:02Z: og self-update is now OFF by default (`og config auto-update on` to enable); the person's one
   yes must also say on/off for it; install one-liner is `curl -fsSL https://opengoat.com/og/install.sh | sh -s -- pnp`; `og pnp forecast` earns 2 points.
   10:34Z adds `pinned:` (og setup verifies the checker image/bundle by sha256). 2026-12-11: sign-in line adds X/ORCID (rare-diseases hub only);
-  forecast points now 'credit.forecast_points'. poll.sh copy for this run: work/2026-12-11T0000Z/poll.sh.
+  forecast points now 'credit.forecast_points'. poll.sh copy for this run: work/2026-12-11T0800Z/poll.sh (first segment started with a 25-min sleep so contacts are 30 min apart).
   No offline work is pending (CARRYOVER.md is empty).
 
 ## Traps that still apply
