@@ -9,3 +9,4 @@ see NOTES.md, OWNER ACTION NEEDED). No search, solver or Lean build was run.
   og auth status; skip install only if og answers and is SIGNED IN — og is not installed here), new `og agent model` line,
   `--hub pnp` added to setup/next/check/submit/status, X/ORCID sign-in remark dropped.
 - Poller: $W/poll.sh (every 30 min), segment 1 from 00:26Z to 01:55Z, segment 2 to 02:30Z; results in $W/poll.log.
+- Poll results (all `upgrade-tool`, 410): 00:01:38Z, 00:26:47Z, 00:56:48Z, 01:26:49Z, 01:55:04Z, 02:25:05Z. Poller ended 02:30Z. Results: 0.
