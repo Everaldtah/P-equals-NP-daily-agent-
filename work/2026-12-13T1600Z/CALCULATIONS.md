@@ -10,3 +10,6 @@ needs owner approval, see NOTES.md). No statement, search or Lean build this run
 ## Other checks
 - join.txt re-fetched 16:02Z (fetch/join.txt): differs from 0800Z copy only in the step count (195,000 -> 198,000).
 - upstream open-goat/pequalnp-proofs main: 4db4bf951 (2026-12-06T23:00:30Z), unchanged.
+- poll.log: 16:02:05Z (manual), 16:27:13Z, 16:57:14Z, 17:27:15Z, 17:55:09Z, 18:25:10Z: all 410 upgrade-tool (6 contacts).
+- 18:33Z: join.txt identical to the 16:02Z copy; upstream main still 4db4bf951.
+- RESULTS.md: 0 lines (no result).
