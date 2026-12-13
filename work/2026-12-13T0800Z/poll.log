@@ -3,3 +3,8 @@
 08:56:52Z upgrade-tool
 09:26:53Z upgrade-tool
 09:55:07Z upgrade-tool
+10:25:08Z upgrade-tool
+10:26:11Z upgrade-tool (manual)
+10:26:27Z upgrade-tool (manual curl, after restart prompt)
+10:28:39Z upgrade-tool (tools/pnp.sh next in fresh fork clone ../pequalnp-proofs)
+10:28:57Z upgrade-tool (tools/pnp.sh next, second restart prompt)
