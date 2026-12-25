@@ -6,3 +6,4 @@ No unit held: no mathematical calculation this run.
 - 08:02:36Z: `curl -s "https://pequalnp.com/desk/next?handle=Everaldtah"` -> HTTP 410 `{"refused":"upgrade-tool", ...}` (desk1.txt).
 - Upstream open-goat/pequalnp-proofs main: 4db4bf951 (2026-12-06T23:00:30Z), unchanged.
 - Polling every 30 min: segment 1 `bash work/2026-12-25T0800Z/poll.sh 0955` (1640 s first sleep), started 08:03Z; contacts in poll.log.
+- Segment 2: `bash work/2026-12-25T0800Z/poll2.sh 1035` (330 s first sleep), started 09:55Z.
