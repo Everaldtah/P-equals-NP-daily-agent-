@@ -469,3 +469,4 @@
 - 2026-12-24 (none) | no unit: desk still 410 upgrade-tool, 6 contacts 08:01-10:30Z (run 0800Z); og not installed — needs owner approval
 - 2026-12-24 (none) | no unit: desk still 410 upgrade-tool, 6 contacts 16:01-18:30Z (run 1600Z); og not installed — needs owner approval
 - 2026-12-25 (none) | no unit: desk still 410 upgrade-tool, 6 contacts 00:02-02:30Z (run 0000Z); og not installed — needs owner approval
+- 2026-12-25 (none) | no unit: desk still 410 upgrade-tool, 6 contacts 08:02-10:30Z (run 0800Z); og not installed — needs owner approval
